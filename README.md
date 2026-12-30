@@ -31,7 +31,7 @@ assistance and **have not been reviewed by a certified teacher**.
    A normal folder opens. (Do not just double-click the ZIP: the game cannot run from inside it.)
 3. **Start.** Open the folder until you can see **Start Word Quest**, and **double-click** it.
    Windows may show a warning first: see [Windows warnings](#windows-warnings-you-may-see) just below.
-4. **Answer the black window.** A black window with white writing opens. It explains each thing it needs and asks
+4. **Answer the black window.** A black window with white writing, titled **Word Quest**, opens. It explains each thing it needs and asks
    before downloading: press **Y** to say yes. It then shows each download with its size and progress.
    You can close it at any time; next time it carries on from where it stopped.
 5. **Wait for the game.** When the downloads finish, the game opens in your web browser by itself.
@@ -50,8 +50,8 @@ something is wrong.
 
 | What you see | Why | What to do |
 |---|---|---|
-| A blue box: **"Windows protected your PC"** | Windows does not recognise the file you downloaded. | Click **More info**, then **Run anyway**. |
-| A grey box: **"Open File - Security Warning... The publisher could not be verified"** | The same reason, shown by older Windows versions. | Click **Run** (or **Open**). |
+| A small grey box titled **"Open File - Security Warning"**: "The publisher could not be verified. Are you sure you want to run this software?", Publisher: **Unknown Publisher**, Type: Windows Batch File | Windows marks every file that came from the internet, and Word Quest is not signed by a company. This is the box our Windows 11 test PC showed. | Click **Run**. (**Cancel** is safe too: nothing runs.) |
+| On some PCs instead, a blue box: **"Windows protected your PC"** | The same reason, shown by Microsoft Defender SmartScreen. | Click **More info**, then **Run anyway**. |
 | In the browser: **"localhost wants to use your microphone"** | The read-aloud lessons listen to your child. The sound stays on this PC. | Click **Allow**. If you click Block, those lessons can be skipped. |
 | Only on some PCs: **"Do you want to allow this app to make changes to your device?"** naming **Microsoft Visual C++ ... Redistributable**, publisher **Microsoft Corporation** | Windows is missing a free Microsoft add-on that the voice and speech checker need. The black window tells you first. | Click **Yes**, tick **I agree**, click **Install**, then **Close**. |
 | Full mode only: a window titled **"Setup - Ollama"** | Ollama is the free program that runs the AI helper. The black window tells you first. | Click **Install**. Close Ollama's own window if it opens afterwards. |
