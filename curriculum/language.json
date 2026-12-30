@@ -1,0 +1,3917 @@
+{
+  "units": {
+    "articles": {
+      "title": "a, an and the",
+      "icon": "📰",
+      "strand": "language",
+      "teach": [
+        {
+          "title": "a or an?",
+          "body": "Use a before a word that starts with a consonant sound. Use an before a word that starts with a vowel sound, like a, e, i, o or u.",
+          "examples": [
+            "a dog",
+            "an apple",
+            "an egg"
+          ]
+        },
+        {
+          "title": "the",
+          "body": "Use the when you mean one special thing, or a thing you already talked about.",
+          "examples": [
+            "I saw a cat. The cat was black.",
+            "the sun",
+            "the moon"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? I ate ___ apple.",
+          "options": [
+            "a",
+            "an",
+            "—"
+          ],
+          "answer": 1,
+          "explain": "Apple starts with a vowel sound, so we use an.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? I saw ___ dog.",
+              "options": [
+                "a",
+                "—",
+                "an"
+              ],
+              "answer": 0,
+              "explain": "Dog starts with a d sound, so we use a."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? She has ___ egg.",
+              "options": [
+                "an",
+                "a",
+                "—"
+              ],
+              "answer": 0,
+              "explain": "Egg starts with a vowel sound, so we use an."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? He rode ___ bike.",
+              "options": [
+                "—",
+                "an",
+                "a"
+              ],
+              "answer": 2,
+              "explain": "Bike starts with a b sound, so we use a."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is correct?",
+          "options": [
+            "an cat",
+            "a cat",
+            "an cats"
+          ],
+          "answer": 1,
+          "explain": "Cat starts with a c sound, so we use a.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "an oranges",
+                "an orange",
+                "a orange"
+              ],
+              "answer": 1,
+              "explain": "Orange starts with a vowel sound, so we use an."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "a ant",
+                "an ant",
+                "an ants"
+              ],
+              "answer": 1,
+              "explain": "Ant starts with a vowel sound, so we use an."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "a hat",
+                "a hats",
+                "an hat"
+              ],
+              "answer": 0,
+              "explain": "Hat starts with an h sound, so we use a."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? I have ___ umbrella.",
+          "options": [
+            "a",
+            "an",
+            "—"
+          ],
+          "answer": 1,
+          "explain": "Umbrella starts with a vowel sound, so we use an.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? There is ___ owl in the tree.",
+              "options": [
+                "—",
+                "a",
+                "an"
+              ],
+              "answer": 2,
+              "explain": "Owl starts with a vowel sound, so we use an."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? We saw ___ elephant at the zoo.",
+              "options": [
+                "an",
+                "—",
+                "a"
+              ],
+              "answer": 0,
+              "explain": "Elephant starts with a vowel sound, so we use an."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? My mom drives ___ car.",
+              "options": [
+                "—",
+                "a",
+                "an"
+              ],
+              "answer": 1,
+              "explain": "Car starts with a c sound, so we use a."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "I ate an apple at lunch.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "We saw an owl last night."
+            },
+            {
+              "type": "order",
+              "sentence": "He found an egg in the nest."
+            },
+            {
+              "type": "order",
+              "sentence": "Tom has a pet frog."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Look at ___ sun! It is so bright.",
+          "options": [
+            "a",
+            "an",
+            "the"
+          ],
+          "answer": 2,
+          "explain": "There is only one sun, so we say the.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "___ moon is full tonight.",
+              "options": [
+                "An",
+                "The",
+                "A"
+              ],
+              "answer": 1,
+              "explain": "There is only one moon in our sky, so we say the."
+            },
+            {
+              "type": "mcq",
+              "prompt": "My dad is ___ best cook in our family.",
+              "options": [
+                "a",
+                "the",
+                "an"
+              ],
+              "answer": 1,
+              "explain": "Only one person can be the best, so we say the."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Who is ___ tallest kid in your class?",
+              "options": [
+                "the",
+                "an",
+                "a"
+              ],
+              "answer": 0,
+              "explain": "Only one kid can be the tallest, so we say the."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "I saw a puppy. ___ puppy was brown.",
+          "options": [
+            "An",
+            "A",
+            "The"
+          ],
+          "answer": 2,
+          "explain": "We already talked about the puppy, so now we say the.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "We got a new game. ___ game is fun.",
+              "options": [
+                "The",
+                "A",
+                "An"
+              ],
+              "answer": 0,
+              "explain": "We already talked about the game, so now we say the."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Mia drew a picture. She gave ___ picture to her mom.",
+              "options": [
+                "a",
+                "the",
+                "an"
+              ],
+              "answer": 1,
+              "explain": "We already know which picture, so we say the."
+            },
+            {
+              "type": "mcq",
+              "prompt": "I found a shell. ___ shell was pink.",
+              "options": [
+                "An",
+                "A",
+                "The"
+              ],
+              "answer": 2,
+              "explain": "We already talked about the shell, so now we say the."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "The dog chased a ball.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "I have an idea for a game."
+            },
+            {
+              "type": "order",
+              "sentence": "The sun is very hot today."
+            },
+            {
+              "type": "order",
+              "sentence": "An ant is on my hand."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            "I want an ice creams.",
+            "I want a ice cream.",
+            "I want an ice cream."
+          ],
+          "answer": 2,
+          "explain": "Ice starts with a vowel sound, so we use an.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "She is a artist.",
+                "She is an artist.",
+                "She is an artists."
+              ],
+              "answer": 1,
+              "explain": "Artist starts with a vowel sound, so we use an."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "He read a book.",
+                "He read an book.",
+                "He read a books."
+              ],
+              "answer": 0,
+              "explain": "Book starts with a b sound, so we use a."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "We need an new pen.",
+                "We need a new pens.",
+                "We need a new pen."
+              ],
+              "answer": 2,
+              "explain": "New starts with an n sound, so we use a."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? It is ___ big egg.",
+          "options": [
+            "a",
+            "an",
+            "—"
+          ],
+          "answer": 0,
+          "explain": "Look at the very next word. Big starts with a b sound, so we use a.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? It was ___ old tree.",
+              "options": [
+                "—",
+                "a",
+                "an"
+              ],
+              "answer": 2,
+              "explain": "The next word is old, which starts with a vowel sound, so we use an."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? She found ___ orange cat.",
+              "options": [
+                "an",
+                "a",
+                "—"
+              ],
+              "answer": 0,
+              "explain": "The next word is orange, which starts with a vowel sound, so we use an."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? That is ___ huge ant!",
+              "options": [
+                "—",
+                "an",
+                "a"
+              ],
+              "answer": 2,
+              "explain": "The next word is huge, which starts with an h sound, so we use a."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "We saw an elephant at the zoo.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "My friend has an old bike."
+            },
+            {
+              "type": "order",
+              "sentence": "She ate an orange for a snack."
+            },
+            {
+              "type": "order",
+              "sentence": "There is a bird in the tree."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? Please pass me ___ salt.",
+          "options": [
+            "the",
+            "an",
+            "a"
+          ],
+          "answer": 0,
+          "explain": "We mean the salt we can both see, so we say the.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Can you open ___ window? It is hot in here.",
+              "options": [
+                "an",
+                "the",
+                "—"
+              ],
+              "answer": 1,
+              "explain": "We mean the window in this room, so we say the."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Let's go to ___ park after school.",
+              "options": [
+                "—",
+                "an",
+                "the"
+              ],
+              "answer": 2,
+              "explain": "We mean the park we both know, so we say the."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Turn off ___ lights, please.",
+              "options": [
+                "a",
+                "the",
+                "an"
+              ],
+              "answer": 1,
+              "explain": "We mean the lights in this room, so we say the."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? We waited for ___ hour.",
+          "options": [
+            "a",
+            "—",
+            "an"
+          ],
+          "answer": 2,
+          "explain": "The h in hour is silent, so it starts with a vowel sound.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? She is ___ honest girl.",
+              "options": [
+                "a",
+                "an",
+                "—"
+              ],
+              "answer": 1,
+              "explain": "The h in honest is silent, so it starts with a vowel sound."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? He is ___ hero!",
+              "options": [
+                "an",
+                "a",
+                "—"
+              ],
+              "answer": 1,
+              "explain": "Hero starts with an h sound you can hear, so we use a."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? I got ___ unicorn sticker.",
+              "options": [
+                "an",
+                "a",
+                "—"
+              ],
+              "answer": 1,
+              "explain": "Unicorn starts with a y sound, like you, so we use a."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which uses a, an and the correctly?",
+          "options": [
+            "I saw an owl. The owl hooted.",
+            "I saw a owl. An owl hooted.",
+            "I saw the owl. A owl hooted."
+          ],
+          "answer": 0,
+          "explain": "Use an before owl, then the when we talk about it again.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which uses a, an and the correctly?",
+              "options": [
+                "We read an story. A story was funny.",
+                "We read a story. The story was funny.",
+                "We read the story. An story was funny."
+              ],
+              "answer": 1,
+              "explain": "Use a before story, then the when we talk about it again."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which uses a, an and the correctly?",
+              "options": [
+                "She has an uncle. A uncle lives in Ottawa.",
+                "She has a uncle. The uncle lives in Ottawa.",
+                "She has an uncle. The uncle lives in Ottawa."
+              ],
+              "answer": 2,
+              "explain": "Use an before uncle, then the when we talk about him again."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which uses a, an and the correctly?",
+              "options": [
+                "I found a umbrella. The umbrella was red.",
+                "I found an umbrella. The umbrella was red.",
+                "I found an umbrella. A umbrella was red."
+              ],
+              "answer": 1,
+              "explain": "Use an before umbrella, then the when we talk about it again."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "It took an hour to get to the lake.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "She is an honest friend."
+            },
+            {
+              "type": "order",
+              "sentence": "My sister wants to be an artist."
+            },
+            {
+              "type": "order",
+              "sentence": "The moon was bright last night."
+            }
+          ]
+        }
+      ]
+    },
+    "tense": {
+      "title": "Past, present and future",
+      "icon": "⏰",
+      "strand": "language",
+      "teach": [
+        {
+          "title": "Past, present, future",
+          "body": "Past is what already happened. Present is what happens now. Future is what will happen.",
+          "examples": [
+            "Yesterday I played.",
+            "Today I play.",
+            "Tomorrow I will play."
+          ]
+        },
+        {
+          "title": "Tricky past words",
+          "body": "Some verbs do not add -ed in the past. They change in their own way, so we learn them.",
+          "examples": [
+            "go → went",
+            "eat → ate",
+            "see → saw"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "type": "mcq",
+          "prompt": "Yesterday I ___ to the park.",
+          "options": [
+            "go",
+            "went",
+            "will go"
+          ],
+          "answer": 1,
+          "explain": "Yesterday is in the past, so we say went.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Last night we ___ pizza.",
+              "options": [
+                "ate",
+                "eat",
+                "will eat"
+              ],
+              "answer": 0,
+              "explain": "Last night is in the past, so we say ate."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Yesterday she ___ a rainbow.",
+              "options": [
+                "sees",
+                "will see",
+                "saw"
+              ],
+              "answer": 2,
+              "explain": "Yesterday is in the past, so we say saw."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Last week Sam ___ a new hat.",
+              "options": [
+                "buys",
+                "bought",
+                "will buy"
+              ],
+              "answer": 1,
+              "explain": "Last week is in the past, so we say bought."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Tomorrow we ___ to the beach.",
+          "options": [
+            "went",
+            "will go",
+            "will went"
+          ],
+          "answer": 1,
+          "explain": "Tomorrow is in the future, so we say will go.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Next week I ___ my grandma.",
+              "options": [
+                "will visit",
+                "will visited",
+                "visited"
+              ],
+              "answer": 0,
+              "explain": "Next week is in the future, so we say will visit."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Tomorrow it ___.",
+              "options": [
+                "snowed",
+                "will snow",
+                "will snows"
+              ],
+              "answer": 1,
+              "explain": "Tomorrow is in the future, so we say will snow."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Later today, we ___ a movie.",
+              "options": [
+                "will watched",
+                "will watch",
+                "watched"
+              ],
+              "answer": 1,
+              "explain": "Later today has not happened yet, so we say will watch."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What is the past of run?",
+          "options": [
+            "runned",
+            "ran",
+            "runs"
+          ],
+          "answer": 1,
+          "explain": "Run is a tricky verb. Its past is ran.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "What is the past of eat?",
+              "options": [
+                "ate",
+                "eated",
+                "eats"
+              ],
+              "answer": 0,
+              "explain": "Eat is a tricky verb. Its past is ate."
+            },
+            {
+              "type": "mcq",
+              "prompt": "What is the past of see?",
+              "options": [
+                "seed",
+                "sees",
+                "saw"
+              ],
+              "answer": 2,
+              "explain": "See is a tricky verb. Its past is saw."
+            },
+            {
+              "type": "mcq",
+              "prompt": "What is the past of go?",
+              "options": [
+                "goed",
+                "went",
+                "goes"
+              ],
+              "answer": 1,
+              "explain": "Go is a tricky verb. Its past is went."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "Yesterday we went to the zoo.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "I saw a rainbow after the rain."
+            },
+            {
+              "type": "order",
+              "sentence": "Tomorrow we will play soccer."
+            },
+            {
+              "type": "order",
+              "sentence": "She jumped into the pool."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Shh! The baby ___ right now.",
+          "options": [
+            "is sleeping",
+            "slept",
+            "will sleep"
+          ],
+          "answer": 0,
+          "explain": "Right now means it is happening now.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Right now, Mom ___ dinner.",
+              "options": [
+                "cooked",
+                "is cooking",
+                "will cook"
+              ],
+              "answer": 1,
+              "explain": "Right now means it is happening now."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Look! The dog ___ its tail.",
+              "options": [
+                "chased",
+                "will chase",
+                "is chasing"
+              ],
+              "answer": 2,
+              "explain": "Look! tells us it is happening now."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Listen! The birds ___.",
+              "options": [
+                "sang",
+                "are singing",
+                "will sing"
+              ],
+              "answer": 1,
+              "explain": "Listen! tells us it is happening now."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Last summer, we ___ a sandcastle.",
+          "options": [
+            "build",
+            "built",
+            "builded"
+          ],
+          "answer": 1,
+          "explain": "The past of build is built.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Yesterday, Ben ___ all his juice.",
+              "options": [
+                "drank",
+                "drinks",
+                "drinked"
+              ],
+              "answer": 0,
+              "explain": "The past of drink is drank."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Last night I ___ a funny dream.",
+              "options": [
+                "have",
+                "haved",
+                "had"
+              ],
+              "answer": 2,
+              "explain": "The past of have is had."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Yesterday the bird ___ away.",
+              "options": [
+                "flies",
+                "flew",
+                "flied"
+              ],
+              "answer": 1,
+              "explain": "The past of fly is flew."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "Last week my class made cookies.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "She swam across the lake."
+            },
+            {
+              "type": "order",
+              "sentence": "Our dog dug a hole yesterday."
+            },
+            {
+              "type": "order",
+              "sentence": "I will read a book tonight."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence stays in the past?",
+          "options": [
+            "I wake up and ate breakfast.",
+            "I woke up and eat breakfast.",
+            "I woke up and ate breakfast."
+          ],
+          "answer": 2,
+          "explain": "Woke and ate are both past, so the time stays the same.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which sentence stays in the past?",
+              "options": [
+                "She runs to the door and opened it.",
+                "She ran to the door and opened it.",
+                "She ran to the door and opens it."
+              ],
+              "answer": 1,
+              "explain": "Ran and opened are both past, so the time stays the same."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence stays in the past?",
+              "options": [
+                "We go outside and played tag.",
+                "We went outside and play tag.",
+                "We went outside and played tag."
+              ],
+              "answer": 2,
+              "explain": "Went and played are both past, so the time stays the same."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence stays in the past?",
+              "options": [
+                "He jumped up and shouted.",
+                "He jump up and shouted.",
+                "He jumps up and shouted."
+              ],
+              "answer": 0,
+              "explain": "Jumped and shouted are both past, so the time stays the same."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Yesterday I ___ my friend a card.",
+          "options": [
+            "give",
+            "gave",
+            "gived"
+          ],
+          "answer": 1,
+          "explain": "The past of give is gave.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Last night the dog ___ my shoe!",
+              "options": [
+                "chews",
+                "chewed",
+                "will chew"
+              ],
+              "answer": 1,
+              "explain": "Last night is in the past, so we add -ed: chewed."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Yesterday I ___ my name on the paper.",
+              "options": [
+                "wrote",
+                "writed",
+                "write"
+              ],
+              "answer": 0,
+              "explain": "The past of write is wrote."
+            },
+            {
+              "type": "mcq",
+              "prompt": "This morning I ___ the bus to school.",
+              "options": [
+                "take",
+                "taked",
+                "took"
+              ],
+              "answer": 2,
+              "explain": "The past of take is took."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "He found a coin and gave it to me.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "We sang songs and danced all night."
+            },
+            {
+              "type": "order",
+              "sentence": "I fell down but I was okay."
+            },
+            {
+              "type": "order",
+              "sentence": "The bell rang and we went inside."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Next year, my brother ___ to high school.",
+          "options": [
+            "will go",
+            "went",
+            "will goes"
+          ],
+          "answer": 0,
+          "explain": "Next year is in the future, so we say will go.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Tomorrow I ___ you my drawing.",
+              "options": [
+                "will showed",
+                "showed",
+                "will show"
+              ],
+              "answer": 2,
+              "explain": "Tomorrow is in the future, so we say will show."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Next weekend we ___ the CN Tower.",
+              "options": [
+                "will visit",
+                "will visits",
+                "visited"
+              ],
+              "answer": 0,
+              "explain": "Next weekend is in the future, so we say will visit."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Soon the leaves ___ orange.",
+              "options": [
+                "will turned",
+                "turned",
+                "will turn"
+              ],
+              "answer": 2,
+              "explain": "Soon means it has not happened yet, so we say will turn."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence keeps the same time all the way through?",
+          "options": [
+            "When the bell rang, we run outside.",
+            "When the bell rang, we ran outside.",
+            "When the bell rings, we ran outside."
+          ],
+          "answer": 1,
+          "explain": "Rang and ran are both past.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which sentence keeps the same time all the way through?",
+              "options": [
+                "Tomorrow I will wake up early and I will pack my bag.",
+                "Tomorrow I will wake up early and I packed my bag.",
+                "Tomorrow I woke up early and I will pack my bag."
+              ],
+              "answer": 0,
+              "explain": "Both parts use will, so they both stay in the future."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence keeps the same time all the way through?",
+              "options": [
+                "Every day she walked to school and eats lunch with me.",
+                "Every day she walks to school and ate lunch with me.",
+                "Every day she walks to school and eats lunch with me."
+              ],
+              "answer": 2,
+              "explain": "Walks and eats are both present."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence keeps the same time all the way through?",
+              "options": [
+                "Last night the wind blows and the lights went out.",
+                "Last night the wind blew and the lights went out.",
+                "Last night the wind blew and the lights go out."
+              ],
+              "answer": 1,
+              "explain": "Blew and went are both past."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What is the past of bring?",
+          "options": [
+            "brang",
+            "brought",
+            "bringed"
+          ],
+          "answer": 1,
+          "explain": "Bring is a tricky verb. Its past is brought.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "What is the past of think?",
+              "options": [
+                "thought",
+                "thinked",
+                "thunk"
+              ],
+              "answer": 0,
+              "explain": "Think is a tricky verb. Its past is thought."
+            },
+            {
+              "type": "mcq",
+              "prompt": "What is the past of catch?",
+              "options": [
+                "catched",
+                "caught",
+                "cought"
+              ],
+              "answer": 1,
+              "explain": "Catch is a tricky verb. Its past is caught."
+            },
+            {
+              "type": "mcq",
+              "prompt": "What is the past of teach?",
+              "options": [
+                "teached",
+                "tought",
+                "taught"
+              ],
+              "answer": 2,
+              "explain": "Teach is a tricky verb. Its past is taught."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "When the rain stopped, we went outside to play.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "After we ate dinner, we washed the dishes."
+            },
+            {
+              "type": "order",
+              "sentence": "Tomorrow my aunt will drive us to the lake."
+            },
+            {
+              "type": "order",
+              "sentence": "Last spring, we planted seeds in the garden."
+            }
+          ]
+        }
+      ]
+    },
+    "agreement": {
+      "title": "Verbs that match",
+      "icon": "🤝",
+      "strand": "language",
+      "teach": [
+        {
+          "title": "One or more?",
+          "body": "When one person or thing does the action, the verb often ends in s. When more than one do it, there is no s.",
+          "examples": [
+            "The dog runs.",
+            "The dogs run.",
+            "She jumps. They jump."
+          ]
+        },
+        {
+          "title": "Little helper words",
+          "body": "Use is, was, has and doesn't for one person or thing. Use are, were, have and don't for more than one, and with you.",
+          "examples": [
+            "He is happy. They are happy.",
+            "She has a cat. We have a cat.",
+            "It doesn't fit. They don't fit."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? The cat ___ milk.",
+          "options": [
+            "liking",
+            "like",
+            "likes"
+          ],
+          "answer": 2,
+          "explain": "One cat, so the verb ends in s.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? The birds ___ in the tree.",
+              "options": [
+                "sings",
+                "sing",
+                "singing"
+              ],
+              "answer": 1,
+              "explain": "More than one bird, so there is no s."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? My brother ___ fast.",
+              "options": [
+                "running",
+                "runs",
+                "run"
+              ],
+              "answer": 1,
+              "explain": "One brother, so the verb ends in s."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? The kids ___ tag.",
+              "options": [
+                "playing",
+                "plays",
+                "play"
+              ],
+              "answer": 2,
+              "explain": "More than one kid, so there is no s."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? They ___ my friends.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": 2,
+          "explain": "They means more than one, so we use are.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? She ___ my sister.",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": 0,
+              "explain": "She is one person, so we use is."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? The apples ___ red.",
+              "options": [
+                "are",
+                "is",
+                "am"
+              ],
+              "answer": 0,
+              "explain": "More than one apple, so we use are."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? My hat ___ blue.",
+              "options": [
+                "are",
+                "am",
+                "is"
+              ],
+              "answer": 2,
+              "explain": "One hat, so we use is."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? We ___ at the park yesterday.",
+          "options": [
+            "was",
+            "were",
+            "be"
+          ],
+          "answer": 1,
+          "explain": "We means more than one, so we use were.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? He ___ tired last night.",
+              "options": [
+                "be",
+                "was",
+                "were"
+              ],
+              "answer": 1,
+              "explain": "He is one person, so we use was."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? You ___ so funny in the play!",
+              "options": [
+                "be",
+                "were",
+                "was"
+              ],
+              "answer": 1,
+              "explain": "With you, we always use were."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? The cookies ___ yummy.",
+              "options": [
+                "be",
+                "was",
+                "were"
+              ],
+              "answer": 2,
+              "explain": "More than one cookie, so we use were."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "My little sister likes to sing.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "The dogs bark at the mail truck."
+            },
+            {
+              "type": "order",
+              "sentence": "Ali plays soccer every day."
+            },
+            {
+              "type": "order",
+              "sentence": "They are in the same class."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? She ___ a red bike.",
+          "options": [
+            "haves",
+            "has",
+            "have"
+          ],
+          "answer": 1,
+          "explain": "She is one person, so we use has.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? I ___ two cats.",
+              "options": [
+                "haves",
+                "has",
+                "have"
+              ],
+              "answer": 2,
+              "explain": "With I, we use have."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Tom ___ a cold.",
+              "options": [
+                "haves",
+                "have",
+                "has"
+              ],
+              "answer": 2,
+              "explain": "Tom is one person, so we use has."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? We ___ lots of snow.",
+              "options": [
+                "have",
+                "has",
+                "haves"
+              ],
+              "answer": 0,
+              "explain": "We means more than one, so we use have."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? He ___ like peas.",
+          "options": [
+            "not",
+            "don't",
+            "doesn't"
+          ],
+          "answer": 2,
+          "explain": "He is one person, so we use doesn't.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? They ___ live here.",
+              "options": [
+                "doesn't",
+                "don't",
+                "not"
+              ],
+              "answer": 1,
+              "explain": "They means more than one, so we use don't."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? It ___ fit me.",
+              "options": [
+                "doesn't",
+                "not",
+                "don't"
+              ],
+              "answer": 0,
+              "explain": "It is one thing, so we use doesn't."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? I ___ want to be late.",
+              "options": [
+                "not",
+                "doesn't",
+                "don't"
+              ],
+              "answer": 2,
+              "explain": "With I, we use don't."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "The children play in the snow.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "He doesn't like loud noises."
+            },
+            {
+              "type": "order",
+              "sentence": "We were late for the bus."
+            },
+            {
+              "type": "order",
+              "sentence": "My friends have a fort."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            "The baby crys at night.",
+            "The baby cry at night.",
+            "The baby cries at night."
+          ],
+          "answer": 2,
+          "explain": "One baby, so the verb ends in s: cries.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "My parents work hard.",
+                "My parents works hard.",
+                "My parent work hard."
+              ],
+              "answer": 0,
+              "explain": "Parents means more than one, so there is no s."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "The bus stop here.",
+                "The bus stops here.",
+                "The bus stopping here."
+              ],
+              "answer": 1,
+              "explain": "One bus, so the verb ends in s."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "Dogs love to dig.",
+                "A dog love to dig.",
+                "Dogs loves to dig."
+              ],
+              "answer": 0,
+              "explain": "Dogs means more than one, so there is no s."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? I ___ ready to go.",
+          "options": [
+            "am",
+            "is",
+            "are"
+          ],
+          "answer": 0,
+          "explain": "With I, we use am.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? You ___ my best friend.",
+              "options": [
+                "is",
+                "are",
+                "am"
+              ],
+              "answer": 1,
+              "explain": "With you, we use are."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? I ___ hungry this morning.",
+              "options": [
+                "be",
+                "was",
+                "were"
+              ],
+              "answer": 1,
+              "explain": "With I, we use was."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? It ___ cold outside.",
+              "options": [
+                "am",
+                "are",
+                "is"
+              ],
+              "answer": 2,
+              "explain": "It is one thing, so we use is."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "She watches the birds every morning.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "Sam and his dog walk to the park."
+            },
+            {
+              "type": "order",
+              "sentence": "The flowers smell so nice."
+            },
+            {
+              "type": "order",
+              "sentence": "It doesn't matter who wins."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? Mia and Leo ___ twins.",
+          "options": [
+            "is",
+            "am",
+            "are"
+          ],
+          "answer": 2,
+          "explain": "Mia and Leo are two people, so we use are.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? My mom and I ___ baking.",
+              "options": [
+                "am",
+                "are",
+                "is"
+              ],
+              "answer": 1,
+              "explain": "Mom and I are two people, so we use are."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? The cat and the dog ___ asleep.",
+              "options": [
+                "was",
+                "is",
+                "are"
+              ],
+              "answer": 2,
+              "explain": "A cat and a dog make two, so we use are."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Ben and Kai ___ to school.",
+              "options": [
+                "walk",
+                "walking",
+                "walks"
+              ],
+              "answer": 0,
+              "explain": "Ben and Kai are two people, so there is no s."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? Everyone in my class ___ a library book.",
+          "options": [
+            "haves",
+            "has",
+            "have"
+          ],
+          "answer": 1,
+          "explain": "Everyone means each one, so we use has.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Each of the boys ___ a lunch bag.",
+              "options": [
+                "have",
+                "has",
+                "haves"
+              ],
+              "answer": 1,
+              "explain": "Each means one at a time, so we use has."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? One of my socks ___ a hole.",
+              "options": [
+                "haves",
+                "have",
+                "has"
+              ],
+              "answer": 2,
+              "explain": "The main word is one, so we use has."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Nobody ___ the answer.",
+              "options": [
+                "know",
+                "knowing",
+                "knows"
+              ],
+              "answer": 2,
+              "explain": "Nobody means not one person, so the verb ends in s."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? The box of crayons ___ on the desk.",
+          "options": [
+            "is",
+            "are",
+            "were"
+          ],
+          "answer": 0,
+          "explain": "The main word is box, which is one thing.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? The kids in my class ___ kind.",
+              "options": [
+                "is",
+                "are",
+                "was"
+              ],
+              "answer": 1,
+              "explain": "The main word is kids, which means more than one."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? The leaves on the tree ___ falling.",
+              "options": [
+                "are",
+                "is",
+                "was"
+              ],
+              "answer": 0,
+              "explain": "The main word is leaves, which means more than one."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? A bag of apples ___ on the table.",
+              "options": [
+                "were",
+                "are",
+                "is"
+              ],
+              "answer": 2,
+              "explain": "The main word is bag, which is one thing."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "Each of the players has a water bottle.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "The girls on my team run very fast."
+            },
+            {
+              "type": "order",
+              "sentence": "Everybody wants a turn on the swing."
+            },
+            {
+              "type": "order",
+              "sentence": "The basket of apples is very heavy."
+            }
+          ]
+        }
+      ]
+    },
+    "plurals": {
+      "title": "More than one",
+      "icon": "🍎",
+      "strand": "language",
+      "teach": [
+        {
+          "title": "Adding s or es",
+          "body": "Most words add s to mean more than one. Words ending in s, x, ch or sh add es. If a word ends in a consonant and y, change the y to i and add es.",
+          "examples": [
+            "cat → cats",
+            "box → boxes",
+            "baby → babies"
+          ]
+        },
+        {
+          "title": "Special plurals",
+          "body": "Some words change in their own way. Use many and fewer for things you can count. Use much and less for things you cannot count.",
+          "examples": [
+            "child → children",
+            "mouse → mice",
+            "many toys, much water"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "type": "mcq",
+          "prompt": "One dog, two ___.",
+          "options": [
+            "dog",
+            "dogs",
+            "doges"
+          ],
+          "answer": 1,
+          "explain": "Most words just add s.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "One cup, three ___.",
+              "options": [
+                "cups",
+                "cupes",
+                "cup"
+              ],
+              "answer": 0,
+              "explain": "Most words just add s."
+            },
+            {
+              "type": "mcq",
+              "prompt": "One bird, four ___.",
+              "options": [
+                "bird",
+                "birdes",
+                "birds"
+              ],
+              "answer": 2,
+              "explain": "Most words just add s."
+            },
+            {
+              "type": "mcq",
+              "prompt": "One hat, two ___.",
+              "options": [
+                "hat",
+                "hats",
+                "hatts"
+              ],
+              "answer": 1,
+              "explain": "Most words just add s."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "One box, two ___.",
+          "options": [
+            "boxs",
+            "boxes",
+            "boxen"
+          ],
+          "answer": 1,
+          "explain": "Words that end in x add es.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "One bus, two ___.",
+              "options": [
+                "buses",
+                "buss",
+                "bus"
+              ],
+              "answer": 0,
+              "explain": "Words that end in s add es."
+            },
+            {
+              "type": "mcq",
+              "prompt": "One dish, two ___.",
+              "options": [
+                "dishs",
+                "dishies",
+                "dishes"
+              ],
+              "answer": 2,
+              "explain": "Words that end in sh add es."
+            },
+            {
+              "type": "mcq",
+              "prompt": "One lunch, two ___.",
+              "options": [
+                "lunchs",
+                "lunch",
+                "lunches"
+              ],
+              "answer": 2,
+              "explain": "Words that end in ch add es."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "One baby, two ___.",
+          "options": [
+            "babys",
+            "babies",
+            "babyes"
+          ],
+          "answer": 1,
+          "explain": "Change the y to i and add es.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "One puppy, three ___.",
+              "options": [
+                "puppies",
+                "puppyes",
+                "puppys"
+              ],
+              "answer": 0,
+              "explain": "Change the y to i and add es."
+            },
+            {
+              "type": "mcq",
+              "prompt": "One berry, many ___.",
+              "options": [
+                "berryes",
+                "berrys",
+                "berries"
+              ],
+              "answer": 2,
+              "explain": "Change the y to i and add es."
+            },
+            {
+              "type": "mcq",
+              "prompt": "One city, two ___.",
+              "options": [
+                "cities",
+                "cityes",
+                "citys"
+              ],
+              "answer": 0,
+              "explain": "Change the y to i and add es."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "The babies are sleeping in their beds.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "I put two boxes on the shelf."
+            },
+            {
+              "type": "order",
+              "sentence": "The foxes ran into the woods."
+            },
+            {
+              "type": "order",
+              "sentence": "We picked lots of berries."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "One child, two ___.",
+          "options": [
+            "childs",
+            "children",
+            "childrens"
+          ],
+          "answer": 1,
+          "explain": "Child is a special word. More than one is children.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "One mouse, three ___.",
+              "options": [
+                "mice",
+                "mouses",
+                "mices"
+              ],
+              "answer": 0,
+              "explain": "Mouse is a special word. More than one is mice."
+            },
+            {
+              "type": "mcq",
+              "prompt": "One foot, two ___.",
+              "options": [
+                "foots",
+                "feets",
+                "feet"
+              ],
+              "answer": 2,
+              "explain": "Foot is a special word. More than one is feet."
+            },
+            {
+              "type": "mcq",
+              "prompt": "One tooth, many ___.",
+              "options": [
+                "teeth",
+                "tooths",
+                "teeths"
+              ],
+              "answer": 0,
+              "explain": "Tooth is a special word. More than one is teeth."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is correct?",
+          "options": [
+            "I saw three sheeps.",
+            "I saw three sheepes.",
+            "I saw three sheep."
+          ],
+          "answer": 2,
+          "explain": "Sheep stays the same for one or many.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "Two mens fixed the roof.",
+                "Two mans fixed the roof.",
+                "Two men fixed the roof."
+              ],
+              "answer": 2,
+              "explain": "Man is a special word. More than one is men."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "The women laughed.",
+                "The womens laughed.",
+                "The womans laughed."
+              ],
+              "answer": 0,
+              "explain": "Woman is a special word. More than one is women."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "The geeses flew south.",
+                "The geese flew south.",
+                "The gooses flew south."
+              ],
+              "answer": 1,
+              "explain": "Goose is a special word. More than one is geese."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "The children brushed their teeth.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "Two mice ran under the bed."
+            },
+            {
+              "type": "order",
+              "sentence": "My feet are very cold."
+            },
+            {
+              "type": "order",
+              "sentence": "Three geese swam in the pond."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? There are too ___ cars on the road.",
+          "options": [
+            "much",
+            "a lot",
+            "many"
+          ],
+          "answer": 2,
+          "explain": "We can count cars, so we say many.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? I don't have ___ time.",
+              "options": [
+                "many",
+                "a lot",
+                "much"
+              ],
+              "answer": 2,
+              "explain": "We cannot count time one by one, so we say much."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? How ___ apples do you want?",
+              "options": [
+                "a lot",
+                "many",
+                "much"
+              ],
+              "answer": 1,
+              "explain": "We can count apples, so we say many."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? There is too ___ noise in here.",
+              "options": [
+                "many",
+                "a lot",
+                "much"
+              ],
+              "answer": 2,
+              "explain": "We cannot count noise, so we say much."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "One leaf, two ___.",
+          "options": [
+            "leafs",
+            "leaves",
+            "leafes"
+          ],
+          "answer": 1,
+          "explain": "For leaf, change the f to v and add es.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "One wolf, two ___.",
+              "options": [
+                "wolfes",
+                "wolves",
+                "wolfs"
+              ],
+              "answer": 1,
+              "explain": "For wolf, change the f to v and add es."
+            },
+            {
+              "type": "mcq",
+              "prompt": "One knife, two ___.",
+              "options": [
+                "knifes",
+                "knives",
+                "knive"
+              ],
+              "answer": 1,
+              "explain": "For knife, change the f to v and add s."
+            },
+            {
+              "type": "mcq",
+              "prompt": "One half, two ___.",
+              "options": [
+                "halfes",
+                "halfs",
+                "halves"
+              ],
+              "answer": 2,
+              "explain": "For half, change the f to v and add es."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "How many toys do you have?",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "There is not much milk left."
+            },
+            {
+              "type": "order",
+              "sentence": "We need many more chairs."
+            },
+            {
+              "type": "order",
+              "sentence": "My class has fewer kids than yours."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word is spelled right?",
+          "options": [
+            "toyes",
+            "toys",
+            "toies"
+          ],
+          "answer": 1,
+          "explain": "Toy ends in a vowel and y, so we just add s.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word is spelled right?",
+              "options": [
+                "keys",
+                "keyes",
+                "keies"
+              ],
+              "answer": 0,
+              "explain": "Key ends in a vowel and y, so we just add s."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word is spelled right?",
+              "options": [
+                "daies",
+                "dayes",
+                "days"
+              ],
+              "answer": 2,
+              "explain": "Day ends in a vowel and y, so we just add s."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word is spelled right?",
+              "options": [
+                "monkies",
+                "monkeyes",
+                "monkeys"
+              ],
+              "answer": 2,
+              "explain": "Monkey ends in a vowel and y, so we just add s."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? I have ___ stickers than you.",
+          "options": [
+            "less",
+            "lesser",
+            "fewer"
+          ],
+          "answer": 2,
+          "explain": "We can count stickers, so we use fewer.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? There is ___ juice in my cup now.",
+              "options": [
+                "lesser",
+                "fewer",
+                "less"
+              ],
+              "answer": 2,
+              "explain": "We cannot count juice, so we use less."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? This line has ___ people.",
+              "options": [
+                "fewer",
+                "less",
+                "lesser"
+              ],
+              "answer": 0,
+              "explain": "We can count people, so we use fewer."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Please use ___ glue next time.",
+              "options": [
+                "lesser",
+                "less",
+                "fewer"
+              ],
+              "answer": 1,
+              "explain": "We cannot count glue, so we use less."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence has all the plurals spelled right?",
+          "options": [
+            "The ladies carried boxes of peaches.",
+            "The ladys carried boxs of peachs.",
+            "The ladies carried boxs of peaches."
+          ],
+          "answer": 0,
+          "explain": "Lady becomes ladies, and box and peach add es.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which sentence has all the plurals spelled right?",
+              "options": [
+                "The heros saved two citys.",
+                "The heroes saved two cities.",
+                "The heros saved two cities."
+              ],
+              "answer": 1,
+              "explain": "Hero becomes heroes, and city becomes cities."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence has all the plurals spelled right?",
+              "options": [
+                "We saw deers, mooses and foxes.",
+                "We saw deer, moose and foxs.",
+                "We saw deer, moose and foxes."
+              ],
+              "answer": 2,
+              "explain": "Deer and moose stay the same, and fox adds es."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence has all the plurals spelled right?",
+              "options": [
+                "Our familys ate potatos and tomatos.",
+                "Our families ate potatoes and tomatoes.",
+                "Our families ate potatos and tomatoes."
+              ],
+              "answer": 1,
+              "explain": "Family becomes families, and potato and tomato add es."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "The children waited for the school buses.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "There were fewer leaves on the trees."
+            },
+            {
+              "type": "order",
+              "sentence": "Two wolves howled at the moon."
+            },
+            {
+              "type": "order",
+              "sentence": "The ladies picked lots of cherries."
+            }
+          ]
+        }
+      ]
+    },
+    "pronouns": {
+      "title": "I, me and other pronouns",
+      "icon": "🙋",
+      "strand": "language",
+      "teach": [
+        {
+          "title": "I or me?",
+          "body": "Use I when you do the action. Use me when the action happens to you. Tip: cover up the other person and see what sounds right.",
+          "examples": [
+            "My friend and I went home.",
+            "Mom hugged my sister and me.",
+            "He sees them. They see him."
+          ]
+        },
+        {
+          "title": "Whose is it?",
+          "body": "My, your, his, her, our and their come before a thing. Mine, yours, hers, ours and theirs stand alone.",
+          "examples": [
+            "This is my book.",
+            "This book is mine.",
+            "Is that bag yours?"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? ___ like to draw.",
+          "options": [
+            "My",
+            "Me",
+            "I"
+          ],
+          "answer": 2,
+          "explain": "You are doing the action, so use I.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Can you help ___?",
+              "options": [
+                "I",
+                "me",
+                "my"
+              ],
+              "answer": 1,
+              "explain": "The help goes to you, so use me."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? ___ am six years old.",
+              "options": [
+                "I",
+                "Me",
+                "My"
+              ],
+              "answer": 0,
+              "explain": "You are the one being six, so use I."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Dad made lunch for ___.",
+              "options": [
+                "my",
+                "me",
+                "I"
+              ],
+              "answer": 1,
+              "explain": "After for, we use me."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Sam is my friend. ___ is funny.",
+          "options": [
+            "Him",
+            "He",
+            "His"
+          ],
+          "answer": 1,
+          "explain": "Sam is doing the action, so we use he.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Lily is kind. I like ___.",
+              "options": [
+                "her",
+                "she",
+                "he"
+              ],
+              "answer": 0,
+              "explain": "The liking goes to Lily, so we use her."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Max lost his hat. I found it for ___.",
+              "options": [
+                "he",
+                "him",
+                "his"
+              ],
+              "answer": 1,
+              "explain": "After for, we use him."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Rosa has a dog. ___ walks it every day.",
+              "options": [
+                "She",
+                "Hers",
+                "Her"
+              ],
+              "answer": 0,
+              "explain": "Rosa is doing the walking, so we use she."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The twins are here. ___ want to play.",
+          "options": [
+            "Them",
+            "Their",
+            "They"
+          ],
+          "answer": 2,
+          "explain": "The twins are doing the action, so we use they.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "I gave the kids paper. Then I gave ___ crayons.",
+              "options": [
+                "theirs",
+                "they",
+                "them"
+              ],
+              "answer": 2,
+              "explain": "The crayons go to the kids, so we use them."
+            },
+            {
+              "type": "mcq",
+              "prompt": "My cousins came over. ___ stayed for dinner.",
+              "options": [
+                "They",
+                "Them",
+                "Their"
+              ],
+              "answer": 0,
+              "explain": "The cousins are doing the action, so we use they."
+            },
+            {
+              "type": "mcq",
+              "prompt": "The birds are hungry. Let's feed ___.",
+              "options": [
+                "their",
+                "them",
+                "they"
+              ],
+              "answer": 1,
+              "explain": "The food goes to the birds, so we use them."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "My friend and I built a snowman.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "She gave me a big hug."
+            },
+            {
+              "type": "order",
+              "sentence": "Grandpa read a story to us."
+            },
+            {
+              "type": "order",
+              "sentence": "They invited us to their party."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? This pencil is ___.",
+          "options": [
+            "mines",
+            "my",
+            "mine"
+          ],
+          "answer": 2,
+          "explain": "Mine stands alone at the end.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Is this ___ coat?",
+              "options": [
+                "your",
+                "you",
+                "yours"
+              ],
+              "answer": 0,
+              "explain": "Your comes right before a thing, like coat."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? That bike is ___.",
+              "options": [
+                "her",
+                "her's",
+                "hers"
+              ],
+              "answer": 2,
+              "explain": "Hers stands alone at the end."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? We love ___ new house.",
+              "options": [
+                "us",
+                "ours",
+                "our"
+              ],
+              "answer": 2,
+              "explain": "Our comes right before a thing, like house."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is correct?",
+          "options": [
+            "Me and Ali played catch.",
+            "Ali and I played catch.",
+            "Ali and me played catch."
+          ],
+          "answer": 1,
+          "explain": "Cover up Ali: I played catch, not me played catch.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "Mom took my brother and me to the store.",
+                "Mom took my brother and I to the store.",
+                "Mom took I and my brother to the store."
+              ],
+              "answer": 0,
+              "explain": "Cover up my brother: Mom took me, not Mom took I."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "Her and me are best friends.",
+                "Her and I are best friends.",
+                "She and I are best friends."
+              ],
+              "answer": 2,
+              "explain": "She and I are doing the action, so we use she and I."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "The teacher smiled at Sara and I.",
+                "The teacher smiled at I and Sara.",
+                "The teacher smiled at Sara and me."
+              ],
+              "answer": 2,
+              "explain": "Cover up Sara: smiled at me, not smiled at I."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "He and I like the same games.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "That ball is not mine."
+            },
+            {
+              "type": "order",
+              "sentence": "Is this jacket yours?"
+            },
+            {
+              "type": "order",
+              "sentence": "We packed our lunches."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? The dog wagged ___ tail.",
+          "options": [
+            "its'",
+            "it's",
+            "its"
+          ],
+          "answer": 2,
+          "explain": "Its means belonging to it. It's means it is.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? ___ raining outside.",
+              "options": [
+                "its'",
+                "Its",
+                "It's"
+              ],
+              "answer": 2,
+              "explain": "It's means it is: it is raining."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? The bird hurt ___ wing.",
+              "options": [
+                "its'",
+                "its",
+                "it's"
+              ],
+              "answer": 1,
+              "explain": "Its means belonging to it."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? I think ___ time for bed.",
+              "options": [
+                "its",
+                "it's",
+                "its'"
+              ],
+              "answer": 1,
+              "explain": "It's means it is: it is time for bed."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? Jen and Omar finished ___ project.",
+          "options": [
+            "them",
+            "their",
+            "they"
+          ],
+          "answer": 1,
+          "explain": "The project belongs to Jen and Omar, so we use their.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? My sister lost ___ shoe.",
+              "options": [
+                "she",
+                "her",
+                "hers"
+              ],
+              "answer": 1,
+              "explain": "Her comes right before a thing, like shoe."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? The boys put on ___ boots.",
+              "options": [
+                "they",
+                "them",
+                "their"
+              ],
+              "answer": 2,
+              "explain": "The boots belong to the boys, so we use their."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Leo lost ___ tooth today!",
+              "options": [
+                "his",
+                "him",
+                "he"
+              ],
+              "answer": 0,
+              "explain": "The tooth belongs to Leo, so we use his."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "She and her mom went shopping.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "Ask them if they want lunch."
+            },
+            {
+              "type": "order",
+              "sentence": "Our teacher gave us a sticker."
+            },
+            {
+              "type": "order",
+              "sentence": "The puppy chased its tail."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is correct?",
+          "options": [
+            "His dad and him went fishing.",
+            "Him and his dad went fishing.",
+            "He and his dad went fishing."
+          ],
+          "answer": 2,
+          "explain": "Cover up his dad: he went fishing, not him went fishing.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "Please give the ball to her.",
+                "Please give the ball to she.",
+                "Please give the ball to hers."
+              ],
+              "answer": 0,
+              "explain": "After to, we use her."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "Grandma called I and my brother.",
+                "Grandma called my brother and I.",
+                "Grandma called my brother and me."
+              ],
+              "answer": 2,
+              "explain": "Cover up my brother: Grandma called me."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "She and Mia are cousins.",
+                "Mia and her are cousins.",
+                "Her and Mia are cousins."
+              ],
+              "answer": 0,
+              "explain": "Cover up Mia: she is a cousin, not her is a cousin."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence is clearer?",
+          "options": [
+            "Jon told Ben that he won.",
+            "Jon told Ben, \"You won!\"",
+            "He told him that he won."
+          ],
+          "answer": 1,
+          "explain": "In the first one, we do not know who he is.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is clearer?",
+              "options": [
+                "When she met her, she smiled.",
+                "When Mom met Aunt Lee, Mom smiled.",
+                "When Mom met Aunt Lee, she smiled."
+              ],
+              "answer": 1,
+              "explain": "In the second one, we do not know who she is."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is clearer?",
+              "options": [
+                "It chased it until it got tired.",
+                "The cat chased the mouse until the cat got tired.",
+                "The cat chased the mouse until it got tired."
+              ],
+              "answer": 1,
+              "explain": "In the second one, it could mean the cat or the mouse."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is clearer?",
+              "options": [
+                "Sam and Leo had a race, and he won.",
+                "Sam and Leo had a race, and Leo won.",
+                "They had a race, and he won."
+              ],
+              "answer": 1,
+              "explain": "In the first one, we do not know who he is."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word fits? Between you and ___, I think it will rain.",
+          "options": [
+            "I",
+            "me",
+            "my"
+          ],
+          "answer": 1,
+          "explain": "After between, we use me.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? The prize was shared by Lee and ___.",
+              "options": [
+                "me",
+                "I",
+                "my"
+              ],
+              "answer": 0,
+              "explain": "Cover up Lee: shared by me, not shared by I."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? My cousin and ___ went skating.",
+              "options": [
+                "me",
+                "my",
+                "I"
+              ],
+              "answer": 2,
+              "explain": "Cover up my cousin: I went skating."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word fits? Who wants to come with Dev and ___?",
+              "options": [
+                "I",
+                "me",
+                "my"
+              ],
+              "answer": 1,
+              "explain": "Cover up Dev: come with me, not come with I."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "My brother and I shared our popcorn with them.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "Ask your mom if she can drive us."
+            },
+            {
+              "type": "order",
+              "sentence": "Their dog is bigger than ours."
+            },
+            {
+              "type": "order",
+              "sentence": "Our teacher told us that she was proud."
+            }
+          ]
+        }
+      ]
+    },
+    "capitals": {
+      "title": "Capitals and end marks",
+      "icon": "🔠",
+      "strand": "language",
+      "teach": [
+        {
+          "title": "Big letters",
+          "body": "Start every sentence with a capital letter. Names of people, places, days and months get capitals too. The word I is always a capital.",
+          "examples": [
+            "My dog is Max.",
+            "We live in Toronto.",
+            "On Monday, I swim."
+          ]
+        },
+        {
+          "title": "End marks",
+          "body": "A telling sentence ends with a period. A question ends with a question mark. A strong feeling ends with an exclamation mark.",
+          "examples": [
+            "I like cake.",
+            "Do you like cake?",
+            "I love cake!"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "type": "mcq",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            "my cat is grey.",
+            "my Cat is grey.",
+            "My cat is grey."
+          ],
+          "answer": 2,
+          "explain": "A sentence starts with a capital letter.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "we Went home.",
+                "We went home.",
+                "we went home."
+              ],
+              "answer": 1,
+              "explain": "A sentence starts with a capital letter."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "the sun Is hot.",
+                "the sun is hot.",
+                "The sun is hot."
+              ],
+              "answer": 2,
+              "explain": "A sentence starts with a capital letter."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "It is fun.",
+                "it is fun.",
+                "it Is fun."
+              ],
+              "answer": 0,
+              "explain": "A sentence starts with a capital letter."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which name is written correctly?",
+          "options": [
+            "eMma",
+            "emma",
+            "Emma"
+          ],
+          "answer": 2,
+          "explain": "Names of people start with a capital letter.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which place is written correctly?",
+              "options": [
+                "Canada",
+                "cAnada",
+                "canada"
+              ],
+              "answer": 0,
+              "explain": "Names of places start with a capital letter."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which place is written correctly?",
+              "options": [
+                "ottawa",
+                "oTtawa",
+                "Ottawa"
+              ],
+              "answer": 2,
+              "explain": "Names of places start with a capital letter."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which name is written correctly?",
+              "options": [
+                "lEo",
+                "Leo",
+                "leo"
+              ],
+              "answer": 1,
+              "explain": "Names of people start with a capital letter."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which end mark fits? Where is my hat___",
+          "options": [
+            ".",
+            "?",
+            ","
+          ],
+          "answer": 1,
+          "explain": "It asks something, so it ends with a question mark.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which end mark fits? I have a red ball___",
+              "options": [
+                "?",
+                ".",
+                ","
+              ],
+              "answer": 1,
+              "explain": "It tells something, so it ends with a period."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which end mark fits? Wow, look at that big wave___",
+              "options": [
+                ",",
+                "?",
+                "!"
+              ],
+              "answer": 2,
+              "explain": "It shows a strong feeling, so it ends with an exclamation mark."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which end mark fits? Can we play outside___",
+              "options": [
+                ",",
+                "?",
+                "."
+              ],
+              "answer": 1,
+              "explain": "It asks something, so it ends with a question mark."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "My best friend is Ava.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "Do you like to swim?"
+            },
+            {
+              "type": "order",
+              "sentence": "We go to school on Monday."
+            },
+            {
+              "type": "order",
+              "sentence": "I live in Canada."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            "Yesterday i went to the park.",
+            "Yesterday I went to the park.",
+            "yesterday I went to the park."
+          ],
+          "answer": 1,
+          "explain": "The word I is always a capital.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "Mom and I made soup.",
+                "mom and I made soup.",
+                "Mom and i made soup."
+              ],
+              "answer": 0,
+              "explain": "The word I is always a capital."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "Can i have a turn?",
+                "can I have a turn?",
+                "Can I have a turn?"
+              ],
+              "answer": 2,
+              "explain": "The word I is always a capital."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "I am happy.",
+                "i Am happy.",
+                "i am happy."
+              ],
+              "answer": 0,
+              "explain": "The word I is always a capital."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which day is written correctly?",
+          "options": [
+            "friday",
+            "fRiday",
+            "Friday"
+          ],
+          "answer": 2,
+          "explain": "Days of the week start with a capital letter.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which day is written correctly?",
+              "options": [
+                "Tuesday",
+                "tuesday",
+                "tUesday"
+              ],
+              "answer": 0,
+              "explain": "Days of the week start with a capital letter."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which month is written correctly?",
+              "options": [
+                "july",
+                "jUly",
+                "July"
+              ],
+              "answer": 2,
+              "explain": "Months start with a capital letter."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which month is written correctly?",
+              "options": [
+                "oCtober",
+                "October",
+                "october"
+              ],
+              "answer": 1,
+              "explain": "Months start with a capital letter."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "Is it your birthday on Sunday?",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "Wow, that was a great game!"
+            },
+            {
+              "type": "order",
+              "sentence": "My aunt lives in Montreal."
+            },
+            {
+              "type": "order",
+              "sentence": "Can Liam come over to play?"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence needs a question mark?",
+          "options": [
+            "I like pizza",
+            "Do you like pizza",
+            "Pizza is hot"
+          ],
+          "answer": 1,
+          "explain": "Do you like pizza asks something.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which sentence needs a question mark?",
+              "options": [
+                "What time is it",
+                "It is late",
+                "I am tired"
+              ],
+              "answer": 0,
+              "explain": "What time is it asks something."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence needs an exclamation mark?",
+              "options": [
+                "I sat down",
+                "The cup is blue",
+                "Hooray, we won"
+              ],
+              "answer": 2,
+              "explain": "Hooray, we won shows a strong feeling."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence needs a period?",
+              "options": [
+                "Where is Dad",
+                "My shoes are wet",
+                "Are you okay"
+              ],
+              "answer": 1,
+              "explain": "My shoes are wet tells something."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is correct?",
+          "options": [
+            "We visited lake ontario.",
+            "We visited lake Ontario.",
+            "We visited Lake Ontario."
+          ],
+          "answer": 2,
+          "explain": "Lake Ontario is the name of a place, so both words get capitals.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "My teacher is mr. singh.",
+                "My teacher is Mr. Singh.",
+                "My teacher is mr. Singh."
+              ],
+              "answer": 1,
+              "explain": "Mr. is part of a name, so it gets a capital."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "We live on maple Street.",
+                "We live on maple street.",
+                "We live on Maple Street."
+              ],
+              "answer": 2,
+              "explain": "Maple Street is a name, so both words get capitals."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is correct?",
+              "options": [
+                "I was born in Halifax, Nova Scotia.",
+                "I was born in Halifax, nova scotia.",
+                "I was born in halifax, nova scotia."
+              ],
+              "answer": 0,
+              "explain": "Cities and provinces are names, so they get capitals."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "On Saturday we went to Niagara Falls.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "My cousin Maya lives in Vancouver."
+            },
+            {
+              "type": "order",
+              "sentence": "Did you see the moon last night?"
+            },
+            {
+              "type": "order",
+              "sentence": "I can't wait for summer!"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence has the right capitals?",
+          "options": [
+            "My dog Rex likes Toronto.",
+            "my dog rex likes toronto.",
+            "My dog rex likes Toronto."
+          ],
+          "answer": 0,
+          "explain": "The start, the name Rex and the place Toronto all get capitals.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which sentence has the right capitals?",
+              "options": [
+                "On monday, Jay has art.",
+                "On Monday, Jay has art.",
+                "on Monday, jay has art."
+              ],
+              "answer": 1,
+              "explain": "The start, the day Monday and the name Jay all get capitals."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence has the right capitals?",
+              "options": [
+                "sara and I went to Banff.",
+                "Sara and i went to Banff.",
+                "Sara and I went to Banff."
+              ],
+              "answer": 2,
+              "explain": "Sara, I and Banff all get capitals."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence has the right capitals?",
+              "options": [
+                "In June, we go to quebec.",
+                "In june, we go to quebec.",
+                "In June, we go to Quebec."
+              ],
+              "answer": 2,
+              "explain": "June is a month and Quebec is a place, so they get capitals."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            "In the Summer, we go camping.",
+            "In the Summer, We go camping.",
+            "In the summer, we go camping."
+          ],
+          "answer": 2,
+          "explain": "Seasons like summer do not get a capital.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "My Favourite season is Winter.",
+                "My favourite season is winter.",
+                "My favourite season is Winter."
+              ],
+              "answer": 1,
+              "explain": "Seasons like winter do not get a capital."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "We Play in the park.",
+                "We play in the park.",
+                "We play in the Park."
+              ],
+              "answer": 1,
+              "explain": "Park is not a name here, so it does not get a capital."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which sentence is correct?",
+              "options": [
+                "I want to be a Doctor.",
+                "I want to be a doctor.",
+                "I want to Be a doctor."
+              ],
+              "answer": 1,
+              "explain": "Doctor is not a name here, so it does not get a capital."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which end mark fits? I wonder if it will snow___",
+          "options": [
+            "?",
+            ",",
+            "."
+          ],
+          "answer": 2,
+          "explain": "It tells what you wonder. It does not ask you, so it ends with a period.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which end mark fits? Ask your mom if you can come___",
+              "options": [
+                ".",
+                "?",
+                ","
+              ],
+              "answer": 0,
+              "explain": "It tells someone what to do, so it ends with a period."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which end mark fits? How fast that cheetah runs___",
+              "options": [
+                "!",
+                "?",
+                ","
+              ],
+              "answer": 0,
+              "explain": "It shows surprise. It does not ask anything, so it ends with an exclamation mark."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which end mark fits? She asked me where the library is___",
+              "options": [
+                ",",
+                "?",
+                "."
+              ],
+              "answer": 2,
+              "explain": "It tells what she asked, so it ends with a period."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "My family drove to Ottawa in July.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "Where did you go on Canada Day?"
+            },
+            {
+              "type": "order",
+              "sentence": "Aunt Rosa flew to Calgary last Tuesday."
+            },
+            {
+              "type": "order",
+              "sentence": "Watch out for that puddle!"
+            }
+          ]
+        }
+      ]
+    },
+    "sentences": {
+      "title": "Complete sentences",
+      "icon": "🧩",
+      "strand": "language",
+      "teach": [
+        {
+          "title": "Complete sentences",
+          "body": "A sentence needs a who or what, and a doing part. It tells a whole idea.",
+          "examples": [
+            "The dog barked.",
+            "Not a sentence: The big dog.",
+            "Not a sentence: Ran to the door."
+          ]
+        },
+        {
+          "title": "Joining ideas",
+          "body": "Do not run two sentences together with no break. Use a period, or join them with and, but, because or so.",
+          "examples": [
+            "I was hungry, so I ate.",
+            "I like cats, but I like dogs more.",
+            "We stayed in because it rained."
+          ]
+        }
+      ],
+      "items": [
+        {
+          "type": "mcq",
+          "prompt": "Which one is a complete sentence?",
+          "options": [
+            "The red ball.",
+            "The ball is red.",
+            "Is red."
+          ],
+          "answer": 1,
+          "explain": "It tells what the ball is like, so it is a whole idea.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which one is a complete sentence?",
+              "options": [
+                "The frog over the log.",
+                "The frog jumped over the log.",
+                "Jumped over the log."
+              ],
+              "answer": 1,
+              "explain": "It tells who jumped, so it is a whole idea."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which one is a complete sentence?",
+              "options": [
+                "Naps a lot.",
+                "My little brother.",
+                "My little brother naps."
+              ],
+              "answer": 2,
+              "explain": "It tells what the brother does, so it is a whole idea."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which one is a complete sentence?",
+              "options": [
+                "Sam laughed.",
+                "Laughing at the show.",
+                "The funny show."
+              ],
+              "answer": 0,
+              "explain": "It tells who laughed, so it is a whole idea."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What is missing? \"Ran down the hill.\"",
+          "options": [
+            "who did it",
+            "an end mark",
+            "what they did"
+          ],
+          "answer": 0,
+          "explain": "We do not know who ran.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "What is missing? \"The happy puppy.\"",
+              "options": [
+                "an end mark",
+                "who it is",
+                "what it did"
+              ],
+              "answer": 2,
+              "explain": "We know who, but not what the puppy did."
+            },
+            {
+              "type": "mcq",
+              "prompt": "What is missing? \"Ate all the grapes.\"",
+              "options": [
+                "an end mark",
+                "what they did",
+                "who did it"
+              ],
+              "answer": 2,
+              "explain": "We do not know who ate the grapes."
+            },
+            {
+              "type": "mcq",
+              "prompt": "What is missing? \"My best friend.\"",
+              "options": [
+                "what the friend did",
+                "an end mark",
+                "who it is"
+              ],
+              "answer": 0,
+              "explain": "We know who, but not what the friend did."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word joins best? I was cold, ___ I put on a sweater.",
+          "options": [
+            "but",
+            "so",
+            "because"
+          ],
+          "answer": 1,
+          "explain": "So tells what happened next because of the first part.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word joins best? I like apples, ___ I do not like pears.",
+              "options": [
+                "but",
+                "so",
+                "because"
+              ],
+              "answer": 0,
+              "explain": "But joins two ideas that are different."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word joins best? We went inside ___ it was raining.",
+              "options": [
+                "so",
+                "but",
+                "because"
+              ],
+              "answer": 2,
+              "explain": "Because tells why we went inside."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word joins best? I was tired, ___ I went to bed.",
+              "options": [
+                "because",
+                "so",
+                "but"
+              ],
+              "answer": 1,
+              "explain": "So tells what happened next because of the first part."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "The puppy ran to the door.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "My sister plays the piano."
+            },
+            {
+              "type": "order",
+              "sentence": "We went home because it was late."
+            },
+            {
+              "type": "order",
+              "sentence": "The sun came out, so we went outside."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is a run-on sentence?",
+          "options": [
+            "I like cake it is sweet.",
+            "I like cake. It is sweet.",
+            "I like cake because it is sweet."
+          ],
+          "answer": 0,
+          "explain": "Two ideas are smushed together with no break.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which is a run-on sentence?",
+              "options": [
+                "We played tag, and then we ate lunch.",
+                "We played tag. Then we ate lunch.",
+                "We played tag then we ate lunch."
+              ],
+              "answer": 2,
+              "explain": "Two ideas are smushed together with no break."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is a run-on sentence?",
+              "options": [
+                "My cat is soft she purrs a lot.",
+                "My cat is soft. She purrs a lot.",
+                "My cat is soft, and she purrs a lot."
+              ],
+              "answer": 0,
+              "explain": "Two ideas are smushed together with no break."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is a run-on sentence?",
+              "options": [
+                "The bus came. We got on.",
+                "The bus came we got on.",
+                "The bus came, so we got on."
+              ],
+              "answer": 1,
+              "explain": "Two ideas are smushed together with no break."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Fix the run-on: \"It rained we stayed inside.\"",
+          "options": [
+            "It rained, so we stayed inside.",
+            "It rained we, stayed inside.",
+            "It rained so. We stayed inside."
+          ],
+          "answer": 0,
+          "explain": "A comma and so join the two ideas the right way.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Fix the run-on: \"I have a dog his name is Rex.\"",
+              "options": [
+                "I have a dog his. Name is Rex.",
+                "I have a dog. His name is Rex.",
+                "I have, a dog his name is Rex."
+              ],
+              "answer": 1,
+              "explain": "A period splits it into two full sentences."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Fix the run-on: \"The game was fun we want to play again.\"",
+              "options": [
+                "The game was fun we want, to play again.",
+                "The game, was fun we want to play again.",
+                "The game was fun, and we want to play again."
+              ],
+              "answer": 2,
+              "explain": "A comma and and join the two ideas the right way."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Fix the run-on: \"Mom called we ran home.\"",
+              "options": [
+                "Mom called we ran. Home.",
+                "Mom called. we ran home.",
+                "Mom called, so we ran home."
+              ],
+              "answer": 2,
+              "explain": "A comma and so join the two ideas the right way."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "I wore my boots because it snowed.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "She was sad, but her friend cheered her up."
+            },
+            {
+              "type": "order",
+              "sentence": "He was hungry, so he made a sandwich."
+            },
+            {
+              "type": "order",
+              "sentence": "Our class went on a trip to the farm."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word joins best? I wanted to play, ___ it was time for bed.",
+          "options": [
+            "so",
+            "but",
+            "because"
+          ],
+          "answer": 1,
+          "explain": "But joins two ideas that do not go the same way.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which word joins best? Max is fast, ___ he won the race.",
+              "options": [
+                "because",
+                "so",
+                "but"
+              ],
+              "answer": 1,
+              "explain": "So tells what happened because Max is fast."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word joins best? I smiled ___ I got a gift.",
+              "options": [
+                "because",
+                "but",
+                "so"
+              ],
+              "answer": 0,
+              "explain": "Because tells why I smiled."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which word joins best? The cookie is small, ___ it tastes great.",
+              "options": [
+                "so",
+                "because",
+                "but"
+              ],
+              "answer": 2,
+              "explain": "But joins two ideas that are different."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which one is NOT a complete sentence?",
+          "options": [
+            "Under the big tree.",
+            "The tree is big.",
+            "We sat under the big tree."
+          ],
+          "answer": 0,
+          "explain": "It does not tell who or what did something.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which one is NOT a complete sentence?",
+              "options": [
+                "It was sunny.",
+                "Lily sings.",
+                "Because it was sunny."
+              ],
+              "answer": 2,
+              "explain": "It starts an idea but does not finish it."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which one is NOT a complete sentence?",
+              "options": [
+                "Kids run in the park.",
+                "Running in the park.",
+                "We run in the park."
+              ],
+              "answer": 1,
+              "explain": "It does not tell who is running."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which one is NOT a complete sentence?",
+              "options": [
+                "After we woke up.",
+                "We woke up.",
+                "Dad cooked eggs."
+              ],
+              "answer": 0,
+              "explain": "It starts an idea but does not finish it."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "We stayed inside because it was raining.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "I wanted to swim, but the pool was closed."
+            },
+            {
+              "type": "order",
+              "sentence": "The baby was tired, so she took a nap."
+            },
+            {
+              "type": "order",
+              "sentence": "My dog barks when the doorbell rings."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which one is a complete sentence?",
+          "options": [
+            "My friend and I.",
+            "Made a fort.",
+            "My friend and I made a fort."
+          ],
+          "answer": 2,
+          "explain": "It tells who and what they did.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which one is a complete sentence?",
+              "options": [
+                "The tall girl in the blue coat.",
+                "The tall girl in the blue coat waved.",
+                "Waved at me."
+              ],
+              "answer": 1,
+              "explain": "It tells who and what she did."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which one is a complete sentence?",
+              "options": [
+                "We ate popcorn at the movie.",
+                "At the movie.",
+                "Ate popcorn."
+              ],
+              "answer": 0,
+              "explain": "It tells who and what they did."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which one is a complete sentence?",
+              "options": [
+                "Because the dog barked.",
+                "The dog barked.",
+                "Barked all night."
+              ],
+              "answer": 1,
+              "explain": "It tells who and what it did."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is the best way to join these? \"Zoe was late. She missed the bus.\"",
+          "options": [
+            "Zoe was late because she missed the bus.",
+            "Zoe was late but she missed the bus.",
+            "Zoe was late she missed the bus."
+          ],
+          "answer": 0,
+          "explain": "Because tells why Zoe was late.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which is the best way to join these? \"I studied hard. I passed the test.\"",
+              "options": [
+                "I studied hard but I passed the test.",
+                "I studied hard, so I passed the test.",
+                "I studied hard I passed the test."
+              ],
+              "answer": 1,
+              "explain": "So tells what happened because of studying."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is the best way to join these? \"The movie was long. It was really good.\"",
+              "options": [
+                "The movie was long so it was really good.",
+                "The movie was long it was really good.",
+                "The movie was long, but it was really good."
+              ],
+              "answer": 2,
+              "explain": "But joins two ideas that are different."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is the best way to join these? \"We packed snacks. We were going on a hike.\"",
+              "options": [
+                "We packed snacks so we were going on a hike.",
+                "We packed snacks but we were going on a hike.",
+                "We packed snacks because we were going on a hike."
+              ],
+              "answer": 2,
+              "explain": "Because tells why we packed snacks."
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is a run-on sentence?",
+          "options": [
+            "When the bell rang, we lined up.",
+            "The bell rang we lined up.",
+            "The bell rang, and we lined up."
+          ],
+          "answer": 1,
+          "explain": "Two ideas are smushed together with no joining word.",
+          "alts": [
+            {
+              "type": "mcq",
+              "prompt": "Which is a run-on sentence?",
+              "options": [
+                "I finished my work I read a book.",
+                "I finished my work, so I read a book.",
+                "After I finished my work, I read a book."
+              ],
+              "answer": 0,
+              "explain": "Two ideas are smushed together with no joining word."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is a run-on sentence?",
+              "options": [
+                "Because it was hot, we got ice cream.",
+                "It was hot, so we got ice cream.",
+                "It was hot we got ice cream."
+              ],
+              "answer": 2,
+              "explain": "Two ideas are smushed together with no joining word."
+            },
+            {
+              "type": "mcq",
+              "prompt": "Which is a run-on sentence?",
+              "options": [
+                "Leo plays hockey, and Mia plays soccer.",
+                "Leo plays hockey Mia plays soccer.",
+                "Leo plays hockey. Mia plays soccer."
+              ],
+              "answer": 1,
+              "explain": "Two ideas are smushed together with no joining word."
+            }
+          ]
+        },
+        {
+          "type": "order",
+          "sentence": "Although it was cold, we played outside all day.",
+          "alts": [
+            {
+              "type": "order",
+              "sentence": "Because the road was icy, Dad drove slowly."
+            },
+            {
+              "type": "order",
+              "sentence": "When the movie ended, everyone clapped and cheered."
+            },
+            {
+              "type": "order",
+              "sentence": "I wanted to win, but I was happy for my friend."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

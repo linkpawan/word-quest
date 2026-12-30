@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Quest</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#fff6e5; --ink:#2b2340; --muted:#7a6f8f; --card:#fffcf7; --pri:#ff7a45; --pri-d:#d95a28;
+          --ok:#2fbf71; --ok-d:#1f9455; --bad:#ef5b5b; --line:#e9dff2; --sky:#5b8def; --sky-d:#3f6dc4; --gold:#ffc23d; --gold-d:#d49a12; --r:22px; }
+  * { box-sizing:border-box; }
+  [hidden] { display:none !important; }
+  /* 3D pictures + animated buddy */
+  img.e3d { width:1.2em; height:1.2em; vertical-align:-.2em; object-fit:contain; }
+  .buddy { display:inline-block; animation:idle 2.6s ease-in-out infinite; transform-origin:50% 100%; }
+  .buddy img.e3d, .buddy { font-size:inherit; }
+  @keyframes idle { 0%,100% { transform:translateY(0) scale(1,1); } 45% { transform:translateY(-6px) scale(1,1.03); } 55% { transform:translateY(-6px) rotate(-4deg); } 80% { transform:translateY(0) scale(1.04,.96); } }
+  .buddy.cheer { animation:cheer .8s ease-out 2; }
+  @keyframes cheer { 0% { transform:translateY(0) rotate(0); } 30% { transform:translateY(-28px) rotate(-12deg) scale(1.15); } 60% { transform:translateY(0) rotate(10deg); } 100% { transform:translateY(0) rotate(0); } }
+  .cheerbox { display:flex; align-items:center; gap:12px; }
+  .cheerbox .buddy { font-size:3.2rem; }
+  .cheerbox .say { background:var(--card); border-radius:16px; padding:8px 14px; font-weight:900; font-size:1.3rem; position:relative; }
+  .combomsg { display:block; color:var(--pri-d); font-weight:900; font-size:1rem; margin-top:2px; }
+  .wallet { font-weight:900; background:#fff1e3; border-radius:14px; padding:4px 10px; white-space:nowrap; transition:transform .2s; }
+  .wallet.bump { transform:scale(1.25); }
+  .flycoin { position:fixed; width:34px; height:34px; z-index:40; pointer-events:none; transition:transform .8s cubic-bezier(.5,-.3,.7,1), opacity .8s; }
+  .earnline { text-align:center; font-weight:800; color:var(--ok-d); margin:10px 0 0; }
+  .week { display:flex; justify-content:space-between; gap:6px; margin-top:6px; }
+  .week div { flex:1; text-align:center; font-weight:800; font-size:.8rem; color:var(--muted); }
+  .week b { display:grid; place-items:center; height:40px; border-radius:12px; background:#f0e6f7; font-size:1.3rem; margin-bottom:3px; }
+  .week .on b { background:#ffe2d3; }
+  .week .today b { box-shadow:0 0 0 3px var(--pri); }
+  .streakhead { display:flex; align-items:center; gap:10px; font-weight:900; font-size:1.2rem; }
+  .streakhead .big { font-size:2.4rem; animation:idle 1.8s ease-in-out infinite; }
+  /* shop */
+  .aisles { display:flex; gap:8px; overflow-x:auto; padding:4px 2px 10px; }
+  .aisles button { background:var(--card); color:var(--ink); box-shadow:0 4px 0 #e3d8ee; padding:8px 14px; white-space:nowrap; font-size:.95rem; }
+  .aisles button[aria-pressed="true"] { background:var(--pri); color:var(--card); box-shadow:0 4px 0 var(--pri-d); }
+  .goods { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; }
+  .good { background:var(--card); border-radius:20px; box-shadow:0 5px 0 #e3d8ee; padding:12px 10px; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; color:var(--ink); }
+  .good .pic { font-size:4rem; line-height:1; height:4.4rem; display:grid; place-items:center; }
+  .good .pic img.e3d { width:4rem; height:4rem; }
+  .good b { font-size:.95rem; line-height:1.2; }
+  .good .price { font-weight:900; color:var(--ok-d); font-size:1.1rem; }
+  .good .save { width:100%; height:8px; }
+  .good small { color:var(--muted); font-weight:800; font-size:.75rem; }
+  .good.have { background:#d8f7e6; box-shadow:0 5px 0 var(--ok); }
+  .good.wear { background:#ffe2d3; box-shadow:0 5px 0 var(--pri); }
+  /* room */
+  .room { position:relative; border-radius:24px; overflow:hidden; box-shadow:0 6px 0 #0000001a; aspect-ratio:4/3.2; background:linear-gradient(#ffe9c7 0 58%, #c99a6b 58% 100%); }
+  .room::before { content:""; position:absolute; left:0; right:0; top:58%; height:10px; background:#a87a4f; }
+  .room .ledge { position:absolute; left:8%; right:8%; top:40%; height:12px; background:#b9855a; border-radius:6px; box-shadow:0 6px 0 #8f6440; }
+  .room .window { position:absolute; left:6%; top:6%; width:22%; height:24%; background:linear-gradient(#bfe6ff,#e8f6ff); border:8px solid #fffcf7; border-radius:10px; }
+  .slot { position:absolute; transform:translate(-50%,-100%); font-size:3rem; background:none; box-shadow:none; padding:0; line-height:1; }
+  .slot img.e3d { width:3.4rem; height:3.4rem; }
+  .slot.floor img.e3d { width:4.8rem; height:4.8rem; }
+  .slot.shelf img.e3d { width:3.2rem; height:3.2rem; }
+  .slot.sel { filter:drop-shadow(0 0 10px var(--pri)); }
+  .slot.pet { animation:walk 7s ease-in-out infinite alternate; }
+  @keyframes walk { 0% { margin-left:-30px; } 100% { margin-left:30px; } }
+  .room .me { position:absolute; left:50%; bottom:4%; transform:translateX(-50%); font-size:4.2rem; }
+  .room .me img.e3d { width:4.6rem; height:4.6rem; }
+  .slot { touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; }
+  .slot img { pointer-events:none; -webkit-user-drag:none; }
+  .slot.dragging { animation:none; cursor:grabbing; transform:translate(-50%,-100%) scale(1.18); filter:drop-shadow(0 10px 8px #0004); z-index:999 !important; }
+  .slot.hop { animation:hop .45s; }
+  @keyframes hop { 50% { transform:translate(-50%,-125%); } }
+  .toybox { display:flex; flex-wrap:wrap; gap:8px; min-height:70px; border:3px dashed var(--line); border-radius:18px; padding:8px; transition:background .15s; }
+  .toybox.over { background:#ffe2d3; border-color:var(--pri); }
+  /* grade badge under the buddy */
+  .mecol { display:flex; flex-direction:column; align-items:center; gap:4px; width:110px; }
+  .gradebar { display:flex; align-items:center; gap:6px; width:100%; font-weight:900; font-size:.85rem; }
+  .gradebar b { background:var(--ok); color:var(--card); border-radius:10px; padding:0 8px; }
+  .gradebar .bar { flex:1; height:10px; }
+  .bar.green > i { background:linear-gradient(90deg,#7be0a6,var(--ok)); }
+  .gradebar small { color:var(--muted); font-weight:900; }
+  /* journal */
+  .journalcard { width:100%; text-align:left; display:flex; align-items:center; gap:14px; background:var(--card); color:var(--ink); box-shadow:0 5px 0 #e3d8ee; padding:16px 18px; }
+  .journalcard .jpic { font-size:2.6rem; line-height:1; }
+  .journalcard small { display:block; color:var(--muted); font-weight:800; }
+  .journalcard.done { background:#d8f7e6; box-shadow:0 5px 0 var(--ok); }
+  #talkCard { margin-top:10px; }
+  .photo { width:100%; max-height:50vh; object-fit:contain; border-radius:14px; margin:.6em 0; background:#f3eefa; }
+  .parts { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:.4em 0; }
+  .parts span { background:#f3eefa; border-radius:12px; padding:6px 10px; font-weight:800; }
+  .modes { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .modes button { display:flex; flex-direction:column; align-items:center; gap:2px; font-size:1.3rem; padding:16px 8px; }
+  .modes button small { font-size:.85rem; opacity:.95; }
+  .modes button[aria-pressed="true"] { outline:4px solid var(--ink); }
+  .tips li { margin:4px 0; }
+  /* listening */
+  .lq .prompt { font-size:1.25rem; }
+  .opt.picked { background:#dbe6ff; box-shadow:0 5px 0 var(--sky); }
+  .timerrow { display:flex; align-items:center; gap:10px; margin-top:12px; }
+  .timerrow .timer { margin-top:0; flex:1; }
+  .timerrow b { min-width:3.2ch; text-align:right; font-weight:900; }
+  .donefor { font-weight:800; color:var(--muted); margin:0 0 4px; }
+  .concepts { text-align:left; list-style:none; padding:0; margin:0; }
+  .concepts li { display:flex; gap:10px; align-items:center; padding:6px 0; border-bottom:1px dashed var(--line); font-weight:700; }
+  [data-say].playing { outline:3px solid var(--sky); outline-offset:2px; animation:pulse 1s infinite; }
+  body { margin:0; min-height:100dvh; background:var(--bg); color:var(--ink);
+         font:18px/1.5 ui-rounded,"Segoe UI Rounded","Arial Rounded MT Bold","Segoe UI",system-ui,sans-serif; }
+  main { max-width:640px; margin:0 auto; padding:20px 16px 90px; }
+  h1 { font-size:2.2rem; margin:.2em 0; letter-spacing:-.02em; }
+  h2 { margin:.2em 0 .5em; font-size:1.35rem; }
+  h3 { margin:.8em 0 .3em; font-size:1.05rem; }
+  .muted { color:var(--muted); }
+  .card { background:var(--card); border-radius:var(--r); padding:20px; box-shadow:0 4px 0 #0000000d, 0 10px 30px #6b4c2a12; margin:16px 0; }
+  button { font:inherit; cursor:pointer; border:0; border-radius:16px; padding:12px 22px; font-weight:800;
+           background:var(--pri); color:var(--card); box-shadow:0 5px 0 var(--pri-d); transition:transform .08s, box-shadow .08s; }
+  button:active:not(:disabled) { transform:translateY(4px); box-shadow:0 1px 0 var(--pri-d); }
+  button:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline:3px solid var(--sky); outline-offset:2px; }
+  button.ghost { background:#efe7f7; color:var(--ink); box-shadow:0 5px 0 #d6cbe3; }
+  button.go { background:var(--ok); box-shadow:0 5px 0 var(--ok-d); }
+  button.icon { padding:8px 12px; }
+  button.big { width:100%; padding:16px; font-size:1.2rem; }
+  button:disabled { cursor:default; }
+  button.go:disabled, button.big:disabled { opacity:.45; }
+  input, textarea { font:inherit; width:100%; padding:12px 14px; border:2px solid var(--line); border-radius:14px; background:var(--card); color:var(--ink); }
+  textarea { min-height:130px; resize:vertical; margin-bottom:12px; }
+  label { font-weight:800; display:block; margin:10px 0 6px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+  .grow { flex:1; }
+  .center { text-align:center; }
+  .bar { height:14px; background:#f0e6f7; border-radius:99px; overflow:hidden; }
+  .bar > i { display:block; height:100%; width:0; background:linear-gradient(90deg,#ffb347,var(--pri)); border-radius:99px; transition:width .6s; }
+  .pill { font-weight:800; font-size:1.15rem; background:#fff1e3; border-radius:14px; padding:4px 12px; white-space:nowrap; }
+
+  /* home */
+  .players { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:14px; }
+  .player { position:relative; background:var(--card); color:var(--ink); box-shadow:0 5px 0 #e3d8ee; display:flex; flex-direction:column; align-items:center; padding:16px 10px; }
+  .player .av { font-size:2.7rem; line-height:1.1; }
+  .player small { color:var(--muted); font-weight:700; }
+  .crown { position:absolute; top:-14px; right:10px; font-size:1.6rem; }
+  .avatars { display:flex; flex-wrap:wrap; gap:8px; }
+  .avatars button { font-size:1.6rem; padding:6px 10px; background:var(--card); box-shadow:0 4px 0 #e3d8ee; }
+  .avatars button[aria-pressed="true"] { background:#ffe2d3; box-shadow:0 4px 0 var(--pri); }
+
+  /* hub */
+  .hubtop { display:flex; align-items:center; gap:10px; }
+  .hubtop .av { font-size:3.4rem; line-height:1; background:none; box-shadow:none; padding:0; }
+  .bubble { position:relative; background:var(--card); border-radius:20px; padding:14px 18px; font-weight:800; font-size:1.15rem; margin:14px 0 4px; box-shadow:0 4px 0 #0000000d; }
+  .bubble::before { content:""; position:absolute; top:-10px; left:26px; border:10px solid transparent; border-top:0; border-bottom-color:var(--card); }
+  .continue { width:100%; padding:22px 20px; margin:18px 0 6px; font-size:1.7rem; border-radius:26px; display:flex; flex-direction:column; align-items:center; gap:2px; animation:breathe 2.4s ease-in-out infinite; }
+  .continue small { font-size:1rem; font-weight:700; opacity:.92; }
+  @keyframes breathe { 50% { transform:scale(1.025); } }
+  .goalrow { display:flex; align-items:center; gap:12px; font-weight:800; }
+  .goalrow .bar { flex:1; height:18px; }
+  .chest { font-size:2rem; }
+  .journey { display:flex; align-items:center; overflow-x:auto; padding:6px 2px 4px; }
+  .stop { display:flex; flex-direction:column; align-items:center; min-width:46px; font-weight:800; font-size:.8rem; color:var(--muted); }
+  .stop b { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:#efe7f7; font-size:1rem; color:var(--muted); }
+  .stop.done b { background:var(--ok); color:var(--card); }
+  .stop.here b { background:var(--pri); color:var(--card); width:46px; height:46px; font-size:1.3rem; box-shadow:0 0 0 5px #ffd9c7; }
+  .stop.goal b { background:var(--gold); font-size:1.3rem; }
+  .track { flex:1; min-width:14px; height:5px; background:#efe7f7; border-radius:9px; margin-bottom:18px; }
+  .track.done { background:var(--ok); }
+  .nav { position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:center; gap:8px; padding:10px; background:#fff6e5ee; backdrop-filter:blur(6px); border-top:2px solid var(--line); z-index:10; }
+  .nav button { background:none; box-shadow:none; color:var(--ink); padding:6px 14px; display:flex; flex-direction:column; align-items:center; font-size:1.5rem; line-height:1.1; }
+  .nav button small { font-size:.75rem; font-weight:800; color:var(--muted); }
+  .nav button[aria-current="page"] small { color:var(--pri-d); }
+
+  /* map */
+  .grade > summary { cursor:pointer; list-style:none; }
+  .grade > summary::-webkit-details-marker { display:none; }
+  .grade > summary h2::after { content:" ▾"; color:var(--muted); }
+  .grade:not([open]) > summary h2::after { content:" ▸"; }
+  .grade h2 small { color:var(--muted); font-weight:700; font-size:.9rem; }
+  .grade.locked { opacity:.6; }
+  .unit { border-top:2px dashed var(--line); padding:12px 0 4px; }
+  .unit h3 { display:flex; gap:8px; align-items:center; margin:0 0 28px; }
+  .steps { display:flex; flex-wrap:wrap; gap:14px; }
+  .nodewrap { display:flex; flex-direction:column; align-items:center; position:relative; width:80px; text-align:center; }
+  .nodewrap small { font-weight:700; font-size:.75rem; color:var(--muted); line-height:1.2; }
+  .node { width:60px; height:60px; border-radius:50%; font-size:1.6rem; padding:0; background:var(--ok); box-shadow:0 5px 0 var(--ok-d); }
+  .node.boss { width:80px; height:80px; background:var(--gold); box-shadow:0 6px 0 var(--gold-d); font-size:2.2rem; }
+  .node:disabled { background:#e6deee; box-shadow:0 5px 0 #cfc4dc; cursor:not-allowed; }
+  .start { position:absolute; top:-24px; background:var(--ink); color:var(--card); font-weight:800; font-size:.7rem; padding:2px 8px; border-radius:10px; }
+  .st { height:1.1em; font-size:.75rem; }
+  .bosswrap { display:flex; align-items:center; gap:14px; border-top:2px dashed var(--line); padding-top:14px; margin-top:8px; }
+
+  /* me + shop */
+  .badges { display:grid; grid-template-columns:repeat(auto-fill,minmax(92px,1fr)); gap:10px; }
+  .badge { text-align:center; background:#fff1e3; border-radius:16px; padding:10px 6px; font-size:.75rem; font-weight:800; }
+  .badge span { display:block; font-size:2rem; }
+  .badge.off { filter:grayscale(1); opacity:.35; }
+  .strand { display:grid; grid-template-columns:120px 1fr 44px; gap:10px; align-items:center; margin:6px 0; font-weight:700; font-size:.9rem; }
+  .strand .bar > i.low { background:var(--bad); } .strand .bar > i.mid { background:var(--gold); } .strand .bar > i.hi { background:var(--ok); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; }
+  .chip { background:#f4eefa; border-radius:12px; padding:3px 10px; font-size:.85rem; font-weight:700; }
+  .chip.weak { background:#ffe0e0; } .chip.strong { background:#d8f7e6; } .chip.checkup { background:#fff1c9; }
+  .shop { display:grid; grid-template-columns:repeat(auto-fill,minmax(110px,1fr)); gap:12px; }
+  .shop button { background:var(--card); color:var(--ink); box-shadow:0 5px 0 #e3d8ee; display:flex; flex-direction:column; align-items:center; padding:12px 6px; }
+  .shop button .em { font-size:2.6rem; line-height:1.2; }
+  .shop button small { font-weight:800; color:var(--muted); }
+  .shop button.on { background:#ffe2d3; box-shadow:0 5px 0 var(--pri); }
+  .shop button.cant { opacity:.55; }
+
+  /* lesson */
+  .topbar { display:flex; align-items:center; gap:12px; }
+  .combo { font-weight:900; color:var(--pri-d); min-width:70px; text-align:right; font-size:1.2rem; }
+  .combo.pop { animation:pop .35s; }
+  @keyframes pop { 50% { transform:scale(1.5); } }
+  .timer { height:10px; border-radius:99px; background:#f0e6f7; margin-top:12px; overflow:hidden; }
+  .timer > i { display:block; height:100%; width:100%; background:var(--sky); border-radius:99px; }
+  .timer > i.low { background:var(--bad); }
+  .tag { font-weight:800; color:var(--muted); font-size:.95rem; margin-bottom:6px; }
+  .tag .again { background:#fff1c9; color:var(--ink); border-radius:10px; padding:1px 8px; margin-left:6px; }
+  .word { font-size:2.6rem; font-weight:900; letter-spacing:-.02em; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .meaning { font-size:1.35rem; font-weight:700; margin:.3em 0; }
+  .example { font-size:1.15rem; color:var(--muted); }
+  .example b { color:var(--pri-d); }
+  .teach h2 { font-size:1.7rem; }
+  .teach .body { font-size:1.25rem; }
+  .teach ul { padding-left:1.2em; font-size:1.15rem; }
+  .passage { white-space:pre-wrap; font-size:1.1rem; background:#fff1e3; border-radius:16px; padding:14px 16px; max-height:40dvh; overflow:auto; }
+  .prompt { font-size:1.6rem; font-weight:900; line-height:1.3; white-space:pre-wrap; }
+  .ask { font-weight:800; color:var(--muted); margin:.4em 0 0; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media (max-width:560px) { .opts { grid-template-columns:1fr; } }
+  .opt { background:var(--card); color:var(--ink); box-shadow:0 5px 0 #e3d8ee; text-align:left; display:flex; gap:10px; align-items:center; min-height:64px; }
+  .opt kbd { font:inherit; font-size:.8rem; color:var(--muted); border:2px solid var(--line); border-radius:8px; padding:0 7px; }
+  .opt.right { background:#d8f7e6; box-shadow:0 5px 0 var(--ok); }
+  .opt.wrong { background:#ffe0e0; box-shadow:0 5px 0 var(--bad); animation:shake .3s; }
+  @keyframes shake { 25% { transform:translateX(-6px); } 75% { transform:translateX(6px); } }
+  .tiles, .built { display:flex; flex-wrap:wrap; gap:10px; min-height:60px; }
+  .built { border-bottom:3px dashed var(--line); padding:8px 0 12px; margin-bottom:14px; }
+  .tile { background:var(--card); color:var(--ink); box-shadow:0 4px 0 #e3d8ee; padding:10px 16px; font-size:1.2rem; }
+  .spellin { font-size:1.6rem; text-align:center; letter-spacing:.05em; margin:10px 0 14px; }
+  .material { font-size:1.3rem; font-weight:700; white-space:pre-wrap; }
+  .talkrec { text-align:center; } .talkrec .recdot { font-size:1.3rem; font-weight:900; margin:.2em 0; }
+  .talkrec .recdot b { font-variant-numeric:tabular-nums; } .talkrec .row { justify-content:center; gap:8px; flex-wrap:wrap; }
+  .meter { height:16px; border-radius:99px; background:#f0e6f7; overflow:hidden; margin:10px auto; max-width:360px; }
+  .meter > i { display:block; height:100%; width:0; background:var(--ok, #3cb371); transition:width .1s; }
+  .rubric { text-align:left; margin:.6em 0; } .rubric li { margin:.35em 0; list-style:none; }
+  .rubric .rb { display:inline-block; width:90px; height:9px; border-radius:9px; background:#eee; overflow:hidden; vertical-align:middle; margin:0 6px; }
+  .rubric .rb i { display:block; height:100%; } .rubric small { display:block; color:var(--muted); margin-left:.2em; }
+  .heardtext .uc { text-decoration:underline wavy #e07b00; text-underline-offset:3px; }
+  .mic { width:120px; height:120px; border-radius:50%; font-size:3rem; padding:0; margin:10px auto 6px; display:block; background:var(--sky); box-shadow:0 6px 0 var(--sky-d); }
+  .mic.rec { background:var(--bad); box-shadow:0 6px 0 #c43f3f; animation:pulse 1s infinite; }
+  @keyframes pulse { 50% { transform:scale(1.08); } }
+  .micnote { text-align:center; font-weight:800; color:var(--muted); margin:0; }
+  .skip { display:block; margin:14px auto 0; font-size:.9rem; padding:8px 16px; }
+  .listen { display:flex; gap:12px; align-items:center; justify-content:center; margin-bottom:14px; }
+  .note { color:var(--muted); font-style:italic; white-space:pre-wrap; }
+  .feedback { position:sticky; bottom:12px; border-radius:var(--r); padding:16px 20px; margin-top:16px; font-size:1.05rem; box-shadow:0 10px 30px #6b4c2a22; }
+  .feedback.good { background:#d8f7e6; } .feedback.bad { background:#ffe0e0; }
+  .feedback b { font-size:1.4rem; }
+  .feedback p { white-space:pre-wrap; margin:.4em 0 .8em; }
+  .float { position:fixed; left:50%; top:38%; transform:translateX(-50%); font-size:2rem; font-weight:900; color:var(--ok-d); pointer-events:none; animation:up 1.1s ease-out forwards; white-space:nowrap; }
+  @keyframes up { to { transform:translate(-50%,-90px); opacity:0; } }
+
+  /* done */
+  #done { text-align:center; }
+  .bigstars { font-size:4rem; letter-spacing:8px; }
+  .bigstars span { display:inline-block; filter:grayscale(1); opacity:.3; }
+  .bigstars span.on { filter:none; opacity:1; animation:starin .5s backwards; }
+  @keyframes starin { from { transform:scale(0) rotate(-90deg); } }
+  .score { font-size:1.4rem; font-weight:900; }
+  .rewards { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin:16px 0; }
+  .rewards div { background:var(--card); border-radius:16px; padding:10px 18px; box-shadow:0 4px 0 #e3d8ee; font-weight:900; font-size:1.3rem; animation:starin .4s backwards; }
+  .rewards small { display:block; color:var(--muted); font-size:.75rem; font-weight:800; }
+  .remember { text-align:left; }
+  .remember li { margin:6px 0; }
+  .remember .q { color:var(--muted); }
+  .unlock { background:#fff1c9; border-radius:14px; padding:10px 14px; font-weight:800; margin:8px auto; max-width:420px; }
+
+  .toast { position:fixed; left:50%; bottom:90px; transform:translateX(-50%); background:var(--ink); color:var(--card); padding:12px 20px; border-radius:14px; font-weight:800; max-width:90vw; z-index:20; text-align:center; }
+  .confetti { position:fixed; top:-40px; font-size:28px; pointer-events:none; animation:fall 1.8s linear forwards; z-index:30; }
+  @keyframes fall { to { transform:translateY(110dvh) rotate(540deg); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before { animation:none !important; } .confetti { display:none; } }
+  body.calm *, body.calm *::before { animation:none !important; transition:none !important; } body.calm .confetti, body.calm .flycoin { display:none; }
+  body.easy { font-family:Verdana,Tahoma,"Segoe UI",sans-serif; letter-spacing:.04em; word-spacing:.16em; line-height:1.7; }
+  .settings label { display:flex; align-items:center; gap:10px; margin:.5em 0; } .settings input[type=checkbox] { width:auto; transform:scale(1.4); } .settings select { font:inherit; padding:6px; border-radius:10px; }
+</style>
+</head>
+<body>
+<main>
+  <section id="home">
+    <h1>🌟 Word Quest</h1>
+    <p class="muted">Who's playing?</p>
+    <div id="players" class="players"></div>
+    <form id="newPlayer" class="card">
+      <h2>New player</h2>
+      <div class="row">
+        <div class="grow"><label for="pname">Your name</label><input id="pname" maxlength="20" autocomplete="off" required></div>
+        <div style="width:110px"><label for="page">Age</label><input id="page" type="number" min="4" max="16" required></div>
+      </div>
+      <label>Pick your buddy</label>
+      <div id="avatars" class="avatars"></div>
+      <p><button type="submit">Let's go! 🚀</button></p>
+    </form>
+  </section>
+
+  <section id="hub" hidden>
+    <div class="hubtop">
+      <div class="mecol"><button class="av" id="hubAv" aria-label="My room"></button><div class="gradebar" id="gradeBar"></div></div>
+      <div class="grow"></div>
+      <span class="pill" id="hubStreak" title="Days in a row"></span>
+      <span class="pill" id="hubCoins" title="My money"></span>
+    </div>
+    <div class="bubble" id="bubble"></div>
+    <button class="continue" id="continue"></button>
+    <button class="journalcard" id="journalCard"></button>
+    <button class="journalcard" id="talkCard"></button>
+    <div class="card">
+      <div class="goalrow"><span>🎯</span><div class="bar"><i id="goalBar"></i></div><span class="chest" id="chest" title="Fill the bar to open today's chest">🎁</span></div>
+      <p class="muted center" id="goalText" style="margin:.4em 0 0;font-weight:700;font-size:.9rem"></p>
+    </div>
+    <div class="card" id="streakCard">
+      <div class="streakhead"><span class="big" id="streakFire"></span><span id="streakText"></span></div>
+      <div class="week" id="week"></div>
+      <p class="muted center" id="milestone" style="margin:.5em 0 0;font-weight:700;font-size:.9rem"></p>
+    </div>
+    <div class="card" id="journeyCard">
+      <div class="journey" id="journey"></div>
+      <p class="center" id="journeyText" style="margin:.2em 0 0;font-weight:800"></p>
+    </div>
+  </section>
+
+  <section id="map" hidden><h1>🗺️ My Map</h1><div id="grades"></div></section>
+  <section id="me" hidden><div id="meBox"></div></section>
+  <section id="room" hidden><div id="roomBox"></div></section>
+  <section id="shop" hidden><div id="shopBox"></div></section>
+  <section id="journal" hidden><div id="journalBox"></div></section>
+
+  <section id="lesson" hidden>
+    <div class="topbar">
+      <button class="ghost icon" id="quit" aria-label="Quit lesson">✕</button>
+      <div class="bar grow" aria-hidden="true"><i id="lprog"></i></div>
+      <span class="combo" id="combo" aria-live="polite"></span>
+      <span class="wallet" id="wallet" title="My money"></span>
+    </div>
+    <div class="timerrow" id="timerWrap" hidden><div class="timer" aria-hidden="true"><i id="timer"></i></div><b id="secs" aria-live="off"></b></div>
+    <div id="stage"></div>
+    <div id="feedback" class="feedback" hidden aria-live="polite"></div>
+  </section>
+
+  <section id="done" hidden>
+    <div id="doneBox"></div>
+    <button class="go big" id="doneNext" style="margin-top:10px">Continue ▶</button>
+    <p><button class="ghost" id="doneHome">Home</button></p>
+  </section>
+</main>
+
+<nav class="nav" id="nav" hidden>
+  <button data-go="hub"><span>▶️</span><small>Play</small></button>
+  <button data-go="room"><span data-pic="🏠"></span><small>My Room</small></button>
+  <button data-go="shop"><span data-pic="🛍️"></span><small>Shop</small></button>
+  <button data-go="map"><span data-pic="🗺️"></span><small>Map</small></button>
+  <button data-go="me"><span data-pic="📊"></span><small>Me</small></button>
+  <button data-go="switch"><span data-pic="👥"></span><small>Switch</small></button>
+</nav>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ORDER = ['K','1','2','3','4','5','6','7'];
+const PRAISE = ['Awesome!','Great job!','You got it!','Brilliant!','Super!','Nailed it!','Wow!'];
+const STRANDS = {phonics:'🔤 Phonics', vocab:'📚 Vocabulary', wordparts:'🧩 Word parts', spelling:'🐝 Spelling', grammar:'⚙️ Grammar',
+                 sentences:'🧱 Sentences', reading:'📖 Reading', writing:'✍️ Writing', media:'📺 Media', listening:'🎧 Listening', speaking:'🎤 Speaking', dictation:'✍️ Dictation',
+                 language:'✏️ Writing habits'};
+const gradeName = k => k === 'K' ? 'Kindergarten' : 'Grade ' + k;
+const pick = a => a[Math.floor(Math.random() * a.length)];
+// 3D picture for an emoji (local Fluent 3D set); falls back to the plain emoji if there's no picture
+const cp = e => [...e].map(c => c.codePointAt(0).toString(16)).filter(x => x !== 'fe0f').join('-');
+const pic = (e, cls = '') => `<img class="e3d ${cls}" src="/assets/3d/${cp(e)}.png" alt="${esc(e)}" onerror="this.outerHTML=this.alt">`;
+const buddy = (e, cls = '') => `<span class="buddy ${cls}">${pic(e)}</span>`;
+const fmt = c => c < 100 ? `${c}¢` : `$${(c / 100).toFixed(2)}`;   // 1 coin = 1 cent
+document.querySelectorAll('[data-pic]').forEach(el => el.innerHTML = pic(el.dataset.pic));
+let me = null, plan = null, shop = null, run = null, idx = 0, tick = null, t0 = 0, busy = false, avatar = null, finishing = false;
+const gradeTag = k => k === 'K' ? 'K' : 'G' + k;
+
+let version = null;
+async function api(path, body) {
+  let r, d;
+  try { r = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {}); d = await r.json(); }
+  catch { throw new Error(path === '/api/job' ? 'net' : "Couldn't reach the game. Check the Wi-Fi and try again!"); }
+  const v = r.headers.get('X-Version');   // the game was updated: reload this page (new code, same progress)
+  if (v && version && v !== version) { location.reload(); return new Promise(() => {}); }
+  version = version || v;
+  if (!r.ok) throw new Error(d.error || 'Oops, something went wrong');
+  return d;
+}
+function show(id) {
+  stopVoice();   // a new screen: whatever was being read out no longer applies
+  document.querySelectorAll('main > section').forEach(s => s.hidden = s.id !== id);
+  $('#nav').hidden = !['hub', 'map', 'me', 'shop', 'room'].includes(id);
+  document.querySelectorAll('.nav button').forEach(b => b.dataset.go === id ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  window.scrollTo(0, 0);
+}
+function toast(msg, ms = 3500) {
+  const t = Object.assign(document.createElement('div'), {className:'toast', textContent:msg, role:'status'});
+  document.body.append(t); setTimeout(() => t.remove(), ms);
+}
+let player = null, speaking = '';
+function stopVoice() {
+  document.querySelectorAll('[data-say].playing').forEach(b => b.classList.remove('playing'));
+  speechSynthesis.cancel();
+  if (player) { player.pause(); player.removeAttribute('src'); player.load(); }   // also cancels audio still downloading
+  player = null; speaking = '';
+}
+function say(text) {  // clear, slower local voice (Piper on this computer); browser voice only if that's unavailable
+  text = String(text ?? '').trim(); if (!text) return;
+  stopVoice();
+  const a = player = new Audio('/api/tts?t=' + encodeURIComponent(text.slice(0, 800)));
+  speaking = text;
+  a.onended = () => { if (player === a) { speaking = ''; document.querySelectorAll('[data-say].playing').forEach(b => b.classList.remove('playing')); } };
+  a.onerror = () => { if (player === a) browserSay(text); };   // ignore errors from audio we already stopped
+  a.play().catch(err => { if (player === a && err.name !== 'AbortError') browserSay(text); });
+}
+function browserSay(text) {
+  speechSynthesis.cancel();
+  const u = Object.assign(new SpeechSynthesisUtterance(text.replace(/_+/g, 'blank')), {rate:.8, lang:'en-CA'});
+  u.onend = () => { if (speaking === text) speaking = ''; };
+  speechSynthesis.speak(u);
+}
+let rec = null, recMs = 0;   // recMs: how long the last recording was (reading speed)
+function record(btn, maxSec) {  // tap to start, tap again to stop; resolves to a data: URL
+  return new Promise(async (resolve, reject) => {
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); }
+    catch { return reject(new Error('Please allow the microphone, or tap Skip.')); }
+    const chunks = [];
+    stopVoice();
+    rec = new MediaRecorder(stream); const r0 = performance.now();
+    rec.ondataavailable = e => chunks.push(e.data);
+    const limit = setTimeout(() => rec && rec.stop(), maxSec * 1000);
+    rec.onstop = () => {
+      clearTimeout(limit); stream.getTracks().forEach(t => t.stop()); rec = null; recMs = Math.round(performance.now() - r0);
+      const fr = new FileReader(); fr.onload = () => resolve(fr.result); fr.readAsDataURL(new Blob(chunks, {type: 'audio/webm'}));
+    };
+    rec.start(); btn.classList.add('rec'); btn.textContent = '⏹️';
+    btn.nextElementSibling.textContent = 'Listening… tap to stop';
+  });
+}
+async function micTap(btn, maxSec, onAudio, lesson = true) {
+  if (busy) return;
+  if (rec) return rec.stop();
+  try {
+    const audio = await record(btn, maxSec);
+    btn.classList.remove('rec'); btn.textContent = '🦉'; btn.disabled = true;
+    btn.nextElementSibling.textContent = 'Checking…';
+    if ((lesson && !run) || !document.body.contains(btn) || btn.closest('section').hidden) return;   // left while recording
+    await onAudio(audio);
+  } catch (e) {
+    toast(e.message); btn.classList.remove('rec'); btn.textContent = '🎤'; btn.disabled = false;
+    btn.nextElementSibling.textContent = 'Tap to try again'; busy = false;
+  }
+}
+// Long answers (Think & Talk, lesson talks). The kid starts when ready, sees a timer and a sound meter (so a mic that
+// hears nothing is noticed at once), and "I'm done" pauses and asks before anything is sent. Chunks are saved every
+// second and the screen is kept awake, so a long answer isn't lost.
+function talkRecorder(host, maxSec, onAudio, onSkip) {
+  host.innerHTML = `<div class="talkrec">
+    <div data-tr="ready"><button class="go big" data-tr="start">🎤 I'm ready, start!</button>
+      <p class="micnote">Think first. Then tap and talk as long as you need (up to ${Math.round(maxSec / 60) || 1} min).</p></div>
+    <div data-tr="live" hidden><p class="recdot">🔴 Recording <b data-tr="time">0:00</b></p>
+      <div class="meter" aria-hidden="true"><i data-tr="lvl"></i></div>
+      <p class="micnote" data-tr="hint" aria-live="polite">Take your time. Tap “I'm done” when you finish.</p>
+      <button class="go big" data-tr="done">✋ I'm done</button></div>
+    <div data-tr="confirm" hidden><p class="ask" data-tr="ask"></p>
+      <button class="go big" data-tr="yes">✅ Yes, check my answer</button>
+      <div class="row" style="margin-top:8px"><button class="ghost" data-tr="more">🎤 No, keep talking</button><button class="ghost" data-tr="again">🔁 Start over</button></div></div>
+    <p data-tr="sending" hidden class="micnote">🦉 Writing down what you said, word for word…</p>
+    ${onSkip ? '<button class="ghost skip" id="skip" data-tr="skip">Can\'t talk right now? Skip</button>' : ''}</div>`;
+  const q = k => host.querySelector(`[data-tr="${k}"]`);
+  const view = v => ['ready', 'live', 'confirm', 'sending'].forEach(k => q(k).hidden = k !== v);
+  let stream, mr, chunks, actx, an, tick, lock, talked = 0, loud = 0, state = 'ready';
+  const clock = ms => `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}`;
+  const cleanup = () => {
+    clearInterval(tick); if (stream) stream.getTracks().forEach(t => t.stop());
+    if (actx) actx.close().catch(() => {}); if (lock) lock.release().catch(() => {});
+    if (rec === mr) rec = null;
+  };
+  async function start() {
+    try { stream = await navigator.mediaDevices.getUserMedia({audio: true}); }
+    catch { return toast('Please allow the microphone, or tap Skip.'); }
+    stopVoice(); chunks = []; talked = 0; loud = 0;
+    mr = new MediaRecorder(stream); rec = mr;
+    mr.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+    mr.start(1000);
+    try { lock = await navigator.wakeLock?.request('screen'); } catch {}
+    try { actx = new AudioContext(); an = actx.createAnalyser(); an.fftSize = 512; actx.createMediaStreamSource(stream).connect(an); } catch { an = null; }
+    const buf = new Uint8Array(512);
+    state = 'rec'; view('live'); q('hint').textContent = "Take your time. Tap “I'm done” when you finish.";
+    tick = setInterval(() => {
+      if (!document.body.contains(host)) { state = 'gone'; try { mr.stop(); } catch {} return cleanup(); }   // left the page
+      if (state !== 'rec') return;
+      talked += 100; q('time').textContent = clock(talked);
+      if (an) {
+        an.getByteTimeDomainData(buf);
+        const lvl = Math.sqrt(buf.reduce((a, v) => a + (v - 128) ** 2, 0) / buf.length) / 40;
+        q('lvl').style.width = Math.min(100, lvl * 100) + '%';
+        if (lvl > 0.12) loud = talked;
+        if (talked > 6000 && talked - loud > 6000) q('hint').textContent = "🙉 I can't hear you. Is the microphone on? Talk a bit louder.";
+        else if (loud === talked) q('hint').textContent = maxSec * 1000 - talked < 20000 ? '⏳ 20 seconds left. Finish your idea!' : "👂 I'm listening… Tap “I'm done” when you finish.";
+      }
+      if (talked >= maxSec * 1000) { q('hint').textContent = "⏰ That's the time limit."; finish(); }
+    }, 100);
+  }
+  function finish() {   // stop for real and send
+    state = 'sending'; view('sending');
+    if (rec === mr) rec = null;
+    mr.onstop = () => {
+      cleanup();
+      const fr = new FileReader();
+      fr.onload = () => onAudio(fr.result, talked);
+      fr.readAsDataURL(new Blob(chunks, {type: mr.mimeType || 'audio/mp4'}));
+    };
+    mr.stop();
+  }
+  q('start').onclick = start;
+  q('done').onclick = () => {
+    state = 'paused'; try { mr.pause(); } catch {}
+    q('ask').innerHTML = talked < 5000 ? `That was very short (${clock(talked)}). Are you sure you're finished?` : `Are you finished? You talked for <b>${clock(talked)}</b>.`;
+    view('confirm');
+  };
+  q('more').onclick = () => { state = 'rec'; try { mr.resume(); } catch {} view('live'); };
+  q('again').onclick = () => { state = 'gone'; mr.onstop = null; try { mr.stop(); } catch {} cleanup(); start(); };
+  q('yes').onclick = finish;
+  if (onSkip) q('skip').onclick = () => { if (state === 'rec' || state === 'paused') { state = 'gone'; try { mr.stop(); } catch {} cleanup(); } onSkip(); };
+}
+// what the checker found in a journal or talk: used right after it, and in the history
+const PART_NAMES = {content: '💬 Ideas', clarity: '🗣️ Clear speech', fluency: '🌊 Smooth talking', writing: '✏️ Writing', spelling: '🔤 Spelling', handwriting: '🖋️ Handwriting'};
+function analysisHtml(h) {
+  const P = h.parts, S = h.speech, col = v => v >= 85 ? 'var(--ok, #3cb371)' : v >= 60 ? '#f0a020' : 'var(--bad, #e05a5a)';
+  const unclear = new Set(((S && S.unclear) || []).map(w => w.toLowerCase()));
+  const text = esc((h.heard || h.read || h.text || '').replace(/^(📷|🎤) /u, ''))
+    .replace(/[A-Za-z']+/g, w => unclear.has(w.toLowerCase()) ? `<span class="uc" title="Not clear">${w}</span>` : w);
+  const pron = h.pronunciation || [], tipped = new Set(pron.map(m => m.heard.toLowerCase()));
+  const rest = [...unclear].filter(w => !tipped.has(w));
+  return `${P ? `<div class="parts">${Object.entries(P).map(([k, v]) => `<span>${PART_NAMES[k] || k} ${v}%</span>`).join('')}</div>` : ''}
+    ${h.rubric && h.rubric.length ? `<ul class="rubric">${h.rubric.map(r => `<li><b>${esc(r.label)}</b><span class="rb"><i style="width:${r.score}%;background:${col(r.score)}"></i></span>${r.score}%<small>${esc(r.note)}</small></li>`).join('')}</ul>` : ''}
+    ${S ? `<p class="muted">⏱️ ${Math.floor(S.secs / 60)}:${String(S.secs % 60).padStart(2, '0')} · ${S.words} words · ${S.wpm} words a minute ${S.wpm < S.pace[0] ? '(a bit slow: aim for ' + S.pace[0] + '–' + S.pace[1] + ')' : S.wpm > S.pace[1] ? '(a bit fast: aim for ' + S.pace[0] + '–' + S.pace[1] + ')' : '(a good pace)'}
+      · ${S.fillers} um/uh${S.repeats ? ` · ${S.repeats} repeated word${S.repeats > 1 ? 's' : ''}` : ''} · ${S.pauses} long pause${S.pauses === 1 ? '' : 's'} · ${S.clarity}% of words clear</p>` : ''}
+    ${text ? `<p class="note heardtext">${h.read ? '📖 I read' : '🎧 I heard'}: “${text}”${unclear.size ? '<br><small class="muted">Wavy line = a word I couldn\'t hear clearly.</small>' : ''}</p>` : ''}
+    ${pron.length || rest.length ? `<div class="remember"><h3>🗣️ Say these clearly</h3><ul class="tips">${pron.map(m => `<li>“${esc(m.heard)}” → <b>${esc(m.meant)}</b>${m.tip ? `: ${esc(m.tip)}` : ''}</li>`).join('')}${rest.length ? `<li>Hard to hear: ${rest.map(esc).join(', ')}</li>` : ''}</ul></div>` : ''}
+    <p>${esc(h.feedback || '')}</p>
+    ${h.spelling && h.spelling.length ? `<div class="remember"><h3>🔤 Spelling to practise</h3><ul class="tips">${h.spelling.map(m => `<li><s>${esc(m.wrong)}</s> → <b>${esc(m.fix)}</b></li>`).join('')}</ul></div>` : ''}
+    ${h.hand_tip ? `<p class="remember">🖋️ <b>Handwriting tip:</b> ${esc(h.hand_tip)}</p>` : ''}
+    ${h.tips && h.tips.length ? `<div class="remember"><h3>✏️ Next time, try this</h3><ul class="tips">${h.tips.map(t => `<li>${esc(t)}</li>`).join('')}</ul></div>` : ''}
+    ${h.example ? `<p class="remember">💡 <b>Here's one way to say it:</b> ${esc(h.example)}</p>` : ''}`;
+}
+const micHtml = `<button class="mic" id="mic" aria-label="Record">🎤</button><p class="micnote">Tap to talk</p>
+  <button class="ghost skip" id="skip">Can't talk right now? Skip</button>`;
+let ac;
+function sound(kind) {  // 'ok' | 'bad' | 'win'
+  try {
+    ac ||= new AudioContext();
+    const notes = kind === 'win' ? [523, 659, 784, 1047] : kind === 'ok' ? [660, 990] : [220, 180];
+    notes.forEach((f, i) => {
+      const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + i * .09;
+      o.connect(g); g.connect(ac.destination); o.frequency.value = f;
+      g.gain.setValueAtTime(.11, t); g.gain.exponentialRampToValueAtTime(.001, t + .25); o.start(t); o.stop(t + .26);
+    });
+  } catch {}
+}
+function confetti() {
+  for (let i = 0; i < 28; i++) {
+    const c = Object.assign(document.createElement('span'), {className:'confetti', textContent:['🎉','⭐','🪙','🎈'][i % 4]});
+    c.style.left = Math.random() * 100 + 'vw'; c.style.animationDelay = Math.random() * .6 + 's';
+    document.body.append(c); setTimeout(() => c.remove(), 2600);
+  }
+}
+function float(text) {
+  const f = Object.assign(document.createElement('div'), {className:'float', textContent:text});
+  document.body.append(f); setTimeout(() => f.remove(), 1100);
+}
+const sayBtn = (text, label = 'Read aloud') => `<button type="button" class="ghost icon" data-say="${esc(text)}" aria-label="${label}">🔊</button>`;
+document.addEventListener('click', e => {  // 🔊 buttons: tap to play, tap again to stop
+  const b = e.target.closest('[data-say]'); if (!b) return;
+  if (speaking === b.dataset.say.trim()) return stopVoice();
+  say(b.dataset.say); b.classList.add('playing');
+});
+
+// ---------- players ----------
+async function home() {
+  shop ||= await api('/api/shop');
+  avatar ||= shop.free[0];
+  const ps = await api('/api/profiles');
+  $('#players').innerHTML = ps.map((p, i) => `
+    <button class="player" data-id="${p.id}">
+      ${i === 0 && p.xp > 0 ? '<span class="crown" title="Top player">👑</span>' : ''}
+      <span class="av">${buddy(p.avatar)}</span><b>${esc(p.name)}</b>
+      <small>🔥 ${p.streak} · 💰 ${fmt(p.coins)}</small></button>`).join('')
+    || '<p class="muted">No players yet. Make one below!</p>';
+  $('#avatars').innerHTML = shop.free.map(a => `<button type="button" data-a="${a}" aria-pressed="${a === avatar}">${pic(a)}</button>`).join('');
+  show('home');
+}
+$('#avatars').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  avatar = b.dataset.a;
+  $('#avatars').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+};
+$('#players').onclick = e => { const b = e.target.closest('.player'); if (b) { localStorage.player = b.dataset.id; hub(); } };
+$('#newPlayer').onsubmit = async e => {
+  e.preventDefault();
+  try {
+    const {id} = await api('/api/profiles', {name:$('#pname').value, age:$('#page').value, avatar});
+    localStorage.player = id; e.target.reset(); hub();
+  } catch (err) { toast(err.message); }
+};
+
+// ---------- hub: one big button ----------
+async function load() {
+  plan = await api('/api/plan', {profile_id: +localStorage.player});
+  me = plan.profile; applySettings();
+}
+function applySettings() { document.body.classList.toggle('calm', !!me.settings.calm); document.body.classList.toggle('easy', !!me.settings.easy); }
+async function hub() {
+  try { await load(); } catch { delete localStorage.player; return home(); }
+  $('#hubAv').innerHTML = buddy(me.avatar);
+  // which grade the kid is in, and how close the next one is (lessons + Boss)
+  const cg = plan.grades.find(g => g.key === plan.journal.grade), ng = ORDER[ORDER.indexOf(cg.key) + 1];
+  const pct = Math.round((cg.done + (cg.boss.stars ? 1 : 0)) / (cg.total + 1) * 100);
+  $('#gradeBar').innerHTML = `<b>${gradeTag(cg.key)}</b><div class="bar green" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="${gradeName(cg.key)}: ${pct}% to the next grade"><i style="width:${pct}%"></i></div><small>${ng && plan.grades.some(g => g.key === ng) ? gradeTag(ng) : '🏆'}</small>`;
+  $('#gradeBar').title = `${gradeName(cg.key)}: ${cg.done} of ${cg.total} lessons done, then the Grade Boss`;
+  const J = plan.journal, T = plan.talk;
+  $('#journalCard').hidden = !!J.off; $('#talkCard').hidden = !!T.off;   // basic mode: no local model to check them
+  $('#journalCard').className = 'journalcard' + (J.done ? ' done' : '');
+  $('#journalCard').innerHTML = J.done
+    ? `<span class="jpic">📔</span><span><b>Journal done today! +${fmt(J.done.coins)}</b><small>${J.done.score}% · come back tomorrow</small></span>`
+    : `<span class="jpic">📔</span><span><b>Daily Journal: write it by hand, then take a picture!</b><small>✍️ Any topic · up to ${fmt(J.pay)}</small></span>`;
+  $('#talkCard').className = 'journalcard' + (T.done ? ' done' : '');
+  $('#talkCard').innerHTML = T.done
+    ? `<span class="jpic">🤔</span><span><b>Think &amp; Talk done today! +${fmt(T.done.coins)}</b><small>${T.done.score}% · a new question tomorrow</small></span>`
+    : `<span class="jpic">🤔</span><span><b>Think &amp; Talk: ${esc(T.topic)}</b><small>🎤 Look at both sides, then decide · up to ${fmt(T.pay)}</small></span>`;
+  $('#hubStreak').innerHTML = `${pic('🔥')} ${me.streak}`;
+  $('#hubCoins').innerHTML = `${pic('💰')} ${fmt(me.coins)}`;
+  // streak: this week's days + the next milestone bonus
+  $('#streakFire').innerHTML = me.streak ? pic('🔥') : '🌱';
+  $('#streakText').textContent = me.streak ? `${me.streak}-day streak!` : 'Play today to start a streak!';
+  $('#week').innerHTML = plan.week.map(d => `<div class="${d.played ? 'on' : ''} ${d.today ? 'today' : ''}"><b>${d.played ? pic('🔥') : ''}</b>${d.day}</div>`).join('');
+  const ms = plan.milestone;
+  $('#milestone').textContent = ms ? `${ms.left} more day${ms.left > 1 ? 's' : ''} to a ${ms.days}-day streak: bonus ${fmt(ms.bonus)}! 💰` : 'Legendary streak! 🏆';
+  const n = plan.next, goalDone = me.day_xp >= me.goal, warmup = n && n.id === 'placement';
+  const hello = me.streak >= 2 ? `🔥 ${me.streak} days in a row, ${me.name}! Keep it going!`
+    : me.day_xp === 0 ? `Hi ${me.name}!` : `Nice work today, ${me.name}!`;
+  $('#bubble').textContent = n ? `${hello} ${n.why}` : `${hello} You finished everything. You're a Word Master! 🏆`;
+  $('#continue').innerHTML = n ? `<span>▶ ${me.day_xp || warmup ? (warmup ? "Let's start" : 'Continue') : 'Start'}</span><small>${n.icon} ${esc(n.title)}</small>` : '<span>🏆 All done!</span>';
+  $('#continue').disabled = !n;
+  $('#goalBar').style.width = Math.min(100, me.day_xp / me.goal * 100) + '%';
+  $('#chest').innerHTML = pic(goalDone ? '💰' : '🎁');
+  $('#goalText').textContent = goalDone ? "Today's treasure chest is open! Extra practice still earns money." : `${me.goal - me.day_xp} XP more to open today's treasure chest (${fmt(25 + 5 * Math.min(me.streak + 1, 10))}+)`;
+  // the journey: from the kid's starting grade to the trophy
+  const gs = plan.grades.filter(g => ORDER.indexOf(g.key) >= ORDER.indexOf(plan.start));
+  const here = gs.find(g => !g.boss.stars);
+  $('#journeyCard').hidden = warmup;
+  $('#journey').innerHTML = gs.map(g => `<div class="stop ${g.boss.stars ? 'done' : g === here ? 'here' : ''}"><b>${g.boss.stars ? '✓' : g === here ? '📍' : g.key}</b>${g.key}</div><div class="track ${g.boss.stars ? 'done' : ''}"></div>`).join('')
+    + '<div class="stop goal"><b>🏆</b>Goal</div>';
+  $('#journeyText').textContent = !here ? 'You reached the top! 🏆' : here.total > here.done
+    ? `${gradeName(here.key)} · ${here.total - here.done} lessons until the Grade Boss 👑` : `${gradeName(here.key)} · Time for the Grade Boss! 👑`;
+  show('hub');
+}
+$('#continue').onclick = () => plan.next && startLesson(plan.next.id);
+$('#hubAv').onclick = () => openRoom();
+$('#journalCard').onclick = () => plan.journal.done ? openHistory() : openDaily('journal');
+$('#talkCard').onclick = () => plan.talk.done ? openHistory('talk') : openDaily('talk');
+$('#nav').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return;
+  ({hub, map: openMap, shop: openShop, me: openMe, room: openRoom, switch: () => { delete localStorage.player; home(); }})[b.dataset.go]();
+};
+
+// ---------- map (pick a lesson by hand) ----------
+function nodeHtml(l) {
+  return `<div class="nodewrap">
+    ${l.status === 'open' && l.step !== 'boss' ? '<span class="start">NEXT</span>' : ''}
+    <button class="node ${l.step === 'boss' ? 'boss' : ''}" data-id="${l.id}" ${l.status === 'locked' ? 'disabled' : ''}
+      aria-label="${esc(l.title)}${l.status === 'locked' ? ' (locked)' : ''}">${l.status === 'locked' ? '🔒' : l.icon}</button>
+    <span class="st">${'⭐'.repeat(l.stars)}</span><small>${esc(l.title)}</small></div>`;
+}
+function gradeHtml(g, open) {
+  return `<details class="grade card ${g.open ? '' : 'locked'}" ${open ? 'open' : ''}>
+    <summary><h2>${g.open ? '' : '🔒 '}${gradeName(g.key)}: ${esc(g.title)} <small>${g.done}/${g.total}${g.boss.stars ? ' · 🎓' : ''}</small></h2></summary>
+    ${g.open ? g.units.map(u => `<div class="unit"><h3>${u.icon} ${esc(u.title)}</h3><div class="steps">${u.lessons.map(nodeHtml).join('')}</div></div>`).join('')
+      + `<div class="bosswrap">${nodeHtml(g.boss)}<p class="muted" style="margin:0">Beat the Boss to open the next grade.${g.boss.stars ? '' : ' Know this already? Try it now to skip ahead!'}</p></div>`
+      : '<p class="muted">Beat the Boss 👑 of the grade before to unlock!</p>'}</details>`;
+}
+async function openMap() {
+  await load();
+  const s = ORDER.indexOf(plan.start);
+  const mine = plan.grades.filter(g => ORDER.indexOf(g.key) >= s), earlier = plan.grades.filter(g => ORDER.indexOf(g.key) < s);
+  const current = mine.find(g => !g.boss.stars) || mine[mine.length - 1];
+  $('#grades').innerHTML = mine.map(g => gradeHtml(g, g === current)).join('')
+    + (earlier.length ? `<details class="card"><summary><b>📚 Practise earlier grades</b></summary>${earlier.map(g => gradeHtml(g, false)).join('')}</details>` : '');
+  show('map');
+}
+$('#grades').onclick = e => { const b = e.target.closest('.node'); if (b && !b.disabled) startLesson(b.dataset.id); };
+
+// ---------- me ----------
+async function openMe() {
+  await load();
+  const L = plan.learner, cls = v => v < 60 ? 'low' : v < 80 ? 'mid' : 'hi';
+  const chips = st => L.skills.filter(s => s.status === st).map(s => `<span class="chip ${st}">${s.icon} ${esc(s.title)} · ${s.grade === 'L' ? 'writing' : 'Gr ' + s.grade} · ${s.mastery}%</span>`).join('');
+  const cg = plan.journal.grade, wl = L.writing_level, li = L.listening;
+  $('#meBox').innerHTML = `<h1>${buddy(me.avatar)} ${esc(me.name)}</h1>
+    <p class="row"><span class="pill">${me.rank}</span><span class="pill">⭐ ${me.xp} XP</span><span class="pill">🔥 ${me.streak}</span><span class="pill">💰 ${fmt(me.coins)}</span><span class="pill" title="Streak freezes">🧊 ${me.freezes}</span></p>
+    <div class="card"><h2>🏅 Badges</h2><div class="badges">${plan.badges.map(b => `<div class="badge ${b.earned ? '' : 'off'}" title="${esc(b.desc)}"><span>${b.icon}</span>${esc(b.name)}</div>`).join('')}</div></div>
+    <div class="card"><h2>📊 What I'm good at</h2>
+    ${Object.keys(L.strands).length ? Object.entries(L.strands).map(([k, v]) => `<div class="strand"><span>${STRANDS[k] || k}</span><div class="bar"><i class="${cls(v)}" style="width:${v}%"></i></div><span>${v}%</span></div>`).join('')
+      : '<p class="muted">Play a few lessons and your strengths will show up here.</p>'}
+    ${chips('weak') ? `<h3>Getting stronger 💪</h3><div class="chips">${chips('weak')}</div>` : ''}
+    ${chips('checkup') ? `<h3>Time for a check-up</h3><div class="chips">${chips('checkup')}</div>` : ''}
+    ${chips('strong') ? `<h3>Super strong ⭐</h3><div class="chips">${chips('strong')}</div>` : ''}</div>
+    <div class="card"><h2>✍️ From my own words</h2>
+      <p>${wl ? `My writing and talking sound like <b>${gradeName(wl)}</b> (I'm working on ${gradeName(cg)}). ${ORDER.indexOf(wl) >= ORDER.indexOf(cg) ? '🌟 Right on track!' : '📔 Daily journals help it grow!'}` : 'Write a daily journal 📔 and I\'ll show how your own writing is growing.'}</p>
+      <p>${li ? `🎧 Listening focus: I played each story <b>${li.plays}</b> time${li.plays === 1 ? '' : 's'} on average and got <b>${li.score}%</b> right. ${li.plays <= 1.5 ? 'Super focused!' : 'Try to catch it all the first time!'}` : '🎧 Do a Listen Up lesson to see your listening focus.'}</p></div>
+    <div class="card settings"><h2>⚙️ Settings <small class="muted">for grown-ups</small></h2>
+      <p class="muted" style="margin:0">💰 Earned today: ${fmt(me.earned_today)}</p>
+      <label><input type="checkbox" data-set="hand" ${me.settings.hand ? 'checked' : ''}> Score handwriting in the journal (it never changes the money)</label>
+      <label>⏱️ Question timer <select data-set="time">${[['normal', 'Normal'], ['more', 'Extra time (double)'], ['off', 'No timer']].map(([v, t]) => `<option value="${v}" ${me.settings.time === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+      <label><input type="checkbox" data-set="calm" ${me.settings.calm ? 'checked' : ''}> Less movement (no bouncing or confetti)</label>
+      <label><input type="checkbox" data-set="easy" ${me.settings.easy ? 'checked' : ''}> Easy-read letters (wider spacing)</label></div>
+    <p class="center"><button class="ghost" id="meHist">📜 My journal &amp; talk history</button></p>
+    <p class="center"><a class="ghost" href="/report?p=${me.id}" target="_blank" rel="noopener">📄 Report for parents and teachers</a></p>`;
+  $('#meHist').onclick = () => openHistory();
+  $('#meBox').querySelectorAll('[data-set]').forEach(el => el.onchange = async () => {
+    try { me = await api('/api/settings', {profile_id: me.id, settings: {[el.dataset.set]: el.type === 'checkbox' ? el.checked : el.value}}); applySettings(); toast('Saved ✅'); }
+    catch (e) { toast(e.message); }
+  });
+  show('me');
+}
+
+// ---------- shop ----------
+const AISLES = {toys:'🧸 Toys', squishies:'🍩 Squishies', sports:'⚽ Sports', pets:'🐶 Pets', room:'🛋️ Room', buddies:'🦁 Buddies', power:'🧊 Power-ups'};
+let aisle = 'toys';
+async function openShop() {
+  await load(); shop ||= await api('/api/shop');
+  const card = it => {
+    const have = me.owned.includes(it.id), wear = me.avatar === it.id, can = me.coins >= it.price;
+    const status = wear ? 'Wearing' : have ? (it.aisle === 'buddies' ? 'Wear' : 'In your room') : can ? 'Buy' : `Save ${fmt(it.price - me.coins)} more`;
+    return `<button class="good ${wear ? 'wear' : have ? 'have' : ''}" data-item="${esc(it.id)}">
+      <span class="pic">${pic(it.emoji)}</span><b>${esc(it.name)}</b><span class="price">${fmt(it.price)}</span>
+      ${!have && !can ? `<div class="bar save"><i style="width:${Math.min(100, me.coins / it.price * 100)}%"></i></div>` : ''}<small>${status}</small></button>`;
+  };
+  const list = aisle === 'buddies'
+    ? shop.catalog.filter(i => i.aisle === 'buddies').map(card).join('') + shop.free.map(a => card({id: a, name: 'Free buddy', price: 0, aisle: 'buddies', emoji: a})).join('')
+    : shop.catalog.filter(i => i.aisle === aisle).map(card).join('');
+  $('#shopBox').innerHTML = `<div class="row"><h1 class="grow">${pic('🛍️')} Shop</h1><span class="pill">${pic('💰')} ${fmt(me.coins)}</span></div>
+    <p class="muted" style="margin:0 0 8px">Every right answer earns real-style money: 1 coin = 1¢. Things you buy go in ${pic('🏠')} your room!</p>
+    <div class="aisles">${Object.entries(AISLES).map(([k, v]) => `<button data-aisle="${k}" aria-pressed="${k === aisle}">${v}</button>`).join('')}</div>
+    <div class="goods">${list}</div>
+    ${aisle === 'power' ? `<p class="muted">A streak freeze saves your 🔥 streak if you miss one day. You have ${me.freezes}.</p>` : ''}`;
+  show('shop');
+}
+$('#shopBox').onclick = async e => {
+  const a = e.target.closest('[data-aisle]'); if (a) { aisle = a.dataset.aisle; return openShop(); }
+  const b = e.target.closest('[data-item]'); if (!b) return;
+  const it = shop.catalog.find(i => i.id === b.dataset.item);
+  if (it && me.owned.includes(it.id) && it.aisle !== 'buddies') return openRoom(it.id);
+  try {
+    const was = me.coins; me = await api('/api/buy', {profile_id: me.id, item: b.dataset.item});
+    if (me.coins < was) {
+      sound('win'); confetti();
+      say(`You bought the ${it.name}!`);
+      toast(it.aisle === 'buddies' ? `${it.name} is your new buddy!` : it.id === 'freeze' ? '🧊 Streak freeze ready!' : `🏠 The ${it.name} is in your room!`, 4000);
+    }
+    openShop();
+  } catch (err) { toast(err.message); }
+};
+
+// ---------- my room ----------
+const SPOTS = {  // where things sit in the room (x%, y%)
+  wall: [[45, 22], [62, 22], [80, 22], [92, 30]],
+  shelf: [[16, 40], [30, 40], [44, 40], [58, 40], [72, 40], [86, 40]],
+  floor: [[12, 78], [28, 90], [72, 90], [88, 78], [20, 66], [80, 66], [40, 70], [62, 70]],
+};
+async function openRoom(highlight) {
+  await load(); shop ||= await api('/api/shop');
+  const things = me.owned.map(id => shop.catalog.find(i => i.id === id)).filter(i => i && i.place);
+  const used = {wall: 0, shelf: 0, floor: 0}, extra = [];
+  const placed = things.map(it => {
+    const saved = me.room[it.id];   // [x%, y%] where the kid put it, "box", or nothing yet (default spot)
+    const spot = saved === 'box' ? null : Array.isArray(saved) ? saved : SPOTS[it.place][used[it.place]++];
+    if (!spot) { extra.push(it); return ''; }
+    return `<button class="slot ${it.place} ${it.aisle === 'pets' && it.place === 'floor' ? 'pet' : ''} ${highlight === it.id ? 'sel' : ''}"
+      data-thing="${esc(it.id)}" style="left:${spot[0]}%;top:${spot[1]}%;z-index:${Math.round(spot[1])}" aria-label="${esc(it.name)}">${pic(it.emoji)}</button>`;
+  }).join('');
+  $('#roomBox').innerHTML = `<div class="row"><h1 class="grow">${pic('🏠')} ${esc(me.name)}'s Room</h1><span class="pill">${pic('💰')} ${fmt(me.coins)}</span></div>
+    <div class="room" id="roomPic"><div class="window"></div><div class="ledge"></div>${placed}<span class="me">${buddy(me.avatar)}</span></div>
+    <p class="muted center">${things.length ? '👆 Drag things anywhere to decorate. Drag into the toy box to put them away.' : 'Your room is empty. Earn money and visit the shop! 🛍️'}</p>
+    ${things.length ? `<div class="card"><h3>${pic('🧺')} Toy box ${extra.length ? '<small class="muted">· tap to take out</small>' : ''}</h3><div class="toybox" id="toybox">${extra.map(it => `<button class="good" data-box="${esc(it.id)}"><span class="pic">${pic(it.emoji)}</span><b>${esc(it.name)}</b></button>`).join('') || '<p class="muted" style="margin:6px">Empty</p>'}</div></div>` : ''}
+    <p class="center"><button data-go-shop>🛍️ Go shopping</button></p>`;
+  show('room');
+}
+let drag = null;
+$('#roomBox').addEventListener('pointerdown', e => {
+  const el = e.target.closest('.slot'); if (!el) return;
+  e.preventDefault();
+  const r = $('#roomPic').getBoundingClientRect();
+  // keep the grab point under the finger: offset from the item's anchor (bottom-centre)
+  drag = {el, r, moved: false, sx: e.clientX, sy: e.clientY,
+          dx: e.clientX - (r.left + parseFloat(el.style.left) / 100 * r.width), dy: e.clientY - (r.top + parseFloat(el.style.top) / 100 * r.height)};
+  el.setPointerCapture(e.pointerId);
+});
+$('#roomBox').addEventListener('pointermove', e => {
+  if (!drag) return;
+  if (!drag.moved && Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 6) return;
+  drag.moved = true; drag.el.classList.add('dragging');
+  const el = drag.el, r = drag.r = $('#roomPic').getBoundingClientRect();   // fresh: the page may scroll mid-drag
+  drag.x = Math.max(4, Math.min(96, (e.clientX - drag.dx - r.left) / r.width * 100));
+  drag.y = Math.max(12, Math.min(100, (e.clientY - drag.dy - r.top) / r.height * 100));
+  el.style.left = drag.x + '%'; el.style.top = drag.y + '%';
+  const box = $('#toybox'), b = box && box.getBoundingClientRect();
+  drag.toBox = !!b && (e.clientY > r.bottom + 10 || (e.clientY >= b.top && e.clientY <= b.bottom));   // below the room = toy box
+  box && box.classList.toggle('over', drag.toBox);
+});
+const endDrag = async e => {
+  if (!drag) return;
+  const d = drag; drag = null;
+  d.el.classList.remove('dragging'); $('#toybox')?.classList.remove('over');
+  const it = shop.catalog.find(i => i.id === d.el.dataset.thing);
+  if (!d.moved || e.type === 'pointercancel') {   // a tap: say its name and hop
+    if (!d.moved) { say(it.name); d.el.classList.remove('hop'); void d.el.offsetWidth; d.el.classList.add('hop'); }
+    return;
+  }
+  d.el.style.zIndex = Math.round(d.y);
+  try {
+    me = await api('/api/arrange', d.toBox ? {profile_id: me.id, item: it.id} : {profile_id: me.id, item: it.id, x: d.x, y: d.y});
+    sound('ok');
+    if (d.toBox) openRoom();
+  } catch (err) { toast(err.message); openRoom(); }
+};
+$('#roomBox').addEventListener('pointerup', endDrag);
+$('#roomBox').addEventListener('pointercancel', endDrag);
+$('#roomBox').onclick = async e => {
+  if (e.target.closest('[data-go-shop]')) return openShop();
+  const b = e.target.closest('[data-box]'); if (!b) return;   // take it out of the toy box, onto the floor
+  const it = shop.catalog.find(i => i.id === b.dataset.box);
+  try {
+    me = await api('/api/arrange', {profile_id: me.id, item: it.id, x: 35 + Math.random() * 30, y: it.place === 'wall' ? 25 : it.place === 'shelf' ? 40 : 85});
+    say(it.name); openRoom(it.id);
+  } catch (err) { toast(err.message); }
+};
+
+// ---------- daily journal (handwritten, photographed) and Think & Talk (two sides of a question, out loud) ----------
+const JOURNAL_INTRO = 'Write in your notebook about anything you like: your day, a story you make up, or your favourite thing. Then take a picture of it!';
+async function shrink(file) {   // a phone photo is several MB; the reader only needs ~1600 px
+  const img = await createImageBitmap(file), k = Math.min(1, 1600 / Math.max(img.width, img.height));
+  const c = Object.assign(document.createElement('canvas'), {width: Math.round(img.width * k), height: Math.round(img.height * k)});
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/jpeg', .85);
+}
+async function openDaily(kind) {
+  await load();
+  const J = plan[kind], talk = kind === 'talk'; busy = false;
+  const intro = talk ? `Today's question: ${J.topic} Say what is good about each side, give reasons and examples, then say what you choose and why.` : JOURNAL_INTRO;
+  $('#journalBox').innerHTML = `<div class="row"><h1 class="grow">${talk ? '🤔 Think &amp; Talk' : '📔 My Journal'}</h1><button class="ghost" id="jBack">✕</button></div>
+    <div class="card"><div class="row" style="align-items:flex-start"><div class="prompt grow">${talk ? esc(J.topic) : 'You pick the topic!'}</div>${sayBtn(intro)}</div>
+      ${talk ? `<ol style="margin:.4em 0 0;padding-left:1.3em"><li>Say something good about <b>each</b> side.</li><li>Give reasons (“because…”) and an example.</li><li>Compare them (“but”, “on the other hand”).</li><li>Say what <b>you</b> choose, and why.</li></ol>`
+        : `<p style="margin:.4em 0 0">Write in your notebook with a pencil: your day, a story you make up, your favourite thing, something you wonder about…</p>`}
+      <p class="muted" style="margin:.6em 0 0">Try for about <b>${J.sentences} sentence${J.sentences > 1 ? 's' : ''}</b>, as good as you can for ${gradeName(J.grade)}. ${talk ? '' : `I check your writing, your spelling${me.settings.hand ? ' and your handwriting' : ''}. `}Your score is the share of the ${fmt(J.pay)} you earn!</p></div>
+    <div id="jWork">${talk ? `<div class="card" id="jrec"></div>`
+      : `<div class="card center"><label class="go big" style="display:inline-block;cursor:pointer">📷 Take a picture of my page<input type="file" id="jphoto" accept="image/*" capture="environment" hidden></label>
+        <p class="muted">Lay the page flat, in good light, with all the writing in the picture.</p><div id="jprev"></div></div>`}</div>`;
+  show('journal');
+  say(intro);
+  if (talk) dailyRec();
+  else $('#jphoto').onchange = async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try {
+      const img = await shrink(f);
+      $('#jprev').innerHTML = `<img class="photo" alt="My journal page" src="${img}"><button class="go big" id="jsend">Check my journal ✅</button>`;
+      $('#jsend').onclick = ev => { if (busy) return; ev.target.disabled = true; ev.target.dataset.label = ev.target.textContent; ev.target.textContent = '🦉 Reading your page… (about a minute)'; sendDaily('journal', img, ev.target); };
+    } catch { toast("I couldn't open that picture. Please try again!"); }
+  };
+}
+const dailyRec = () => talkRecorder($('#jrec'), 180, (a, ms) => sendDaily('talk', a, null, ms));
+async function sendDaily(kind, answer, btn, ms) {
+  busy = true;
+  try {
+    let r = await api('/api/daily', {profile_id: me.id, kind, answer, ms});
+    for (let tries = 0, id = r.job; r.job || r.pending; ) {   // reading + grading takes minutes: ask every few seconds
+      await new Promise(ok => setTimeout(ok, 3000));
+      try { r = await api('/api/job', {id}); tries = 0; }
+      catch (e) { if (e.message !== 'net' || ++tries > 20) throw e; }   // a dropped connection: just ask again
+    }
+    me = r.profile;
+    if (r.concern) { $('#jWork').innerHTML = careHtml(r.feedback) + '<button class="go big" id="jDone">Back home ▶</button>'; say(r.feedback); busy = false; return; }
+    const st = r.score >= 80 ? 3 : r.score >= 50 ? 2 : r.score >= 20 ? 1 : 0, P = r.parts;
+    $('#jWork').innerHTML = `<div class="card center">
+        <div class="cheerbox" style="justify-content:center">${buddy(me.avatar, r.score >= 50 ? 'cheer' : '')}<span class="say">${r.score >= 90 ? 'Amazing!' : r.score >= 50 ? 'Nice work!' : 'Good try! Tomorrow, write more.'}</span></div>
+        <div class="bigstars" style="font-size:2.6rem">${[1, 2, 3].map(i => `<span class="${i <= st ? 'on' : ''}">⭐</span>`).join('')}</div>
+        <p class="score">${r.score}% → +${fmt(r.coins)} <small class="muted">of ${fmt(r.pay)}</small></p>
+        ${analysisHtml(r)}
+        <button class="go big" id="jDone">Back home ▶</button></div>`;
+    sound(r.score >= 50 ? 'win' : 'ok'); if (r.score >= 90) confetti();
+    say(r.feedback);
+    if (r.chest) toast(`🎁 Treasure chest opened! +${fmt(r.chest)}`, 4500);
+    r.badges.forEach(b => toast(`🏅 New badge: ${b.icon} ${b.name}!`));
+  } catch (e) {
+    toast(e.message);
+    if (btn) { btn.disabled = false; btn.textContent = btn.dataset.label || btn.textContent; }
+    if ($('#jrec')) dailyRec();   // let them try again
+  }
+  busy = false;
+}
+$('#journalBox').onclick = e => {
+  if (e.target.closest('#jBack, #jDone')) hub();
+  const f = e.target.closest('[data-hist]'); if (f) openHistory(f.dataset.hist);
+};
+// past journals and talks, newest first: tap one to see everything the checker said
+async function openHistory(kind = 'journal') {
+  let H;
+  try { H = await api('/api/history', {profile_id: me.id}); } catch (e) { return toast(e.message); }
+  const list = H.filter(h => h.kind === kind), when = c => new Date(c.replace(' ', 'T') + 'Z').toLocaleDateString(undefined, {weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'});
+  const stars = s => s == null ? '' : '⭐'.repeat(s >= 80 ? 3 : s >= 50 ? 2 : s >= 20 ? 1 : 0);
+  const avg = list.length ? Math.round(list.reduce((a, h) => a + (h.score || 0), 0) / list.length) : 0;
+  $('#journalBox').innerHTML = `<div class="row"><h1 class="grow">📜 My ${kind === 'talk' ? 'Think &amp; Talk' : 'Journal'} history</h1><button class="ghost" id="jBack">✕</button></div>
+    <div class="row" style="gap:8px;margin-bottom:10px"><button class="${kind === 'journal' ? 'go' : 'ghost'}" data-hist="journal">📔 Journal</button><button class="${kind === 'talk' ? 'go' : 'ghost'}" data-hist="talk">🤔 Think &amp; Talk</button></div>
+    ${list.length ? `<p class="muted">${list.length} ${kind === 'talk' ? 'talk' : 'entr'}${list.length === 1 ? (kind === 'talk' ? '' : 'y') : (kind === 'talk' ? 's' : 'ies')} · average ${avg}%</p>` : '<p class="muted">Nothing here yet. Your first one will show up here!</p>'}
+    ${list.map((h, i) => `<details class="card" ${i ? '' : 'open'}>
+      <summary><b>${when(h.created)}</b> · ${h.score ?? '–'}% ${stars(h.score)}${h.coins != null ? ` · +${fmt(h.coins)}` : ''}</summary>
+      ${kind === 'talk' && h.topic ? `<p><b>Question:</b> ${esc(h.topic)}</p>` : ''}
+      ${analysisHtml({...h, [kind === 'talk' ? 'heard' : 'read']: h.text})}
+      ${h.level ? `<p class="muted">Reads like ${gradeName(h.level)} writing</p>` : ''}</details>`).join('')}`;
+  show('journal');
+}
+
+function careHtml(msg) {   // a worrying answer: no score, just kindness and where to get help
+  return `<div class="card remember"><h2>💛 Thank you for sharing</h2><p>${esc(msg)}</p></div>`;
+}
+
+// ---------- lesson ----------
+async function startLesson(id) {
+  try { run = await api('/api/start', {profile_id: +localStorage.player, lesson_id: id}); } catch (e) { return toast(e.message); }
+  idx = 0; setCombo(0); show('lesson');
+  $('#wallet').innerHTML = `${pic('💰')} ${fmt(me ? me.coins : 0)}`;
+  renderItem();
+  toast(run.replay ? '🔁 Replay: practice for XP and stars. Money comes from new lessons!'
+    : `💰 This lesson can earn you up to ${fmt(run.earn)}!`, 3000);
+}
+function flyCoins(n) {  // coins fly into the wallet
+  const w = $('#wallet').getBoundingClientRect(), from = $('#feedback').getBoundingClientRect();
+  for (let i = 0; i < Math.min(n, 6); i++) {
+    const c = Object.assign(document.createElement('img'), {className: 'flycoin', src: `/assets/3d/${cp('🪙')}.png`, alt: ''});
+    c.style.left = (from.left + 40 + i * 14) + 'px'; c.style.top = (from.top + 10) + 'px';
+    document.body.append(c);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      c.style.transitionDelay = i * 0.08 + 's';
+      c.style.transform = `translate(${w.left - from.left - 40 - i * 14}px, ${w.top - from.top - 10}px) scale(.6)`; c.style.opacity = '.4';
+    }));
+    setTimeout(() => c.remove(), 1400);
+  }
+  setTimeout(() => { const el = $('#wallet'); el.innerHTML = `${pic('💰')} ${fmt(me.coins)}`; el.classList.add('bump'); setTimeout(() => el.classList.remove('bump'), 250); }, 900);
+}
+function setCombo(n) {
+  const c = $('#combo'); c.textContent = n >= 2 ? `🔥 x${n}` : '';
+  c.classList.remove('pop'); void c.offsetWidth; if (n >= 2) c.classList.add('pop');
+}
+const tag = it => `<div class="tag">${run.icon} ${esc(run.title)} · ${idx + 1}/${run.items.length}${it.refresh ? '<span class="again">🔁 from before</span>' : ''}</div>`;
+const passage = it => it.passage ? `<div class="row" style="align-items:flex-start;margin-bottom:12px"><div class="passage grow">${esc(it.passage)}</div>${sayBtn(it.passage, 'Read the story')}</div>` : '';
+function renderItem() {
+  stopVoice();   // new question: stop reading the old one
+  clearInterval(tick); busy = false;
+  $('#feedback').hidden = true;
+  const it = run.items[idx];
+  $('#lprog').style.width = (idx / run.items.length * 100) + '%';
+  $('#timerWrap').hidden = true;
+  const nextBtn = `<button class="go big" id="next">${idx + 1 < run.items.length ? 'Got it →' : "Let's practise! ✓"}</button>`;
+  if (it.type === 'teach') {
+    $('#stage').innerHTML = `<div class="card teach">${tag(it)}<h2>${esc(it.title)} ${sayBtn(it.title + '. ' + it.body + ' ' + it.examples.join('. '))}</h2>
+      <p class="body">${esc(it.body)}</p>${it.examples.length ? `<ul>${it.examples.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div>${nextBtn}`;
+    $('#next').onclick = next; $('#next').focus();
+    if (run.read_aloud) say(it.title + '. ' + it.body);
+  } else if (it.type === 'card') {
+    const ex = esc(it.example).replace(new RegExp(`\\b(${it.word.replace(/[^\w ]/g, '')})\\b`, 'i'), '<b>$1</b>');
+    $('#stage').innerHTML = `<div class="card">${tag(it)}
+      <div class="word">${esc(it.word)} ${sayBtn(it.word, 'Say the word')}</div>
+      <p class="meaning">${esc(it.meaning)}</p><p class="example">“${ex}” ${sayBtn(it.example, 'Read the example')}</p></div>${nextBtn}`;
+    $('#next').onclick = next; $('#next').focus();
+    say(it.word);
+  } else if (it.type === 'listen' || (it.type === 'mcq' && it.audio)) {
+    renderListen(it);
+  } else if (it.type === 'mcq') {
+    $('#stage').innerHTML = `<div class="card">${tag(it)}${passage(it)}
+      <div class="row" style="align-items:flex-start"><div class="prompt grow">${esc(it.prompt)}</div>${sayBtn(it.prompt + '. ' + it.options.join('. '))}</div></div>
+      <div class="opts">${it.options.map((o, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd>${esc(o)}</button>`).join('')}</div>`;
+    document.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(+b.dataset.i));
+    if (run.read_aloud) say(it.prompt);
+    t0 = performance.now(); if (run.timer) startTimer(run.timer * 1000, () => answer(-1));
+  } else if (it.type === 'speak') {
+    $('#stage').innerHTML = `<div class="card center">${tag(it)}<p class="ask">Read this out loud:</p>
+      <div class="prompt" style="margin:10px 0">${esc(it.text)}</div>
+      <button class="ghost" data-say="${esc(it.text)}">🔊 Hear it first</button></div>
+      <div class="card">${micHtml}</div>`;
+    $('#mic').onclick = () => micTap($('#mic'), Math.min(90, 15 + it.text.split(' ').length), a => answer(a));
+    $('#skip').onclick = () => skipItem();
+  } else if (it.type === 'dictate') {
+    $('#stage').innerHTML = `<div class="card center">${tag(it)}
+      <p class="ask">Listen, then type the whole sentence.</p>
+      <button class="big" data-say="${esc(it.say)}" style="max-width:280px">🔊 Hear the sentence</button></div>
+      <form id="spellForm" class="card"><input id="spellIn" class="spellin" autocomplete="off" autocapitalize="sentences" spellcheck="false" aria-label="Type the sentence">
+      <button class="go big" type="submit">Check ✅</button></form>`;
+    say(it.say); t0 = performance.now(); $('#spellIn').focus();
+    $('#spellForm').onsubmit = e => { e.preventDefault(); if ($('#spellIn').value.trim()) answer($('#spellIn').value); };
+  } else if (it.type === 'talk') {
+    $('#stage').innerHTML = `<div class="card">${tag(it)}<p class="ask" style="font-size:1.15rem;color:var(--ink)">${esc(it.instruction)}</p>
+      <div class="row" style="align-items:flex-start;margin-top:10px"><div class="grow"><div class="material">${esc(it.text)}</div>
+      ${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}</div>${sayBtn(it.text + '. ' + it.note)}</div></div>
+      <div class="card" id="trec"></div>`;
+    say(it.text + ' ' + it.note);
+    retalk = () => talkRecorder($('#trec'), 90, submitTalk, skipItem); retalk();
+  } else if (it.type === 'spell') {
+    $('#stage').innerHTML = `<div class="card center">${tag(it)}
+      <p class="ask">Listen, then type the word.</p>
+      <button class="big" data-say="${esc(it.say)}" style="max-width:280px">🔊 Hear the word</button>
+      <p class="example" style="margin-top:14px">${esc(it.hint)}</p></div>
+      <form id="spellForm" class="card"><input id="spellIn" class="spellin" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the word">
+      <button class="go big" type="submit">Check ✅</button></form>`;
+    say(it.say); t0 = performance.now(); $('#spellIn').focus();
+    $('#spellForm').onsubmit = e => { e.preventDefault(); if ($('#spellIn').value.trim()) answer($('#spellIn').value); };
+  } else if (it.type === 'order') {
+    $('#stage').innerHTML = `<div class="card">${tag(it)}<p class="ask">Tap the words to build the sentence.</p>
+      <div class="built" id="built" aria-label="Your sentence"></div><div class="tiles" id="tiles">
+      ${it.tiles.map((w, i) => `<button class="tile" data-i="${i}">${esc(w)}</button>`).join('')}</div></div>
+      <button class="go big" id="orderCheck" disabled>Check ✅</button>`;
+    const built = $('#built'), tiles = $('#tiles');
+    const sync = () => $('#orderCheck').disabled = tiles.querySelector('.tile') !== null;
+    tiles.onclick = e => { const b = e.target.closest('.tile'); if (b && !busy) { built.append(b); sync(); } };
+    built.onclick = e => { const b = e.target.closest('.tile'); if (b && !busy) { tiles.append(b); sync(); } };
+    $('#orderCheck').onclick = () => answer([...built.querySelectorAll('.tile')].map(b => it.tiles[+b.dataset.i]).join(' '));
+    t0 = performance.now();
+  } else {
+    $('#stage').innerHTML = `<div class="card">${tag(it)}${passage(it)}
+      <p class="ask" style="font-size:1.15rem;color:var(--ink)">${esc(it.instruction)}</p>
+      ${it.text || it.note ? `<div class="row" style="align-items:flex-start;margin-top:10px"><div class="grow"><div class="material">${esc(it.text)}</div>
+      ${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}</div>${sayBtn(it.instruction + '. ' + it.text + '. ' + it.note)}</div>` : ''}</div>
+      <form id="wform" class="card"><label for="ans">Your answer</label><textarea id="ans" maxlength="2000"></textarea>
+      <button class="go" type="submit">Check ✅</button></form>`;
+    if (run.read_aloud) say(it.instruction + '. ' + it.text);
+    $('#ans').focus();
+    $('#wform').onsubmit = submitWriting;
+  }
+}
+function startTimer(total, onEnd) {   // countdown bar + seconds left; onEnd when it hits zero
+  const bar = $('#timer'), t1 = performance.now();
+  clearInterval(tick); $('#timerWrap').hidden = false;
+  const step = () => {
+    const left = Math.max(0, 1 - (performance.now() - t1) / total);
+    bar.style.width = left * 100 + '%'; bar.classList.toggle('low', left < .3);
+    $('#secs').textContent = Math.ceil(left * total / 1000) + 's';
+    if (left === 0) { clearInterval(tick); onEnd(); }
+  };
+  step(); tick = setInterval(step, 100);
+}
+// Listening: no auto-play. The questions and the clock start when the kid plays the story; the clock = story length + answer time.
+// Every play is counted (focus), and when time runs out the answers so far are checked and the lesson moves on.
+let LS = null;
+function renderListen(it) {
+  const qs = it.questions || [{prompt: it.prompt, options: it.options}], mine = run, myIdx = idx;
+  LS = {picks: qs.map(() => -1), plays: 0, timed: false};
+  $('#stage').innerHTML = `<div class="card center">${tag(it)}
+      <p class="ask">🎧 Listen to the story, then answer ${qs.length > 1 ? `all ${qs.length} questions` : 'the question'}.<br>The clock starts when the story starts.</p>
+      <div class="listen"><button class="big" id="playStory" style="max-width:320px">▶ Play the story</button></div>
+      <p class="micnote" id="plays">Listen carefully. You can play it again, but the clock keeps going!</p></div>
+    <div id="lqs" hidden>${qs.map((q, n) => `<div class="card lq"><div class="row" style="align-items:flex-start"><div class="prompt grow">${qs.length > 1 ? `${n + 1}. ` : ''}${esc(q.prompt)}</div>${run.read_aloud ? sayBtn(q.prompt + '. ' + q.options.join('. ')) : ''}</div>
+      <div class="opts" style="margin-top:10px">${q.options.map((o, i) => `<button class="opt" data-q="${n}" data-i="${i}"><kbd>${i + 1}</kbd>${esc(o)}</button>`).join('')}</div></div>`).join('')}
+      <button class="go big" id="lcheck" disabled>Check my answ${qs.length > 1 ? 'ers' : 'er'} ✅</button></div>`;
+  const btn = $('#playStory');
+  btn.onclick = () => {
+    if (busy) return;
+    if (speaking === it.audio) { stopVoice(); btn.textContent = '▶ Play again'; return; }
+    LS.plays++;
+    $('#plays').textContent = `Played ${LS.plays} time${LS.plays > 1 ? 's' : ''}`;
+    say(it.audio); btn.textContent = '⏹ Stop';
+    const a = player;
+    if (a) a.addEventListener('ended', () => { if (document.body.contains(btn)) btn.textContent = '▶ Play again'; }, {once: true});
+    if (LS.plays > 1) return;
+    $('#lqs').hidden = false; t0 = performance.now();
+    const est = it.audio.split(/\s+/).length / 2.2;   // seconds, if the real length isn't known
+    const go = secs => {
+      if (LS.timed || run !== mine || idx !== myIdx || busy) return;
+      LS.timed = true;
+      if (run.timer) startTimer((Math.min(secs || est, 300) + run.listen_secs * qs.length) * 1000, () => submitListen(true));
+    };
+    if (a) { a.addEventListener('playing', () => go(a.duration), {once: true}); a.addEventListener('error', () => go(est), {once: true}); }
+    else go(est);
+  };
+  $('#lqs').onclick = e => {
+    const b = e.target.closest('.opt'); if (!b || busy) return;
+    LS.picks[+b.dataset.q] = +b.dataset.i;
+    document.querySelectorAll(`.opt[data-q="${b.dataset.q}"]`).forEach(x => x.classList.toggle('picked', x === b));
+    $('#lcheck').disabled = LS.picks.includes(-1);
+  };
+  $('#lcheck').onclick = () => submitListen(false);
+}
+async function submitListen(timeout) {
+  if (busy) return; busy = true; clearInterval(tick); stopVoice();
+  const it = run.items[idx], mine = run, single = !it.questions;
+  document.querySelectorAll('#stage button:not([data-say])').forEach(b => b.disabled = true);
+  try {
+    const r = await api('/api/check', {run_id: run.run_id, index: idx, answer: single ? LS.picks[0] : LS.picks,
+                                       ms: Math.round(performance.now() - t0), plays: LS.plays});
+    if (run !== mine) return;
+    const keys = single ? [r.key] : r.keys;
+    keys.forEach((k, n) => {
+      const opts = document.querySelectorAll(`.opt[data-q="${n}"]`);
+      opts[k].classList.add('right');
+      if (LS.picks[n] >= 0 && LS.picks[n] !== k) opts[LS.picks[n]].classList.add('wrong');
+    });
+    let msg = single ? (r.correct ? '' : r.explain)
+      : `You got ${r.right} of ${r.total} right.` + r.explains.filter((x, n) => !r.oks[n]).map(x => '\n• ' + x).join('');
+    if (timeout) msg = `⏰ Time's up!${LS.picks.includes(-1) ? ' Questions without an answer count as missed.' : ''} ` + msg;
+    msg += `\n🎧 You played the story ${LS.plays} time${LS.plays === 1 ? '' : 's'}.`;
+    afterCheck(r, msg, timeout);
+  } catch (e) { toast(e.message); busy = false; document.querySelectorAll('#stage button').forEach(b => b.disabled = false); }
+}
+async function answer(value) {
+  if (busy) return; busy = true; clearInterval(tick);
+  const it = run.items[idx], ms = Math.round(performance.now() - t0);
+  document.querySelectorAll('#stage button:not([data-say]), #stage input').forEach(b => b.disabled = true);
+  const mine = run;
+  try {
+    const r = await api('/api/check', {run_id: run.run_id, index: idx, answer: value, ms: it.type === 'speak' ? recMs : ms});
+    if (run !== mine) return;   // kid quit while this was being checked
+    let msg = r.correct ? '' : r.explain;
+    if (it.type === 'speak') msg = `🎧 I heard: “${r.heard || '…'}”  (${r.score}%)${r.wpm ? `\n📈 You read ${r.wpm} words a minute.` : ''}`;
+    if (it.type === 'mcq') {
+      const opts = document.querySelectorAll('.opt');
+      opts[r.key].classList.add('right');
+      if (!r.correct && value >= 0) opts[value].classList.add('wrong');
+      if (!r.correct && value < 0) msg = "⏰ Time's up! " + msg;
+    }
+    afterCheck(r, msg, value === -1);
+    if (r.missed && r.missed.length) wordPractice([...new Set(r.missed)], it.type === 'speak');
+  } catch (e) { toast(e.message); busy = false; document.querySelectorAll('#stage button, #stage input').forEach(b => b.disabled = false); }
+}
+async function skipItem() {
+  if (busy || rec) return; busy = true;
+  const mine = run;
+  try { await api('/api/check', {run_id: run.run_id, index: idx, answer: '__skip__', ms: 0}); if (run !== mine) return; toast('Skipped. We can talk next time!'); next(); }
+  catch (e) { toast(e.message); busy = false; }
+}
+let retalk = null;   // shows the recorder again after a failed check
+async function submitTalk(audio) {
+  busy = true;
+  const mine = run;
+  let r;
+  try { r = await api('/api/check', {run_id: run.run_id, index: idx, answer: audio, ms: 0}); }
+  catch (e) { toast(e.message); busy = false; if (retalk) retalk(); return; }
+  if (run !== mine) return;
+  if (r.concern) return careStop(r);
+  if (r.followup) {   // a teacher-style follow-up question; answering it finishes the task
+    $('#stage').innerHTML = `<div class="card">${tag(run.items[idx])}<p class="note">🎧 I heard: “${esc(r.heard)}”</p>
+      <p class="ask" style="font-size:1.15rem;color:var(--ink)">🤔 Good thinking! One more question:</p>
+      <div class="row" style="align-items:flex-start;margin-top:10px"><div class="material grow">${esc(r.followup)}</div>${sayBtn(r.followup)}</div></div>
+      <div class="card" id="trec"></div>`;
+    say(r.followup); busy = false;
+    retalk = () => talkRecorder($('#trec'), 90, submitTalk, skipFollowup); retalk();
+    $('#skip').textContent = 'Skip this question';
+    return;
+  }
+  $('#skip').hidden = true; $('.micnote').textContent = '';
+  const st = r.score >= 80 ? 3 : r.score >= 50 ? 2 : r.score >= 20 ? 1 : 0;
+  afterCheck(r, `🎧 I heard: “${r.heard}”\n${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}  ${r.score}/100\n${r.feedback}${r.example ? '\n💡 You could say: ' + r.example : ''}`);
+}
+function careStop(r) {
+  const s = $('#skip'); if (s) s.hidden = true;
+  const fb = $('#feedback'); fb.className = 'feedback'; fb.hidden = false;
+  fb.innerHTML = careHtml(r.feedback) + '<button class="go" id="cont">Continue →</button>';
+  $('#cont').onclick = next; say(r.feedback); busy = false;
+}
+async function skipFollowup() {   // the first answer still counts
+  if (busy || rec) return; busy = true;
+  const mine = run;
+  try {
+    const r = await api('/api/check', {run_id: run.run_id, index: idx, answer: '__skip__', ms: 0});
+    if (run !== mine) return;
+    $('#skip').hidden = true; $('.micnote').textContent = '';
+    afterCheck(r, `${r.score}/100\n${r.feedback}`);
+  } catch (e) { toast(e.message); busy = false; }
+}
+async function submitWriting(e) {
+  e.preventDefault();
+  if (busy) return; busy = true;
+  const btn = e.target.querySelector('button'); btn.disabled = true; btn.textContent = '🦉 Checking…';
+  const mine = run;
+  try {
+    const r = await api('/api/check', {run_id: run.run_id, index: idx, answer: $('#ans').value, ms: 0});
+    if (run !== mine) return;
+    $('#ans').readOnly = true; btn.hidden = true;
+    if (r.concern) return careStop(r);
+    const st = r.score >= 80 ? 3 : r.score >= 50 ? 2 : r.score >= 20 ? 1 : 0;
+    afterCheck(r, `${'⭐'.repeat(st)}${'☆'.repeat(3 - st)}  ${r.score}/100\n${r.feedback}${r.example ? '\n💡 Example: ' + r.example : ''}`);
+  } catch (err) { toast(err.message); btn.disabled = false; btn.textContent = 'Check ✅'; busy = false; }
+}
+function afterCheck(r, msg, timedOut = false) {
+  setCombo(r.combo); sound(r.correct ? 'ok' : 'bad');
+  if (me && (r.coins || r.chest)) me.coins += r.coins + (r.chest || 0);
+  if (r.gained || r.coins) { float(`+${fmt(r.coins)}  +${r.gained} XP`); }
+  if (r.chest) { sound('win'); confetti(); toast(`🎁 Treasure chest opened! +${fmt(r.chest)}`, 4500); }
+  r.badges.forEach(b => toast(`🏅 New badge: ${b.icon} ${b.name}!`));
+  const praise = pick(run.praise || PRAISE);
+  const combo = r.combo >= 10 ? '⚡ 10 in a row! Unstoppable!' : r.combo >= 5 ? `🔥 ${r.combo} in a row! Double money!` : r.combo === 3 ? '🔥 3 in a row! Keep going!' : '';
+  const fb = $('#feedback'); fb.className = 'feedback ' + (r.correct ? 'good' : 'bad'); fb.hidden = false;
+  fb.innerHTML = `${r.correct ? `<div class="cheerbox">${buddy(me ? me.avatar : '🦊', 'cheer')}<span class="say">${praise}${combo ? `<span class="combomsg">${combo}</span>` : ''}</span></div>`
+      : `<b>${run.step === 'placement' ? "That's okay!" : 'Almost! Let\'s look.'}</b>`}${msg ? `<p>${esc(msg)}</p>` : ''}
+    ${!r.correct && !['write', 'talk'].includes(run.items[idx].type) ? "<p class=\"muted\" style=\"margin:0 0 .8em\">🧠 We'll practise this together soon.</p>" : ''}
+    <button class="go" id="cont">Continue →</button>`;
+  $('#cont').onclick = next; $('#cont').focus();
+  if (r.coins) flyCoins(Math.ceil(r.coins / Math.max(1, run.pay)) + 1);
+  const cur = run.items[idx];
+  if (r.correct) say(praise);
+  else cur.type === 'speak' ? say(cur.text) : cur.type !== 'talk' && msg && say(msg);
+  const mine = idx;  // right quick answers keep the pace going on their own
+  if (r.correct && !(r.missed || []).length && ['mcq', 'spell', 'order', 'speak'].includes(run.items[idx].type)) setTimeout(() => { if (idx === mine && run) next(); }, run.items[idx].type === 'speak' ? 1600 : 1100);
+  else if (timedOut) setTimeout(() => { if (idx === mine && run) next(); }, 5000);   // time ran out: show the answers, then move on
+}
+// missed words: tap one to hear it; after reading aloud, say just those words again (practice only, no coins)
+function wordPractice(words, retry) {
+  const box = document.createElement('div'); box.className = 'remember';
+  box.innerHTML = `<b>Tap a word to hear it:</b>
+    <div class="tiles" style="margin:.4em 0">${words.map(w => `<button class="tile" data-say="${esc(w)}">🔊 ${esc(w)}</button>`).join('')}</div>
+    ${retry ? `<button class="mic" id="wmic" aria-label="Say those words">🎤</button><p class="micnote">Now say just these words</p>` : ''}`;
+  $('#feedback').insertBefore(box, $('#cont'));
+  if (!retry) return;
+  $('#wmic').onclick = () => { busy = false; micTap($('#wmic'), 20, async a => {   // the answer itself is already locked
+    try {
+      const r = await api('/api/retry', {text: words.join(' '), audio: a});
+      $('#wmic').textContent = r.score >= 80 ? '🌟' : '🎤'; $('#wmic').disabled = r.score >= 80;
+      $('#wmic').nextElementSibling.textContent = r.score >= 80 ? 'You got them! 🎉' : `Try again: ${r.missed.join(', ')}`;
+      if (r.score >= 80) sound('win');
+    } catch (e) { toast(e.message); $('#wmic').disabled = false; $('#wmic').textContent = '🎤'; }
+    busy = false;
+  }, false); };
+}
+function next() { if (!run || idx >= run.items.length) return; idx++; idx < run.items.length ? renderItem() : finishLesson(); }
+async function finishLesson() {
+  if (finishing) return; finishing = true;   // a double-tap on the last Continue must not finish (and show stars) twice
+  clearInterval(tick); $('#lprog').style.width = '100%'; $('#timerWrap').hidden = true;
+  let r;
+  try { r = await api('/api/finish', {run_id: run.run_id}); } catch (e) { finishing = false; toast(e.message); return hub(); }
+  finishing = false;
+  const learn = run.step === 'learn', warm = run.step === 'placement';
+  if (learn) {   // reading the Learn cards isn't a test: no star screen, go straight to practising it
+    if (me) me.coins = r.profile.coins;
+    await load();
+    const nodes = plan.grades.flatMap(g => g.units.map(u => u.lessons)).find(ls => ls.some(l => l.id === run.lid)) || [];
+    const nxt = nodes[nodes.findIndex(l => l.id === run.lid) + 1];
+    toast(`📖 Learned!${r.coins ? ' +' + fmt(r.coins) : ''} Now let's practise it.`, 2500);
+    if (nxt) return startLesson(nxt.id);
+  }
+  $('#doneBox').innerHTML = `
+    <p class="donefor">✅ Finished: ${run.icon} ${esc(run.title)}</p>
+    <div class="bigstars">${[1, 2, 3].map(i => `<span class="${i <= r.stars ? 'on' : ''}" style="animation-delay:${i * .25}s">⭐</span>`).join('')}</div>
+    <h1>${warm ? 'Warm-up done!' : !r.passed ? 'So close!' : learn ? 'Lesson learned!' : r.stars === 3 ? 'Perfect!' : 'Well done!'}</h1>
+    ${warm ? `<div class="unlock">🧭 Your adventure starts in ${gradeName(r.placed)}! We'll begin with easy steps and build up from there.</div>`
+      : learn ? "<p class=\"muted\">Now let's practise it.</p>" : `<p class="score">You got ${r.right} of ${r.total} right ${r.passed ? '✅' : ''}</p>
+      ${r.passed ? '' : `<p class="muted">Get ${r.pass_mark}% to pass. Every try makes you stronger!</p>`}`}
+    ${run.step === 'boss' && r.passed ? '<div class="unlock">🎓 You beat the Grade Boss! A new grade is open!</div>' : ''}
+    ${r.concepts.length ? `<div class="card"><h3>👑 Every key skill of this grade</h3><ul class="concepts">${r.concepts.map(c => `<li>${c.ok ? '✅' : '🔁'} ${c.icon} ${esc(c.title)}</li>`).join('')}</ul>
+      ${r.concepts.some(c => !c.ok) ? '<p class="muted">🔁 We\'ll practise these in Focus Practice.</p>' : ''}</div>` : ''}
+    <div class="rewards">
+      <div style="animation-delay:.6s">+${fmt(r.coins)} ${pic('💰')}<small>${r.replay ? 'earned (replays: no pay)' : 'earned'}</small></div>
+      <div style="animation-delay:.75s">+${r.xp} ⭐<small>XP</small></div>
+      ${r.chest ? `<div style="animation-delay:.9s">${pic('🎁')} +${fmt(r.chest)}<small>treasure chest</small></div>` : ''}
+      ${learn || warm ? '' : `<div style="animation-delay:1s">🔥 ${r.profile.streak}<small>day streak</small></div>`}
+    </div>
+    ${r.badges.map(b => `<div class="unlock">🏅 New badge: ${b.icon} ${esc(b.name)}</div>`).join('')}
+    ${r.missed.length && !warm ? `<div class="card remember"><h3>🧠 Let's remember</h3><ul>${r.missed.map(m => `<li><span class="q">${esc(m.q.split('\n')[0])}</span><br><b>→ ${esc(m.a)}</b></li>`).join('')}</ul></div>` : ''}`;
+  $('#doneBox').insertAdjacentHTML('afterbegin', `<div class="center" style="font-size:4rem">${buddy(r.profile.avatar, r.passed ? 'cheer' : '')}</div>`);
+  if (me) me.coins = r.profile.coins;
+  await load();
+  $('#doneNext').innerHTML = plan.next ? `Next: ${plan.next.icon} ${esc(plan.next.title)} ▶` : 'Home ▶';
+  show('done');
+  sound(r.passed ? 'win' : 'bad');
+  if (r.passed) say(r.stars === 3 ? 'Perfect! Amazing work!' : 'Well done!');
+  if (warm || r.stars === 3 && !learn || r.badges.length || r.chest) confetti();
+}
+$('#doneNext').onclick = () => plan.next ? startLesson(plan.next.id) : hub();   // straight into whatever comes next
+$('#doneHome').onclick = hub;
+$('#quit').onclick = () => { clearInterval(tick); stopVoice(); if (rec) rec.stop(); run = null; hub(); };
+document.addEventListener('keydown', e => {
+  if ($('#lesson').hidden || ['TEXTAREA', 'INPUT'].includes(e.target.tagName)) return;
+  const n = +e.key;
+  const it = run && run.items[idx];
+  if (n >= 1 && n <= 4 && it && it.type === 'mcq' && !it.audio && document.querySelector('.opt:not(:disabled)')) answer(n - 1);
+});
+
+(async () => {
+  try { localStorage.player ? await hub() : await home(); }
+  catch { toast('Server not running. Start it with: python server.py'); }
+})();
+</script>
+</body>
+</html>
