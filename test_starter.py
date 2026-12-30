@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parent
 S.RETRY_WAIT = 0
 S.OLLAMA = "http://127.0.0.1:9"   # nothing listens here: these checks can never reach a real Ollama
 S.TOOLS, S.DL, S.PY = tmp / "tools", tmp / "tools" / "downloads", tmp / "tools" / "python" / "python.exe"
-said = []
+said, real_press, real_choose = [], S.press, S.choose_level
 S.say = lambda text="": said.append(text)
 S.print = lambda *a, **k: None   # hide the progress lines
 
@@ -195,6 +195,25 @@ assert "without the handwritten journal" in text and "could not download qwen2.5
 assert any("different build" in s for s in said)       # a model that is not the pinned build is reported
 S.main(["--basic", "--no-start"])
 assert json.loads((S.DATA / "setup.json").read_text()) == {"level": "basic", "grader": False, "journal": False}
+
+# the choice of mode is kept with the downloads: it is not asked again after the child's data is deleted ...
+assert (S.TOOLS / "mode.txt").read_text() == "basic"
+(S.DATA / "setup.json").unlink()
+S.choose_level = lambda hw, asked: 1 / 0
+S.main(["--no-start"])
+assert json.loads((S.DATA / "setup.json").read_text())["level"] == "basic"
+# ... and it is saved before the downloads start, so a download that is stopped does not ask again either
+(S.TOOLS / "mode.txt").unlink()
+S.choose_level = lambda hw, asked: "basic"
+
+
+def stopped():
+    raise S.SetupError("stopped")
+
+
+S.setup_basic = stopped
+assert fails(S.main, ["--no-start"]) == "stopped" and (S.TOOLS / "mode.txt").read_text() == "basic"
+S.choose_level, S.setup_basic = real_choose, lambda: None
 print("missing-prerequisite messages ok")
 
 # ---------- what this computer gets ----------
@@ -204,10 +223,12 @@ gamer = dict(laptop, gpu="NVIDIA GeForce RTX 3060", vram_mb=6144)
 said.clear()
 assert S.choose_level(laptop, False) == "basic"        # an ordinary laptop is not asked anything
 assert "no NVIDIA card found" in "\n".join(said) and "BASIC mode" in "\n".join(said) and S.BASIC_GETS in said
-builtins.input = lambda prompt="": ""
-assert S.choose_level(gamer, False) == "full" and S.choose_level(laptop, True) == "basic"
-builtins.input = lambda prompt="": "1"
-assert S.choose_level(gamer, False) == "basic"
+asked = []
+S.press = lambda prompt, keys, default: (asked.append(prompt), default)[1]      # the grown-up just presses Enter
+assert S.choose_level(gamer, False) == "basic" and S.choose_level(laptop, True) == "basic"   # Enter never picks the big download
+assert len(asked) == 2 and "1 for Basic or 2 for Full" in asked[0]
+S.press = lambda prompt, keys, default: "2"
+assert S.choose_level(gamer, False) == "full"
 if sys.platform == "win32":
     hw = S.hardware()
     assert hw["ram_gb"] >= 1 and hw["free_gb"] > 0 and hw["windows"] in ("10", "11")
@@ -221,6 +242,35 @@ assert S.port_owner(site.server_port) == "wordquest"
 os.environ["WORDQUEST_PORT"] = str(site.server_port)
 said.clear()
 assert S.play() == 0 and "already running" in said[0]
+
+# the game stops with an error: the grown-up sees it, and it is in data\wordquest.log, where the README sends them.
+# The game's temp folder is inside data and emptied at each start, so nothing piles up in Windows' own temp folder.
+game[0] = False
+(S.DATA / "tmp" / "old").mkdir(parents=True)
+started = {}
+
+
+class Crashed:
+    stderr = ["Traceback\n", "boom\n"]
+
+    def __init__(self, cmd, **kw):
+        started.update(kw["env"])
+
+    def wait(self):
+        return 1
+
+
+real_popen, S.subprocess.Popen = S.subprocess.Popen, Crashed
+msg = fails(S.play)
+S.subprocess.Popen = real_popen
+assert "wordquest.log" in msg and "boom" in (S.DATA / "wordquest.log").read_text()
+assert started["TEMP"] == started["TMP"] == str(S.DATA / "tmp") and not (S.DATA / "tmp" / "old").exists()
+
+# one key answers a question; other keys are ignored; Enter (or nothing) takes the default
+import io
+sys.stdin = io.StringIO("x\nN\n\n")
+assert real_press("?", "yn", "y") == "n" and real_press("?", "yn", "y") == "y" and real_press("?", "12", "1") == "1"
+sys.stdin = sys.__stdin__
 print("hardware and start-up ok")
 
 # ---------- the list of downloads: official sources, pinned, checksummed, licence listed ----------

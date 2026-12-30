@@ -41,12 +41,25 @@ def say(text=""):
     print(text, flush=True)
 
 
+def press(prompt, keys, default):
+    """Ask for one key. No Enter is needed, like the first question in the .bat; Enter alone takes the default."""
+    print(prompt, end="", flush=True)
+    while True:
+        if sys.stdin.isatty():
+            import msvcrt
+            ch = msvcrt.getwch().lower()
+            if ch == "\x03":
+                raise KeyboardInterrupt
+        else:   # answers piped in (the self-checks): one per line; nothing left means the default
+            ch = sys.stdin.readline().strip().lower()[:1]
+        ch = default if ch in ("", "\r", "\n") else ch
+        if ch in keys:
+            print(ch.upper(), flush=True)
+            return ch
+
+
 def ask(question, default=True):
-    try:
-        answer = input(f"{question} [{'Y/n' if default else 'y/N'}] ").strip().lower()
-    except EOFError:
-        answer = ""
-    return answer.startswith("y") if answer else default
+    return press(f"{question} Press Y for yes or N for no: ", "yn", "y" if default else "n") == "y"
 
 
 def size(n):
@@ -335,13 +348,8 @@ def choose_level(hw, asked_for):
             "   was not found here. Without one the AI takes minutes to mark each answer.")
     else:
         say("   This computer's graphics card is big enough for Full mode.")
-    while True:
-        try:
-            answer = input(f" Type 1 for Basic or 2 for Full, then press Enter [{2 if full_ok(hw) else 1}]: ").strip()
-        except EOFError:
-            answer = ""
-        if answer in ("", "1", "2"):
-            return {"1": "basic", "2": "full"}.get(answer, "full" if full_ok(hw) else "basic")
+    say(" You can change this later with \"Change Setup\". If unsure, choose Basic.")
+    return "full" if press(" Press 1 for Basic or 2 for Full: ", "12", "1") == "2" else "basic"
 
 
 # ---------- start the game ----------
@@ -383,14 +391,26 @@ def play():
   "Start Word Quest".
  ======================================================================
 """)
-    if subprocess.call([str(PY), str(ROOT / "server.py")], env=dict(os.environ, WORDQUEST_PORT=str(port), WORDQUEST_DATA=str(DATA))):
-        raise SetupError("The game stopped because of an error (shown above).\n"
+    tmp = DATA / "tmp"   # the voice leaves a copy of itself in the temp folder every run: keep that here, emptied each start
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True, exist_ok=True)
+    game = subprocess.Popen([str(PY), str(ROOT / "server.py")], stderr=subprocess.PIPE, text=True, errors="replace",
+                            env=dict(os.environ, WORDQUEST_PORT=str(port), WORDQUEST_DATA=str(DATA), TEMP=str(tmp), TMP=str(tmp)))
+    with open(DATA / "wordquest.log", "a", encoding="utf-8") as log:
+        for line in game.stderr:   # anything that goes wrong is shown here and kept in the log the README points to
+            sys.stderr.write(line)
+            log.write(line)
+            log.flush()
+    if game.wait():
+        raise SetupError("The game stopped because of an error (shown above, and saved in\n"
+                         f"   {DATA / 'wordquest.log'}).\n"
                          "   Start Word Quest again. If it keeps happening, see 'Something went wrong'\n"
                          "   in the README.")
     return 0
 
 
 def main(args):
+    sys.stdout.reconfigure(errors="replace")   # a folder name this window cannot show must not stop the game
     say("\n ===== Word Quest =====\n")
     if sys.platform != "win32" or not PY.exists():
         raise SetupError('Please start Word Quest by double-clicking "Start Word Quest.bat" on a Windows PC.\n'
@@ -399,14 +419,13 @@ def main(args):
         say(" Note: this folder is inside OneDrive, so OneDrive will upload the game's\n"
             "   downloads and your child's save file to your Microsoft account. To keep\n"
             "   everything on this PC only, move the folder (for example to C:\\WordQuest).\n")
-    try:
-        setup = json.loads((DATA / "setup.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        setup = {}
-    level = "basic" if "--basic" in args else "full" if "--full" in args else None if "--setup" in args else setup.get("level")
+    mode = TOOLS / "mode.txt"   # the grown-up's choice, kept with the downloads: deleting the child's data does not ask again
+    level = "basic" if "--basic" in args else "full" if "--full" in args else None if "--setup" in args else \
+        mode.read_text().strip() if mode.exists() else None
     if level not in ("basic", "full"):
         level = choose_level(hardware(), "--setup" in args)
         say()
+    mode.write_text(level)      # saved before any download, so a download that is stopped does not ask again either
     setup_vc_runtime()
     setup_basic()
     ready, problem = [], ""

@@ -91,8 +91,8 @@ echo  WORD QUEST DID NOT START
 echo.
 echo  Word Quest cannot save files in this folder:
 echo    "%CD%"
-echo  Move the whole Word Quest folder somewhere you can save, such as your
-echo  Documents folder, then double-click "Start Word Quest" again.
+echo  Move the whole Word Quest folder somewhere you can save, for example a
+echo  new folder C:\WordQuest, then double-click "Start Word Quest" again.
 goto :stop
 
 :declined
