@@ -1,6 +1,6 @@
 # Third-party notices
 
-Word Quest's own code is under the MIT licence (see `LICENSE`). This repository contains **no** third-party programs,
+Word Quest's own code and lesson content are under the MIT licence (see `LICENSE`). This repository contains **no** third-party programs,
 voices or AI models. The first time it runs, the starter downloads the items below to the `tools` folder on your own
 computer (the Ollama items are installed by Ollama itself), each from its official source, at the exact version
 listed, and checks each file's SHA-256 checksum before using it. The machine-readable list, with every download
@@ -72,4 +72,4 @@ if Ollama's copy is a different build. If Ollama is already installed, your exis
 | Name | Where | Licence |
 |---|---|---|
 | Microsoft Fluent Emoji (3D pictures for the shop and buddies) | `assets/3d/` | MIT, see `assets/LICENSE-fluentui-emoji.txt` |
-| Lesson content | `curriculum/` | **Provenance and licence pending**, see `curriculum/NOTICE.md` |
+| Lesson content, written by the project's author with AI assistance and original to this project | `curriculum/` | MIT, the same as the code (copyright linkpawan), see `curriculum/NOTICE.md` |

@@ -24,11 +24,10 @@ SOFTWARE.
 What this licence covers
 
 The MIT licence above covers the program code in this repository (the .py,
-.bat and .html files).
+.bat and .html files) and the lesson content in the curriculum/ folder.
 
-It does NOT yet cover the lesson content in the curriculum/ folder. Who wrote
-that content, and the licence it can be shared under, are still being
-confirmed. See curriculum/NOTICE.md.
+The lesson content was written by the project's author with AI assistance and
+is original to this project. See curriculum/NOTICE.md.
 
 Pictures in assets/3d/ are Microsoft Fluent Emoji (MIT licence, see
 assets/LICENSE-fluentui-emoji.txt). Programs and models that the starter

@@ -1,15 +1,13 @@
-# Curriculum content: provenance and licence PENDING
-
-**Status: not yet confirmed.**
+# Curriculum content: who wrote it and its licence
 
 The lesson content in this folder (`grade_K.json` to `grade_7.json` and `language.json`: words, stories, questions,
-writing and speaking tasks) is included so the game can be played.
+writing and speaking tasks) was **written by the project's author with AI assistance**. It is original to this
+project.
 
-- **Who wrote it is still being confirmed with the project owner.** No authorship claim is made here.
-- **No licence has been granted for it yet.** The MIT licence in the repository's `LICENSE` file covers the program
-  code only. Until this notice is replaced, please treat the content in this folder as "all rights reserved": fine to
-  use at home with the game, not cleared for copying into other projects or republishing.
-- The content is organised around the strands of the Ontario (Canada) Language curriculum. **This project is not
-  affiliated with, endorsed by, or reviewed by the Ontario Ministry of Education.**
-
-This file will be updated once provenance and licence are confirmed.
+- **Licence:** the same MIT licence as the code, copyright (c) 2026 linkpawan. See the `LICENSE` file at the top of
+  the repository. You may use, copy, change and share the content under those terms.
+- **Ontario curriculum:** the content is aligned to the strands of the Ontario (Canada) Language curriculum. This
+  project is **not affiliated with or endorsed by the Ontario Ministry of Education**.
+- **Not teacher-reviewed:** the content has **not been reviewed by a certified teacher**. It is checked by an
+  automatic validator (`validate_content.py`) for structure and some quality rules only. If you find a mistake in a
+  lesson, please open an issue.

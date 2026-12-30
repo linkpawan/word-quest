@@ -10,7 +10,7 @@ Parents: you do not need this page. See [README.md](README.md).
 | `starter.py` | Setup logic, standard library only: hardware check, pinned downloads with resume and checksum, Ollama set-up for Full mode, writes `data/setup.json`, starts `server.py`. |
 | `downloads.json` | Every download: address, size, SHA-256, licence. The single source of truth for the starter, the tests and `THIRD-PARTY-NOTICES.md`. |
 | `server.py`, `index.html` | The game: a standard-library HTTP server on 127.0.0.1 and one page. |
-| `curriculum/` | Lesson content (JSON). Provenance and licence pending: see `curriculum/NOTICE.md`. |
+| `curriculum/` | Lesson content (JSON), written by the project's author with AI assistance, MIT licence: see `curriculum/NOTICE.md`. Not reviewed by a certified teacher. |
 | `data/` (git-ignored) | Created on first run: `wordquest.db` (SQLite), `setup.json`, `recordings/`, `tts_cache/`, `wordquest.log`. |
 | `tools/` (git-ignored) | Everything the starter downloads. Safe to delete; it is fetched again. |
 

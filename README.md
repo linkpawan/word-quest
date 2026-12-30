@@ -15,8 +15,9 @@ read aloud.
 
 ![The home screen](docs/2-home.png)
 
-Lessons are organised around the strands of the Ontario (Canada) Language curriculum. **This project is not affiliated
-with, endorsed by, or reviewed by the Ontario Ministry of Education.**
+Lessons are aligned to the strands of the Ontario (Canada) Language curriculum. **This project is not affiliated with
+or endorsed by the Ontario Ministry of Education.** The lessons were written by the project's author with AI
+assistance and **have not been reviewed by a certified teacher**.
 
 ---
 
@@ -216,13 +217,15 @@ your child's name or their save file.
   unhappy, the game does not score it, shows the child a kind message with the Kids Help Phone number (a Canadian
   service; if you live elsewhere, tell your child who to talk to), and flags it at the top of the parent report.
   That check is automatic and can miss things or raise false alarms. It is not a substitute for you.
-- **It is a study aid, not a school.** Sit with younger children for the first few sessions.
+- **It is a study aid, not a school.** The lessons have not been reviewed by a certified teacher. Sit with younger
+  children for the first few sessions, and tell us if you spot a mistake.
 
 ## Credits and licences
 
-- The program code is under the [MIT licence](LICENSE), copyright linkpawan.
-- **Lesson content: provenance and licence pending.** Who wrote the lessons in `curriculum/`, and the licence they
-  can be shared under, are still being confirmed. They are not covered by the MIT licence. See
+- The program code and the lesson content are under the [MIT licence](LICENSE), copyright linkpawan.
+- The lesson content in `curriculum/` was written by the project's author with AI assistance and is original to this
+  project. It is aligned to the Ontario (Canada) Language curriculum, but this project is not affiliated with or
+  endorsed by the Ontario Ministry of Education, and the content has not been reviewed by a certified teacher. See
   [curriculum/NOTICE.md](curriculum/NOTICE.md).
 - Shop and buddy pictures are Microsoft Fluent Emoji (MIT licence).
 - Programs and models the starter downloads have their own licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
