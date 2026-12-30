@@ -3,7 +3,7 @@ Families: double-click "Start Word Quest.bat" (it sets everything up, then runs 
 Developers:  python server.py   (see DEVELOPERS.md; Ollama with qwen2.5:7b is only needed to grade free writing)
 Content lives in curriculum/grade_*.json (check it with validate_content.py).
 """
-import atexit, base64, math, datetime, difflib, hashlib, json, os, random, re, secrets, sqlite3, subprocess, tempfile, threading, uuid
+import atexit, base64, math, datetime, difflib, hashlib, json, os, random, re, secrets, sqlite3, subprocess, sys, tempfile, threading, uuid
 import html, traceback, urllib.error, urllib.parse, urllib.request, wave, webbrowser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -13,6 +13,18 @@ ROOT = Path(__file__).parent
 # code is what crashed a Think & Talk on a tablet)
 VERSION = hashlib.md5((ROOT / "index.html").read_bytes() + Path(__file__).read_bytes()).hexdigest()[:10]
 # everything a family creates (save file, recordings, log, voice cache, setup choices) lives in one folder, kept out of git
+os.chdir(ROOT)   # so near() works
+
+
+def near(path):
+    """The voice and the speech checker cannot open a file whose folder name has non-English letters (Zoë, 测试).
+    Give them the path from the game folder instead (our working folder): the letters never reach them."""
+    try:
+        return os.path.relpath(path, ROOT)
+    except ValueError:   # on another drive: nothing shorter to offer
+        return str(path)
+
+
 DATA = Path(os.environ.get("WORDQUEST_DATA") or ROOT / "data")
 DB_PATH = DATA / "wordquest.db"
 TOOLS = ROOT / "tools"     # what the starter downloads: voice, speech checker, ffmpeg (safe to delete; it fetches them again)
@@ -149,10 +161,13 @@ TIME_MULT = {"normal": 1, "more": 2, "off": 0}
 CONCERN_RE = re.compile(r"\b(kill(ing)? myself|hurt(ing)? myself|cut(ting)? myself|want to die|wish i (was|were) dead|suicid\w*|"
                         r"hate myself|nobody (loves|likes|cares about) me|(hits|hurts|touched|touches|kicks) me\b|abus\w*|"
                         r"scared to go home|afraid to go home|run away from home|not safe at home)", re.I)
-CONCERN_MSG = ("Thank you for telling me. This sounds important, so I won't give it a score. Please talk to a grown-up you "
-               "trust, like a parent, caregiver or teacher. If you are in danger right now, call your emergency number. "
-               "In Canada you can also call or text Kids Help Phone any time: 1-800-668-6868, or text 686868.")
-# ^ families outside Canada: change the last sentence to your own country's child helpline (see README, "For parents")
+# what a child sees when an answer sounds worrying. Grown-ups can change it in safety-message.txt (README, "For parents")
+CONCERN_MSG = ("Thank you for telling me. This sounds important, so I won't give it a score. "
+               "Please talk to a grown-up you trust, like a parent, caregiver or teacher.")
+try:
+    CONCERN_MSG = " ".join((ROOT / "safety-message.txt").read_text(encoding="utf-8-sig").split()) or CONCERN_MSG
+except OSError:
+    pass
 RANKS = [(0, "🌱 Seedling"), (150, "🐣 Rookie"), (400, "🧭 Explorer"), (900, "🥷 Word Ninja"),
          (1800, "🦸 Story Hero"), (3500, "🧙 Word Wizard"), (6000, "🏆 Legend")]
 
@@ -382,6 +397,10 @@ def _synth(text, path):
     try:
         import soundfile
         from kokoro_onnx import Kokoro
+        from phonemizer.backend.espeak.api import EspeakAPI
+        # shortcut: replaces one step inside the pinned phonemizer-fork wheel (it hands espeak a full path, which espeak
+        # cannot open under a folder with non-English letters); check this still holds when that pinned wheel changes
+        EspeakAPI._data_path_argument = staticmethod(lambda data_path, version, tempdir=None: near(data_path).encode())
         if KOKORO_MODEL.exists() and KOKORO_VOICES.exists():
             _voice = _voice if isinstance(_voice, Kokoro) else Kokoro(str(KOKORO_MODEL), str(KOKORO_VOICES))
             audio, sr = _voice.create(text, voice=KOKORO_VOICE, speed=KOKORO_SPEED, lang="en-us")
@@ -491,8 +510,8 @@ def start_ear():
     if not (WHISPER_SERVER.exists() and WHISPER_MODEL.exists()):
         return False
     ollama_unload()
-    _ear = subprocess.Popen([str(WHISPER_SERVER), "-m", str(WHISPER_MODEL), "--host", "127.0.0.1", "--port", str(WHISPER_PORT),
-                             "-l", "en"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+    _ear = subprocess.Popen([str(WHISPER_SERVER), "-m", near(WHISPER_MODEL), "--host", "127.0.0.1", "--port", str(WHISPER_PORT),
+                             "-l", "en"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     try:
         _die_with_us(_ear)
@@ -555,7 +574,7 @@ def transcribe_detailed(data_url, keep=None):
             secs = out.get("duration")
         elif WHISPER_CLI.exists() and WHISPER_MODEL.exists():  # fallback: slower, loads the model each time
             ollama_unload()
-            text = subprocess.run([str(WHISPER_CLI), "-m", str(WHISPER_MODEL), "-f", str(wav), "-l", "en", "-nt", "-np"],
+            text = subprocess.run([str(WHISPER_CLI), "-m", near(WHISPER_MODEL), "-f", near(wav), "-l", "en", "-nt", "-np"], cwd=ROOT,
                                   creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), capture_output=True, text=True, encoding="utf-8", errors="ignore", timeout=300).stdout
             words, secs = [], None
         else:
@@ -1031,7 +1050,7 @@ details details{{margin:.4em 0}}.verdict{{font-size:1.1em;font-weight:600}}.glan
 <div class="glance"><h2>At a glance</h2><ul>
 <li>Age grade: <b>{gname(age_g)}</b>. Working in: <b>{gname(cur)}</b>, <b>{place}</b>.</li>
 <li>Grades completed (passed the Grade Boss): <b>{e(', '.join(done_grades) or 'none yet')}</b>.</li>
-<li>Their own writing and speaking sound like <b>{e(gname(wl) if wl else 'not enough yet')}</b>{f" (working in {gname(cur)})" if wl else ''}.</li>
+<li{'' if GRADER or wl else ' hidden'}>Their own writing and speaking sound like <b>{e(gname(wl) if wl else 'not enough yet')}</b>{f" (working in {gname(cur)})" if wl else ''}.</li>
 {f"<li>Listening: <b>{L['listening']['score']}%</b> right, playing each story {L['listening']['plays']} times on average.</li>" if L['listening'] else ''}
 <li>Daily journal: {trend('Journal')}</li><li>Think &amp; Talk: {trend('Think & Talk')}</li>
 <li>Practise next: <b>{e(', '.join(weak_now) or 'nothing urgent')}</b>.</li></ul>
@@ -1046,7 +1065,7 @@ then grades only checked in the warm-up. Tap a grade to open or close it.</p>
 {f'<table class="areas"><tr><th>Day</th><th>Task</th><th>Score</th><th>Earned</th></tr>{daily_rows}</table>' if daily_rows else '<p class="muted">None yet.</p>'}
 {answers_table(own)}
 <p class="muted">📷 handwritten page as the reader copied it · 🎤 what speech recognition heard.
-Scores come from a local AI grader: check them against your own judgment.</p>
+{'Scores come from a local AI grader: check them against your own judgment.' if GRADER else 'This computer runs Word Quest in Basic mode, which has no AI grader: free writing, the journal and Think &amp; Talk are not part of it.'}</p>
 <h2>Curriculum key</h2><ul>{''.join(f'<li><b>{k}</b> {e(v)}</li>' for k, v in EXPECTATIONS.items())}</ul></body></html>"""
 
 
@@ -1717,6 +1736,19 @@ def schedule_review(con, pid, item, ok, in_review):
                         (row[0] + 1, today(REVIEW_DAYS[row[0] + 1]), pid, key))
 
 
+# the lessons teach Canadian spelling; these American spellings of the same words are right too, and say so
+AMERICAN = {"favourite": "favorite", "colour": "color", "neighbour": "neighbor", "honour": "honor", "centre": "center",
+            "metre": "meter", "litre": "liter", "theatre": "theater", "grey": "gray", "travelled": "traveled"}
+
+
+def spell_ok(typed, key):
+    """-> (right?, a note for the child)."""
+    typed, key = str(typed).strip().lower(), key.lower()
+    if typed == AMERICAN.get(key):
+        return True, f'"{typed}" is how it is spelled in the USA. In Canada it is "{key}". Both are right!'
+    return typed == key, ""
+
+
 def check(run_id, index, answer, ms, plays=None):
     run = RUNS.get(str(run_id))
     if not run:
@@ -1793,11 +1825,13 @@ def check(run_id, index, answer, ms, plays=None):
             except (TypeError, ValueError):
                 ok = False
         elif t == "spell":
-            ok = str(answer).strip().lower() == item["key"].lower()
+            ok, note = spell_ok(answer, item["key"])
         else:  # order
             ok = " ".join(str(answer).split()) == item["key"]
         score = 100 if ok else 0
         resp = {"correct": ok, "key": item["key"], "explain": heard_explain(item["explain"]) if item.get("audio") else item["explain"]}
+        if t == "spell" and note:
+            resp["note"] = note
     run["results"][i] = score
     run["combo"] = run["combo"] + 1 if ok else 0
     run["best"] = max(run["best"], run["combo"])
@@ -1981,6 +2015,12 @@ class Handler(BaseHTTPRequestHandler):
         pass  # keep the console quiet
 
 
+class Server(ThreadingHTTPServer):
+    def handle_error(self, request, client_address):
+        if not isinstance(sys.exc_info()[1], ConnectionError):   # a browser closing a tab mid-answer is not an error
+            super().handle_error(request, client_address)
+
+
 if __name__ == "__main__":
     if not CURRICULUM:
         raise SystemExit("No curriculum found in ./curriculum")
@@ -1991,4 +2031,4 @@ if __name__ == "__main__":
     if not os.environ.get("WORDQUEST_NO_BROWSER"):
         webbrowser.open(url)
     # this PC only (127.0.0.1): nobody else on the Wi-Fi can open the game or read the kids' journals
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    Server(("127.0.0.1", PORT), Handler).serve_forever()

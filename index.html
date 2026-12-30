@@ -750,6 +750,7 @@ $('#shopBox').onclick = async e => {
   const b = e.target.closest('[data-item]'); if (!b) return;
   const it = shop.catalog.find(i => i.id === b.dataset.item);
   if (it && me.owned.includes(it.id) && it.aisle !== 'buddies') return openRoom(it.id);
+  if (it && !me.owned.includes(it.id) && me.coins >= it.price && !confirm(`Buy ${it.name} for ${fmt(it.price)}?`)) return;   // no surprise spending
   try {
     const was = me.coins; me = await api('/api/buy', {profile_id: me.id, item: b.dataset.item});
     if (me.coins < was) {
@@ -1116,7 +1117,7 @@ async function answer(value) {
   try {
     const r = await api('/api/check', {run_id: run.run_id, index: idx, answer: value, ms: it.type === 'speak' ? recMs : ms});
     if (run !== mine) return;   // kid quit while this was being checked
-    let msg = r.correct ? '' : r.explain;
+    let msg = r.correct ? (r.note || '') : r.explain;   // note: e.g. a correct American spelling
     if (it.type === 'speak') msg = `🎧 I heard: “${r.heard || '…'}”  (${r.score}%)${r.wpm ? `\n📈 You read ${r.wpm} words a minute.` : ''}`;
     if (it.type === 'mcq') {
       const opts = document.querySelectorAll('.opt');

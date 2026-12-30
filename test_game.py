@@ -286,10 +286,14 @@ assert all(it["type"] not in ("write", "talk") for g in S.grade_keys() for un in
 # ... and the Me page does not mention a journal that isn't there: no Dear Diary badge, and every journal line is guarded
 newbie = S.create_profile("Basic", 7, S.FREE_AVATARS[0])
 assert "Dear Diary" not in [b["name"] for b in S.plan(newbie)["badges"]]
-page = (S.ROOT / "index.html").read_text(encoding="utf-8")
-me_page = page[page.index("$('#meBox').innerHTML"):page.index("Report for parents and teachers")]
+html_page = (S.ROOT / "index.html").read_text(encoding="utf-8")
+me_page = html_page[html_page.index("$('#meBox').innerHTML"):html_page.index("Report for parents and teachers")]
 assert all("noJ" in line for line in me_page.splitlines() if "journal" in line.lower())
+# ... and the parent report says what is true here: no "sounds like" line, no AI grader
+basic_report = S.report(newbie)
+assert "local AI grader" not in basic_report and "Basic mode" in basic_report and "<li hidden>Their own writing" in basic_report
 S.GRADER = S.JOURNAL = True
+assert "local AI grader" in S.report(newbie) and "<li>Their own writing" in S.report(newbie)
 assert "Dear Diary" in [b["name"] for b in S.plan(newbie)["badges"]]
 assert any(l.endswith("-use") for l in S.lessons("2")) and not S.plan(kid)["talk"]["off"]
 # listening: a story with several questions at once; replays are counted
@@ -474,3 +478,34 @@ for _ in range(50):
     time.sleep(0.05)
 assert S.job(ok_job) == {"x": 1} and raises(S.job, bad_job) and raises(S.job, "nope")
 print("listening & speaking checks passed")
+
+# ---------- fixes from the first parent walkthrough ----------
+# Canadian spelling is taught; the American spelling of the same word is right too, with a note saying so
+assert S.spell_ok("Favourite ", "favourite") == (True, "") and S.spell_ok("favorit", "favourite") == (False, "")
+ok, note = S.spell_ok("favorite", "favourite")
+assert ok and "USA" in note and "Canada" in note and "r.note" in html_page
+# the safety message is the text file a grown-up can edit, and tells the child to talk to a grown-up they trust
+assert S.CONCERN_MSG == " ".join((S.ROOT / "safety-message.txt").read_text(encoding="utf-8").split())
+assert "grown-up you trust" in S.CONCERN_MSG
+# a folder name with non-English letters never reaches the voice or the speech checker: they get plain paths
+real_root, S.ROOT = S.ROOT, S.Path("C:/Users/Zo\u00eb \u6d4b\u8bd5/word-quest")
+assert S.near(S.ROOT / "tools" / "whisper" / "models" / "ggml-base.en.bin").isascii()
+S.ROOT = real_root
+# buying asks first
+assert "confirm(`Buy " in html_page
+# a browser closing a tab mid-answer prints nothing in the window; a real error still does
+import contextlib, io
+
+
+def shown(error):
+    out = io.StringIO()
+    with contextlib.redirect_stderr(out):
+        try:
+            raise error
+        except Exception:
+            S.Server.__new__(S.Server).handle_error(None, ("127.0.0.1", 1))
+    return out.getvalue()
+
+
+assert not shown(ConnectionAbortedError()) and "ValueError" in shown(ValueError("x"))
+print("walkthrough fixes ok")
