@@ -1,0 +1,231 @@
+# Grade 2 Fill the Blank content pass
+
+Grade 2 has 126 Fill the Blank questions (42 words, 3 quiz sentences each). 99 were changed; the other 27 were read against every word of the same kind in the grade and left as they were.
+
+## How these questions are made (read this first)
+
+A Fill the Blank question is not stored with its options. `vocab_items` in `server.py` takes one of a word's example sentences (not the first, which is on the word card), blanks the word, and draws the three wrong options at random from **every word of the same part of speech in the whole grade**: 27 adjectives, 15 verbs. So the wrong options cannot be chosen in this file, and "replace the rival options" was not possible here. The only thing this file controls is the sentence, and a sentence is sound only if none of the 26 other adjectives (or 14 other verbs) fits it. Every change below is a tightened or replaced sentence. The keyed word, its meaning, its part of speech, the card sentence, the number of sentences per word and the order of words and units are unchanged. The same sentences are also used by Meaning Match and Spell It; each still contains the exact word once.
+
+Most of the old sentences put the word in front of a noun ("the _____ trail", "a _____ stone"), where almost any adjective fits. The new ones mostly use "so _____ that ...", a contrast ("..., but ...") or a restatement, so that what follows the blank can only be true of the keyed word. The three random wrong options stay tempting because they are real words from the same grade, often from the same lesson.
+
+## Near-synonym pairs that wording can only partly separate
+
+These pairs sit in the same pool, so they can be offered together. The new sentences separate them by the meanings the word cards give (mostly by degree or by a result only one of them has): chilly / frosty, damp / soggy, muddy / soggy, noisy / crunchy, rocky / bumpy, bumpy / wobbly, fuzzy / cozy, fuzzy / prickly, sparkling / frosty, toss / sprinkle, splash / sprinkle, stomp / splash, stomp / gallop.
+
+## Changes
+
+### Same and Opposite (18 changed)
+
+| Word | Old sentence | New sentence | Why |
+|---|---|---|---|
+| glad | Our class was glad when the field trip bus finally came. | Our class was glad that the field trip bus finally came. | noisy, quiet, chilly and busy all fit "was _____ when the bus came". "glad that ..." takes only a feeling word. |
+| glad | I felt glad when my friend said sorry to me. | I felt glad that my friend said sorry to me. | friendly and gloomy fit "felt _____ when". "felt glad that ..." leaves only glad. |
+| huge | The blue whale is a huge animal that lives in the ocean. | A blue whale is so huge that it is longer than two school buses. | friendly, quiet, noisy and busy all fit "a _____ animal". The size comparison now decides it. |
+| huge | We built a huge snow fort in the schoolyard. | We built a snow fort so huge that the whole class fit inside. | tiny, cozy, frosty and sparkling fit "a _____ snow fort". Only a size word explains the whole class fitting. |
+| huge | Dad made a huge pot of soup for the whole family. | Dad's pot of soup was huge, much too big for our family to finish. | quick and tiny fit "a _____ pot of soup". The restatement "much too big" is a same-meaning clue, which is what this unit teaches. |
+| tiny | A tiny seed can grow into a tall sunflower. | The seed was so tiny that I could hardly see it in my hand. | fuzzy, smooth, bumpy, damp and sandy all fit "a _____ seed". "could hardly see it" needs a size word. |
+| tiny | My baby cousin has tiny fingers and toes. | My baby cousin's fingers are tiny, much smaller than mine. | sticky, chilly, muddy and sandy fit "_____ fingers and toes". "much smaller than mine" decides it. |
+| tiny | I wrote my name in tiny letters at the bottom of the page. | I wrote in tiny letters so my whole name would fit in the small box. | huge, wobbly and sparkling fit "in _____ letters". Fitting a name in a small box needs tiny. |
+| quick | We ate a quick snack before soccer practice. | Be quick, or we will be late for soccer practice! | crunchy, huge, tiny and sticky fit "a _____ snack". Only quick avoids being late; quiet is a tempting look-alike. |
+| quick | Zara took a quick look at the clock. | Zara is a quick runner, so she won the race at recess. | gloomy and tiny fit "took a _____ look". Winning the race needs quick. |
+| quick | The fox was too quick for the dog to catch. | The fox ran off, too quick for the dog to catch. | tiny and quiet could be argued for "too _____ for the dog to catch". "ran off" ties the blank to speed. |
+| shout | Fans shout and cheer when their team scores a goal. | When our team scores, fans shout the players' names so loudly that my ears hurt. | stomp fits "Fans _____ and cheer". You cannot stomp a name, and "so loudly" rules out whisper. |
+| noisy | The geese were noisy as they flew south. | The geese were so noisy that their honking woke me up. | quiet, busy, quick, chilly and glad all fit "The geese were _____ as they flew". The honking that wakes me decides it. |
+| noisy | Our noisy neighbours had a big party with music. | Our neighbours' party was so noisy that I had to cover my ears. | friendly and busy fit "Our _____ neighbours". Covering my ears needs noisy. |
+| noisy | The washing machine is noisy when it spins. | The washing machine is so noisy when it spins that we cannot hear the TV. | wobbly, quiet and quick fit "is _____ when it spins". Not hearing the TV needs noisy. |
+| chilly | Put on a sweater, because the house feels chilly. | Put on a sweater if you feel chilly in the house. | frosty, breezy and damp fit "the house feels _____". A person can feel chilly, but not frosty or breezy. |
+| chilly | The lake water was too chilly for swimming in May. | Even on a hot day, the lake water felt chilly and made me shiver. | muddy fits "too _____ for swimming", and frosty was arguable. A hot day rules out frost; shivering rules out the rest. |
+| chilly | My hands got chilly when I forgot my mittens. | My hands got chilly when I forgot my mittens, so I warmed them in my pockets. | damp, muddy and sticky could fit "My hands got _____". Warming them points to cold. |
+
+### Around My Neighbourhood (21 changed)
+
+| Word | Old sentence | New sentence | Why |
+|---|---|---|---|
+| leafy | Rabbits like to munch on leafy green lettuce. | Lettuce and spinach are leafy vegetables, but carrots are roots. | crunchy, damp and tiny fit "_____ green lettuce". Leaves against roots decides it. |
+| leafy | The leafy branches gave us shade on a hot day. | One branch had no leaves at all, but the other was leafy and green. | huge, prickly and bumpy fit "The _____ branches gave us shade". The contrast with "no leaves" decides it. |
+| leafy | Our street is leafy and green in the summer. | Our street is leafy all summer, but in fall the trees drop every leaf. | quiet, busy, breezy and noisy fit "Our street is _____ and green". The fall contrast decides it. |
+| busy | Bees are busy all day long in the garden. | Bees are busy gathering food all day long in the garden. | noisy, fuzzy, quick and tiny fit "Bees are _____ all day long". "busy gathering" takes only busy. |
+| busy | The hockey arena is busy on game nights. | The hockey arena is so busy on game nights that it is hard to find a seat. | noisy and chilly fit "The arena is _____ on game nights". No free seats needs busy. |
+| muddy | The dog came inside with muddy paws. | The dog's paws were so muddy that they left brown prints on the clean floor. | sandy, damp, soggy, fuzzy, tiny and huge all fit "with _____ paws". Brown prints need wet dirt. |
+| muddy | After the rain, the soccer field was muddy and slippery. | After the rain, the soccer field was so muddy that my white socks turned brown. | soggy and damp fit "_____ and slippery". Socks turning brown needs dirt, not just water. |
+| muddy | Please leave your muddy boots by the door. | Your boots are muddy, so wash off the wet dirt before you come in. | damp, soggy, sandy, frosty and huge fit "your _____ boots". "wet dirt" is the meaning of muddy. |
+| quiet | Please be quiet while the baby is sleeping. | Shh! Please be quiet, because noise will wake the baby. | quick fits "Please be _____ while the baby is sleeping". "noise will wake" rules it out; quick stays a tempting look-alike. |
+| quiet | Ali is quiet in class, but he laughs a lot at recess. | Ali is quiet in class, but he is the loudest kid at recess. | gloomy and busy fit "_____ in class, but he laughs a lot at recess". "loudest" is the opposite of quiet only. |
+| friendly | The friendly bus driver waves to every kid. | The bus driver is friendly to every kid and always waves hello. | busy, glad, quiet and noisy fit "The _____ bus driver waves". "friendly to someone" takes only friendly. |
+| friendly | Our new puppy is friendly with everyone it meets. | Our new puppy is friendly to everyone it meets and never growls. | quiet and noisy fit "_____ with everyone it meets". "never growls" and "to everyone" leave only friendly. |
+| friendly | Saying hello with a smile is a friendly thing to do. | Be friendly to the new student. Say hello and ask her to play. | quick, quiet and tiny fit "a _____ thing to do". "Be _____ to the new student" takes only friendly. |
+| rocky | The rocky beach hurt our bare feet. | The beach was rocky, not sandy, and the hard stones hurt our bare feet. | bumpy, prickly and chilly fit "The _____ beach hurt our bare feet". "not sandy" and the stones decide it. |
+| rocky | The goat walked carefully along the rocky mountain path. | The mountain path was so rocky that the goat's hooves clicked on stone at every step. | bumpy, muddy, frosty, leafy, quiet and more fit "the _____ mountain path". Hooves on stone needs rocky. |
+| rocky | The farmer could not plant seeds in the rocky field. | The field was so rocky that the farmer's shovel hit a stone every time she dug. | frosty, muddy, soggy, sandy and bumpy fit "could not plant seeds in the _____ field". Hitting stone needs rocky. |
+| sandy | My sandy towel left sand all over the car seat. | My towel was so sandy that it left a little pile of sand on the car seat. | damp, soggy, huge and fuzzy fit "My _____ towel left sand". A pile of sand can only come from a sandy towel. |
+| sandy | Turtles lay their eggs in sandy soil. | The turtle's shell was sandy after she dug a hole in the dry sand for her eggs. | damp, muddy, rocky and soggy fit "in _____ soil". "dry sand" rules out the wet words. |
+| sandy | The baby crawled with sandy hands and knees. | The baby's hands were so sandy that sand fell on the floor when she clapped. | muddy, sticky, damp, tiny and chilly fit "with _____ hands and knees". Sand falling off decides it. |
+| sparkling | Fresh snow looked sparkling in the morning sun. | Fresh snow was sparkling like a million little stars in the morning sun. | smooth, frosty, crunchy and damp fit "snow looked _____". "like a million little stars" needs sparkling. |
+| sparkling | Mom wore sparkling earrings to the wedding. | Mom's earrings were sparkling with little flashes of light as she danced at the wedding. | tiny, huge and smooth fit "wore _____ earrings". "with little flashes of light" is the meaning of sparkling. |
+
+### Action Words (25 changed)
+
+| Word | Old sentence | New sentence | Why |
+|---|---|---|---|
+| tumble | Clowns tumble and roll to make the crowd laugh. | Clowns trip on their big shoes and tumble to the ground to make us laugh. | wiggle, giggle, gallop and stomp fit "Clowns _____ and roll". Tripping and going to the ground is a fall. |
+| giggle | The funny puppet made the whole class giggle. | The funny puppet made us giggle, and our little laughs grew into big ones. | wiggle and shout fit "made the whole class _____". "our little laughs" needs a laughing word. |
+| giggle | Try not to giggle during the quiet part of the play. | When you feel a laugh coming during the quiet part of the play, try not to giggle. | shout, whisper, wiggle, stomp and munch all fit "Try not to _____ during the quiet part". "a laugh coming" decides it. |
+| whisper | Mom heard me whisper goodnight to my cat. | My voice was very soft, but Mom still heard me whisper goodnight to my cat. | shout fits "Mom heard me _____ goodnight". A very soft voice rules it out. |
+| wiggle | I wiggle my toes in the warm sand. | My toes wiggle like little worms in the warm sand. | scrub and squeeze could fit "I _____ my toes in the warm sand". Toes moving like worms can only wiggle. |
+| toss | Dad likes to toss the salad before dinner. | Dad likes to toss a pancake up in the air and catch it in the pan. | munch and begin fit "_____ the salad", and tossing a salad is not throwing. Up in the air and caught is a toss. |
+| toss | We toss bread crumbs to the ducks at the pond. | We toss a stick into the pond, and our dog swims out to get it. | sprinkle fits "_____ bread crumbs to the ducks". A stick cannot be sprinkled. |
+| peek | The chipmunk took a peek out of its hole. | The chipmunk took a peek out of its hole to look for danger. | tumble fits "took a _____ out of its hole". "to look for danger" needs a looking word. |
+| stomp | The giant in the story liked to stomp through the forest. | The giant in the story liked to stomp his big feet so hard that the ground shook. | gallop, squeeze, tumble and shout fit "liked to _____ through the forest". Feet shaking the ground needs stomp. |
+| stomp | Kids stomp in puddles on a rainy spring day. | Kids lift their boots high and stomp down hard to crack the ice on frozen puddles. | splash fits "Kids _____ in puddles" better than stomp does. Frozen puddles cannot be splashed. |
+| munch | We munch popcorn during movie night. | We munch popcorn during movie night, and every bite goes crunch. | toss fits "We _____ popcorn". "every bite goes crunch" needs an eating word. |
+| munch | Horses munch hay in the barn all winter. | Horses munch hay for breakfast in the barn all winter. | toss and stomp fit "Horses _____ hay in the barn". "for breakfast" needs an eating word. |
+| munch | I munch an apple on the walk home from school. | On the walk home from school, I munch an apple until only the core is left. | toss, squeeze and begin fit "I _____ an apple". Only eating leaves just the core. |
+| splash | Don't splash me with the hose! | Don't kick the water so hard, or you will splash everyone in the pool! | sprinkle fits "Don't _____ me with the hose". Kicking water hard is a splash, not tiny bits. |
+| splash | Ducks splash in the pond to clean their feathers. | The ducks flap their wings in the pond and splash me until my shirt is soaked. | wiggle, tumble and scrub fit "Ducks _____ in the pond to clean their feathers". Soaking my shirt needs splash. |
+| splash | I heard a big splash when the frog jumped in. | The frog jumped into the pond and made a big splash that got me wet. | shout and giggle fit "I heard a big _____ when the frog jumped in". Getting me wet needs splash. |
+| gallop | The kids gallop around the gym like ponies. | The kids gallop around the gym like ponies in a race to see who is fastest. | stomp fits "_____ around the gym like ponies". A race to be fastest needs a running word. |
+| gallop | Hear the hooves gallop down the dirt road! | Wild horses gallop so fast down the dirt road that no one can catch them. | stomp fits "Hear the hooves _____ down the dirt road". "so fast ... no one can catch them" needs gallop. |
+| gallop | My dog likes to gallop to the door when the bell rings. | When the bell rings, my dog likes to gallop to the door as fast as a racehorse. | tumble and wiggle fit "likes to _____ to the door". "as fast as a racehorse" needs gallop. |
+| sprinkle | We sprinkle seeds in the garden in the spring. | I shake the jar to sprinkle a little cinnamon on my toast. | toss, munch and begin fit "We _____ seeds in the garden". Shaking a jar over toast can only sprinkle. |
+| sprinkle | It started to sprinkle, so we got our umbrellas. | The rain was not hard. It only began to sprinkle, so we kept playing outside. | splash could be argued for "It started to _____", and the rain sense was unexplained. "not hard ... only" now teaches it. |
+| sprinkle | Let's sprinkle glitter on our snowflake cards. | Hold your fingers over the card and sprinkle glitter down slowly, like falling snow. | squeeze (glitter glue) and toss fit "_____ glitter on our cards". Dropping it slowly like snow is sprinkling. |
+| squeeze | Grandma gave me a big squeeze when she arrived. | Grandma wrapped her arms around me and gave me a big, tight squeeze. | shout and giggle fit "gave me a big _____ when she arrived". Arms wrapped around me, and "tight", need squeeze. |
+| squeeze | Squeeze the glue bottle gently so it does not spill. | Squeeze the sides of the glue bottle gently, and one dot of glue will come out. | toss and wiggle fit "_____ the glue bottle gently so it does not spill". Pressing the sides to get glue out is the meaning of squeeze. |
+| squeeze | I squeeze my stress ball when I feel worried. | I squeeze my stress ball in my fist when I feel worried. | toss fits "I _____ my stress ball". "in my fist" rules it out. |
+
+### Touch, Taste and Weather Words (35 changed)
+
+| Word | Old sentence | New sentence | Why |
+|---|---|---|---|
+| soggy | Our tent was soggy after the rainy night. | It rained all night, and our tent was so soggy that water dripped on our heads. | damp, muddy, chilly and gloomy fit "Our tent was _____ after the rainy night". Dripping water is very wet, not a little wet. |
+| soggy | The soggy paper towel ripped in my hand. | The paper towel was soggy, not just damp, and it fell apart in my hand. | damp, sticky, tiny and huge fit "The _____ paper towel ripped". "not just damp" teaches the difference in degree. |
+| soggy | The field was too soggy for a soccer game. | Crackers get soggy in soup, but they stay crunchy in the box. | muddy, frosty, bumpy, rocky, busy, tiny and more fit "The field was too _____ for a soccer game". Replaced; the contrast with crunchy decides it. |
+| frosty | The grass was frosty and white in the morning. | The grass was so frosty this morning that it looked like someone had painted it white. | sparkling, crunchy, chilly and fuzzy fit "_____ and white". Looking painted white needs a coat of frost. |
+| frosty | On a frosty day, I can see my breath. | The morning was not just chilly. It was frosty, with thin ice on every puddle. | chilly fits "On a _____ day, I can see my breath". "not just chilly" and the thin ice teach the difference. |
+| frosty | Dad scraped the frosty windshield before we drove to school. | On the coldest morning of winter, the windshield was frosty, so Dad scraped off the ice. | muddy, sticky, huge and chilly could fit "scraped the _____ windshield". The coldest morning and scraping ice need frosty. |
+| cozy | The cabin was cozy with a fire in the stove. | Snow fell outside, but the fire in the stove kept the cabin warm and cozy. | tiny and quiet fit "The cabin was _____ with a fire in the stove". Snow outside against a warm fire decides it. |
+| cozy | My cat found a cozy spot in the laundry basket. | It was cold in the house, but my cat was cozy in the basket of warm laundry. | quiet, tiny, damp and fuzzy fit "found a _____ spot". Cold house against warm laundry decides it. |
+| cozy | Fuzzy socks make my feet feel cozy. | On a cold night, my warm bed is so cozy that I do not want to get up. | fuzzy, smooth and prickly could fit "make my feet feel _____". Not wanting to leave a warm bed needs cozy. |
+| crunchy | The fall leaves were crunchy under our boots. | Dry fall leaves feel crunchy under my boots and break into little bits. | soggy, damp, frosty and noisy fit "The fall leaves were _____ under our boots". "Dry", "feel" and breaking into bits leave only crunchy. |
+| crunchy | The snow was crunchy because it was so cold. | A fresh apple is crunchy, but an old apple goes soft. | frosty, sparkling and smooth fit "The snow was _____ because it was so cold". Replaced; the contrast with soft decides it. |
+| crunchy | Grandma made crunchy toast with jam. | Grandma's toast was so crunchy that crumbs flew when I took a bite. | sticky, soggy, huge and tiny fit "_____ toast with jam". Crumbs flying at a bite needs crunchy. |
+| sticky | Wipe the sticky table with a wet cloth. | The table was so sticky from spilled syrup that my paper stuck to it. | muddy, sandy, wobbly, huge and smooth fit "Wipe the _____ table". Paper sticking to syrup needs sticky. |
+| sticky | Tape is sticky on one side. | Tape is sticky on one side, so it holds the paper on the wall. | smooth is true of "Tape is _____ on one side" too. Holding paper on the wall needs sticky. |
+| sticky | The hot, wet day made my shirt feel sticky. | Chewing gum is sticky, so it is hard to pull off the bottom of your shoe. | damp and soggy fit "made my shirt feel _____". Replaced with gum on a shoe. |
+| bumpy | A toad has bumpy skin. | A frog's skin is smooth, but a toad's skin is bumpy with little lumps all over. | damp, muddy, sticky and smooth fit "A toad has _____ skin". The contrast with smooth and the lumps decide it. |
+| bumpy | We rode our bikes down the bumpy trail. | Tree roots stuck up all along the trail and made it bumpy for our bikes. | muddy, rocky, sandy, leafy, quiet, frosty and more fit "down the _____ trail". Roots sticking up make bumps, not rocks or mud. |
+| bumpy | The plane ride got bumpy when we flew through the clouds. | The plane ride got so bumpy that I bounced up and down in my seat. | wobbly, noisy, chilly and gloomy fit "The plane ride got _____". Bouncing up and down needs bumpy. |
+| prickly | Be careful with that prickly rose stem. | The rose stem is so prickly that it poked my finger when I picked it up. | tiny, damp and sticky fit "that _____ rose stem". Poking a finger needs sharp points. |
+| prickly | My wool sweater feels prickly on my neck. | My wool sweater feels prickly on my neck, like lots of tiny pins. | fuzzy, cozy and smooth fit "My wool sweater feels _____". "like lots of tiny pins" needs prickly. |
+| prickly | We picked berries from a prickly bush. | The berry bush was so prickly that it scratched my arms when I reached in. | leafy, huge and tiny fit "from a _____ bush". Scratched arms need prickly. |
+| breezy | The breezy beach kept us cool in the sun. | It was so breezy at the beach that the pages of my book kept turning by themselves. | sandy, rocky, quiet, busy and leafy fit "The _____ beach kept us cool". Pages turning by themselves need wind. |
+| breezy | Hold on to your hat, it is breezy up here! | Hold on to your hat! It is so breezy up here that it might blow away. | bumpy and wobbly fit "Hold on to your hat, it is _____ up here". Blowing away needs wind. |
+| breezy | The clothes dried fast on the breezy clothesline. | The wind was not strong. It was just breezy enough to dry the clothes on the line. | wobbly and huge could fit "the _____ clothesline". "wind not strong ... just _____ enough" teaches the light-wind meaning. |
+| gloomy | A sunny song can cheer up a gloomy day. | When I feel gloomy, a sunny song can cheer me up. | busy, chilly, damp, quiet and frosty fit "cheer up a _____ day". A feeling that needs cheering up is gloomy. |
+| damp | Wipe the counter with a damp cloth. | Squeeze the water out of the cloth until it is just damp, then wipe the counter. | soggy, fuzzy, tiny and smooth fit "with a _____ cloth". Squeezing the water out leaves it a little wet. |
+| damp | The grass is damp with morning dew. | The grass is only damp, not soaked, because the rain was very light. | sparkling fits "_____ with morning dew" well. "only ..., not soaked" teaches the degree. |
+| damp | Do not put on damp socks, or your feet will get cold. | My socks felt dry at first, but they were still damp inside, so my toes got cold. | soggy, chilly, muddy and frosty fit "Do not put on _____ socks". Feeling dry at first means only a little wet. |
+| fuzzy | A peach has fuzzy skin. | A peach has fuzzy skin, covered with tiny soft hairs. | smooth, sticky, damp and bumpy fit "A peach has _____ skin" for a child who has not felt one. The soft hairs decide it. |
+| fuzzy | I wore my fuzzy slippers on Saturday morning. | My slippers are so fuzzy that they look like two furry little animals. | cozy, sparkling, huge and damp fit "my _____ slippers". Looking like furry animals needs fuzzy. |
+| fuzzy | Dad's chin feels fuzzy when he forgets to shave. | The caterpillar was fuzzy all over, like a tiny teddy bear. | prickly fits "Dad's chin feels _____ when he forgets to shave" better than fuzzy does. Replaced. |
+| smooth | I found a smooth stone at the beach. | One stone was bumpy, but the other was smooth and flat like glass. | tiny, huge, sparkling, sandy and damp fit "a _____ stone". The opposite of bumpy is smooth. |
+| smooth | A baby's cheek feels smooth and soft. | A baby's cheek feels smooth, with no bumps or hairs on it at all. | fuzzy, sticky and damp fit "feels _____ and soft". "no bumps or hairs" is the meaning of smooth and rules out fuzzy. |
+| wobbly | The new calf stood up on wobbly legs. | The new calf's long legs were so wobbly that it swayed and nearly tipped over. | tiny, muddy, damp and fuzzy fit "on _____ legs". Swaying and nearly tipping over needs wobbly. |
+| wobbly | I felt wobbly on my skates the first time. | On my first skate, I felt so wobbly that I held Mom's hand to stay up. | chilly, glad and quick fit "I felt _____ on my skates". Holding a hand to stay up needs wobbly. |
+
+## Left as they were
+
+Read against every other word of the same kind; none makes a sensible sentence.
+
+- Same and Opposite: **glad** - Grandpa was glad to see the sun after three rainy days.
+- Same and Opposite: **shout** - If you are lost in the woods, stay still and shout for help.
+- Same and Opposite: **shout** - We had to shout because the wind was so loud.
+- Same and Opposite: **begin** - Let's begin our art project with a pencil sketch.
+- Same and Opposite: **begin** - Leaves begin to fall from the trees in autumn.
+- Same and Opposite: **begin** - Before you begin to eat, wash your hands.
+- Around My Neighbourhood: **busy** - Mom was busy cooking, so I set the table.
+- Around My Neighbourhood: **quiet** - The forest was quiet except for a woodpecker.
+- Around My Neighbourhood: **sparkling** - I cleaned my room until the window was sparkling.
+- Action Words: **tumble** - Apples tumble off the tree when the wind blows.
+- Action Words: **tumble** - Be careful, or the blocks will tumble to the floor.
+- Action Words: **giggle** - We giggle at Dad's silly jokes at dinner.
+- Action Words: **whisper** - I whisper a secret into my best friend's ear.
+- Action Words: **whisper** - We had to whisper so we would not wake the baby.
+- Action Words: **wiggle** - Worms wiggle in the wet dirt after it rains.
+- Action Words: **wiggle** - The puppy's tail began to wiggle when we got home.
+- Action Words: **toss** - Please toss your banana peel in the green bin.
+- Action Words: **peek** - I like to peek out the window to see if it snowed.
+- Action Words: **peek** - Can I peek at my birthday present before the party?
+- Action Words: **scrub** - We had to scrub the muddy floor after the dog came in.
+- Action Words: **scrub** - I scrub the pots after we bake cookies.
+- Action Words: **scrub** - Use the brush to scrub the paint off the table.
+- Action Words: **stomp** - When I am angry, I stomp my feet, then I take a deep breath.
+- Touch, Taste and Weather Words: **gloomy** - Liam felt gloomy when his best friend moved away.
+- Touch, Taste and Weather Words: **gloomy** - The old basement was gloomy until we turned on the light.
+- Touch, Taste and Weather Words: **smooth** - Sand the wood until it is smooth.
+- Touch, Taste and Weather Words: **wobbly** - My first tooth got wobbly before it fell out.
+
+## For the owner
+
+- A lasting fix belongs in the game, not the sentences: let a word carry its own wrong options (or a list of words never to offer with it) and have `vocab_items` use them. Until then, adding any adjective or verb to this grade can reopen questions that are sound today.
+- Quiz sentences are longer now: 13 words on average and 18 at most, against 9 on average and 14 at most before. The context has to do the work the options cannot. This is the main cost of the pass for a Grade 2 reader and is worth a look by someone who knows the age group.
+- Where no wording of the old idea worked, the sentence was replaced with a new situation; the table shows each one. Examples: soggy (soccer field), crunchy (snow), sticky (shirt), sprinkle (seeds), and fuzzy (Dad's chin, where prickly was the better answer). "toss the salad" was replaced because it is a different sense from the card's "throw gently".
+- `check_blanks.py` listed 31 Grade 2 questions before this pass and lists 8 now. Those 8 are short sentences that were read and judged sound (for example "We had to whisper so we would not wake the baby."); the checker counts clue words and cannot judge meaning.
+- The judgement of "fits" was made by reading, not by trying the questions on children. Nothing here was play-tested in the running game.
+- crunchy: the card says "when you bite or step on it". Only the leaves sentence keeps the stepping sense, and it uses "feel" because noisy fits any sentence about the sound of a step.
+- peek, splash and squeeze each keep one sentence that uses the word as a noun ("took a peek"), and sprinkle keeps its light-rain sentence, now with context that explains it.
+- Not touched: every other question type, the card sentences, and the earlier "She" / "It" fix.
+
+## Second round
+
+An independent reader went through the Fill the Blank questions after the first pass and listed 24 faults. Each was judged on its own. All 24 were accepted, two of them only in part (5 and 24), and 25 sentences were changed. The rules are those of the first round: only quiz sentences change; the keyed word, its meaning, its part of speech, the card sentence, the number of sentences and the order are untouched, and the wrong options are still drawn at random by the game.
+
+| Fault | Word | Old sentence | New sentence | Decision |
+|---|---|---|---|---|
+| 1 | soggy | It rained all night, and our tent was so soggy that water dripped on our heads. | Rain soaked our tent, and it got so soggy that water dripped on our heads. | Reader right: "so damp that water dripped" is ordinary English. "Rain soaked our tent" now says very wet before the blank, so damp (a little bit wet) contradicts the sentence. |
+| 2 | stomp | When I am angry, I stomp my feet, then I take a deep breath. | When I am angry, I stomp my feet loudly, then I take a deep breath. | Reader right: "wiggle my feet, then take a deep breath" is a real calm-down routine. "loudly" rules out wiggle. The reader's "so hard the floor shakes" was not used because the giant sentence already ends that way. |
+| 3 | smooth | Sand the wood until it is smooth. | Rub the rough wood with sandpaper until it is smooth, with no bumps left. | Reader right: "sand" as a verb is not a Grade 2 word, and sandy could be defended. Reader's wording taken. Rough against smooth decides it, and "no bumps left" rules out sandy, which stays a tempting look-alike. |
+| 4 | damp | My socks felt dry at first, but they were still damp inside, so my toes got cold. | My clean socks were almost dry but still damp, so I hung them up again. | Reader right: the old sentence only called for a wet word. "almost dry but still" leaves room for a little wet only, so soggy (very wet) contradicts it. "clean" rules out muddy and sticky, and hanging socks up again does nothing for chilly. |
+| 5 | chilly | My hands got chilly when I forgot my mittens, so I warmed them in my pockets. | It was not freezing, but my hands got chilly, so I warmed them in my pockets. | Reader partly right: the card rules frosty out ("covered with thin ice"), but the sentence did not. "not freezing" now rules it out and teaches "a little bit cold". The mittens went to keep the sentence short. |
+| 6 | bumpy | The plane ride got so bumpy that I bounced up and down in my seat. | The pond ice was so bumpy that my skates bounced and I nearly fell. | Reader right: "a rocky ride" is everyday English, and any sentence about a ride lets it in. Replaced with pond ice, which cannot be covered with rocks. Ice is not wobbly either, and smooth ice would not bounce a skate. |
+| 7 | muddy | After the rain, the soccer field was so muddy that my white socks turned brown. | After soccer in the rain, my white socks were so muddy that they looked brown. | Reader right (mild): a soggy field does turn socks brown. The socks are now what the blank describes, and soggy socks are wet, not brown. |
+| 8 | noisy | Our neighbours' party was so noisy that I had to cover my ears. | Loud music made our neighbours' party so noisy that I had to cover my ears. | The reader's rival (chilly, covering cold ears) is a stretch, but naming the sound costs two words and matches the other two noisy sentences. Loud music cannot make a party chilly or busy. |
+| 9 | quiet | The forest was quiet except for a woodpecker. | The forest was quiet except for one woodpecker tapping on a tree. | Reader right (mild): the child had to know that a woodpecker is a noise-maker. "tapping on a tree" says so, and noisy now contradicts the sentence. |
+| 10 | splash | The ducks flap their wings in the pond and splash me until my shirt is soaked. | The ducks flap hard in the pond and splash so much water that I get soaked. | Reader right (mild): "until" let many small sprinkles soak a shirt. "so much water" contradicts tiny bits (sprinkle), and "flap hard" contradicts throwing gently (toss). |
+| 11 | cozy | Snow fell outside, but the fire in the stove kept the cabin warm and cozy. | Snow fell outside, but the fire in the stove kept the cabin cozy and warm. | Reader right: "warm and fuzzy" is a set phrase and the old word order led straight to it. Reordered as the reader suggested. |
+| 12 | cozy | It was cold in the house, but my cat was cozy in the basket of warm laundry. | The house was cold, but the basket of warm laundry was cozy, so my cat slept there. | Reader right (mild): a cat can be glad, and a cat is fuzzy. The blank now describes the basket, which cannot be glad, and "cold, but" calls for a warm word, not a furry one. |
+| 13 | breezy | The wind was not strong. It was just breezy enough to dry the clothes on the line. | It was not a windy day, just breezy enough to dry the clothes on the line. | Reader right: "It" read as "the wind", which made the keyed sentence odd and let quick in. Now the day is described; windy against breezy keeps the light-wind lesson. |
+| 14 | sprinkle | The rain was not hard. It only began to sprinkle, so we kept playing outside. | My watering can has tiny holes that sprinkle water softly over the flowers. | Reader right: light rain is not the card meaning ("to drop tiny bits over something"), which the game shows as feedback and keys in Meaning Match. Replaced with the card sense. Tiny holes and "softly" rule out splash. |
+| 15 | busy | Mom was busy cooking, so I set the table. | At recess, the playground gets so busy that kids line up for every swing. | Reader right: Mom is busy in the "has a lot to do" sense, but the card, the feedback and Meaning Match all say "full of people doing things". Replaced with a place. Lining up rules out noisy; "gets" rules out tiny. |
+| 16 | busy | Bees are busy gathering food all day long in the garden. | At the parade, the sidewalk got so busy that I could not see past the people. | Same fault as the Mom sentence: bees are hard at work, not a place full of people. Replaced with a place. Not seeing past the people rules out noisy; "got" rules out tiny and huge. |
+| 17 | peek | The chipmunk took a peek out of its hole to look for danger. | The chipmunk poked its head out of its hole to peek around for danger. | Reader right: peek was a noun in a lesson about verbs, and "took a tumble" is a real phrase. Now a verb. "around for danger" needs a looking word. |
+| 18 | splash | The frog jumped into the pond and made a big splash that got me wet. | I jump in the puddle with both boots to splash water as high as I can. | Reader right: splash was a noun, and the other options cannot be nouns there, so grammar gave the answer. Now a verb in the card's own sense (boots hit water so it flies up). Water sent high cannot be sprinkled or stomped. |
+| 19 | squeeze | Grandma wrapped her arms around me and gave me a big, tight squeeze. | When Grandma hugs me, her arms squeeze me so tight that I can hardly move. | Reader right: squeeze was a noun, and a child was hunting for "hug". Now a verb, with "hugs" said first, and arms pressing from both sides match the feedback. |
+| 20 | squeeze | Squeeze the sides of the glue bottle gently, and one dot of glue will come out. | I squeeze the sides of the glue bottle hard to push the last drop out. | Reader right on both points: "gently" argued with the card ("to press something hard"), and the blank opened the sentence while the options are shown in lower case. The word is now inside the sentence. |
+| 21 | leafy | Our street is leafy all summer, but in fall the trees drop every leaf. | Our street is leafy all summer, but in the fall the trees are bare. | Reader right: "in the fall" is the Canadian wording, and "drop every leaf" was stiff. "bare" also takes "leaf" out of the sentence, so letters cannot be matched (fault 24). |
+| 22 | cozy | On a cold night, my warm bed is so cozy that I do not want to get up. | On cold mornings, my warm bed is so cozy that I never want to get up. | Reader right: "night" clashed with "get up". Now mornings, and 16 words instead of 18. |
+| 23 | giggle | When you feel a laugh coming during the quiet part of the play, try not to giggle. | Try not to giggle during the play, even when you feel a laugh coming. | Reader right: the blank was the last of 17 words. Reader's order taken, so the blank is now the fourth word, and "the quiet part of" was cut to bring it down to 14 words. "a laugh coming" still decides it. |
+| 24 | sandy | The turtle's shell was sandy after she dug a hole in the dry sand for her eggs. | The turtle's shell was sandy after she dug her nest on the dry beach. | Reader right: all three sandy sentences had "sand" in them. Here the clue is now the dry beach, which still rules out muddy, damp and soggy. |
+| 24 | sandy | The baby's hands were so sandy that sand fell on the floor when she clapped. | My feet were so sandy after the beach that I had to brush them off. | Same fault. The clue is now the beach and brushing off: sand brushes off, but mud, damp and sticky do not. |
+
+### Where the reader was not followed to the letter
+
+- Fault 24 (sandy, leafy): one sentence for each word still holds the root word, as the reader allowed. For sandy it is the towel ("left a little pile of sand on the car seat"); for leafy it is "One branch had no leaves at all, but the other was leafy and green." These two were kept on purpose: they are the surest clue for each word, and the reader asked for one per word, not none. The other quiz sentences for sandy and leafy no longer contain "sand", "leaf" or "leaves".
+- Fault 6 (bumpy): the plane sentence was replaced, not tightened. No wording of a ride keeps out "a rocky ride".
+- Fault 14 (sprinkle) and faults 15 and 16 (busy): the sentence was changed to match the card, not the card to match the sentence. The light-rain sense of sprinkle and the "has a lot to do" sense of busy are therefore no longer in Grade 2. If the owner wants them taught, the card meanings need a second sense, which is outside this pass.
+- Fault 8 (noisy): judged a stretch, but fixed because the fix was cheap.
+
+### What this changes in the notes above
+
+- "Left as they were" listed 27 questions. Four of them are changed now: busy (Mom), quiet (woodpecker), stomp (angry) and smooth (sand the wood). So 103 of the 126 questions have changed since the start and 23 are as they were.
+- The owner's note that peek, splash and squeeze each keep a noun sentence, and that sprinkle keeps its light-rain sentence, no longer holds. Every quiz sentence in Action Words now uses its word as a verb.
+- No quiz sentence starts with its keyed word now. (5 card sentences do, for example "Squeeze the lemon to get the juice out." The game does not use a card sentence for Fill the Blank.)
+- Quiz sentences are 13.2 words on average and 17 at most (13 and 18 after the first pass). The shortest is 8 words.
+- `check_blanks.py` lists 6 Grade 2 questions now (8 after the first pass). The two that left the list are the smooth and quiet sentences.
+- More near-synonym pairs to keep in mind when adding words: busy / noisy, busy / tiny (a small place also fills up), cozy / glad, cozy / fuzzy, bumpy / rocky (in the "rocky ride" sense), stomp / wiggle.
+
+### Still open
+
+- cozy (bed): "my warm bed is so fuzzy that I never want to get up" is a weak rival that this wording does not fully remove. A bed is not covered with hair, and "cold mornings" against "warm bed" points to cozy, but a child thinking of a fuzzy blanket could argue it.
+- muddy (socks): the child still has to reason that brown means dirt, not water. Soggy socks are not brown, so the key is the only sound answer, but it is the closest call left in the grade.
+- As in the first round, "fits" was judged by reading each new sentence against every other word of the same kind. Nothing was play-tested with children or in the running game.

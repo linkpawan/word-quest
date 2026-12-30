@@ -1,0 +1,308 @@
+# Fill the Blank content pass: Kindergarten to Grade 7
+
+**Who did this.** All of the editing and all of the reading described here was done by AI (Claude agents working
+from written instructions): one AI editor for each grade, and separate AI readers. "Independent reader" below
+means a separate AI reader, not a person. **No teacher has reviewed any of it.** Nothing was tried with children,
+and the new questions were not played in the running game or heard in its voice.
+
+This file is the summary. The full change lists, one per grade, show every old and new sentence and the reason
+for each change:
+[kindergarten.md](kindergarten.md), [grade_1.md](grade_1.md), [grade_2.md](grade_2.md), [grade_3.md](grade_3.md),
+[grade_4.md](grade_4.md), [grade_5.md](grade_5.md), [grade_6.md](grade_6.md), [grade_7.md](grade_7.md).
+
+## Why
+
+A reviewer found that in Fill the Blank questions the wrong options were often the same kind of word as the
+answer, so more than one option fitted and a child was marked wrong for a right answer. The example was
+"I wear a _____ raincoat in the rain", which offered yellow, blue, green and happy and marked blue wrong. That
+one sentence was fixed earlier (commit `c418646`, which also added `check_blanks.py`). This pass is the full read
+of every Fill the Blank question in all eight grades.
+
+The lesson files do not store these questions. `vocab_items` in `server.py` takes one of a word's example
+sentences (never the first, which is the word card), blanks the word, and draws the three wrong options by chance
+from every other word of the same kind (noun, verb, adjective) in the whole grade. When a kind has fewer than
+three other words, the wrong options come from every word in the grade. So the wrong options could not be chosen
+in the lesson files. The only thing a content pass can change is the sentence, and a sentence is sound only if no
+other word the game can offer with it also fits.
+
+## What was done
+
+1. **Round 1.** An editor for each grade read every Fill the Blank question against every word the game can offer
+   with it, rewrote the sentence where a second word fitted, and wrote the change list.
+2. **First independent read.** A separate reader read all the questions of the grade again and listed faults.
+3. **Round 2.** The editor judged each point on its own, fixed what was accepted, and added a "Second round"
+   section to the change list. Nearly every point was accepted.
+4. **Second independent read.** A reader read each grade's questions again after round 2. (The Kindergarten,
+   Grade 3, Grade 6 and Grade 7 readers state that they read every question against every word it can be offered
+   with.) What these readers still report is listed below. **Nothing was changed after this read**, so those
+   faults are in the files now.
+5. **Checks.** The four project checks were run on the finished files (results at the end).
+
+Not changed: the words taught, their meanings, their kinds, the word-card sentences, the number of sentences for
+each word, and the order of words and lessons. There are four exceptions, each explained in its change list:
+
+- **Grade 7: one taught word was replaced.** "alleviate" is now "evaluate" (word, meaning, word card and three
+  quiz sentences), because alleviate and mitigate mean nearly the same and the game offered one as a wrong option
+  for the other.
+- **Grade 3:** the word card for "glance" now uses it as a verb, as its meaning says.
+- **Kindergarten:** two stored "Which word fits?" questions in All About Me have new wrong options, and 12 stored
+  explanations now put the sentence in quotation marks.
+- **Grade 5:** one wrong option in a stored preposition question changed ("into the" is now "during").
+
+Every other line of the eight lesson files is the same as before: 681 lines differ from commit `e7a235d`, which
+is the 661 quiz sentences counted below and the 20 lines of these four exceptions.
+
+## Questions changed in each grade
+
+"Changed in all" was counted for this summary by comparing each quiz sentence with commit `e7a235d`. The first
+line of each change list gives the round 1 figure only; the "Second round" section of each list gives the final
+one, and they agree with this table.
+
+| Grade | Fill the Blank questions | Changed in round 1 | First reader's list | Changed in round 2 (first time) | Changed in all | As they were |
+|---|---|---|---|---|---|---|
+| Kindergarten | 123 | 80 | 17 points | 49 (13) | 93 | 30 |
+| Grade 1 | 120 | 79 | 21 sentences and 1 fault in the game rule | 21 (6) | 85 | 35 |
+| Grade 2 | 126 | 99 | 24 faults | 25 (4) | 103 | 23 |
+| Grade 3 | 120 | 80 | 16 faults | 19 (7) | 87 | 33 |
+| Grade 4 | 120 | 63 | faults in 43 questions | 40 (10) | 73 | 47 |
+| Grade 5 | 120 | 65 | 11 points on 12 sentences | 12 (6) | 71 | 49 |
+| Grade 6 | 120 | 63 | 11 faults | 14 (5) | 68 | 52 |
+| Grade 7 | 120 | 74 | 34 faults | 31 (7) | 81 | 39 |
+| All | 969 | 603 | | 211 (58) | 661 | 308 |
+
+## The checker's counts
+
+`python check_blanks.py` lists the questions "to review first".
+
+| Grade | Before | After |
+|---|---|---|
+| Kindergarten | 105 of 123 | 67 of 123 |
+| Grade 1 | 85 of 120 | 29 of 120 |
+| Grade 2 | 31 of 126 | 6 of 126 |
+| Grade 3 | 11 of 120 | 1 of 120 |
+| Grade 4 | 4 of 120 | 2 of 120 |
+| Grade 5 | 3 of 120 | 1 of 120 |
+| Grade 6 | 3 of 120 | 1 of 120 |
+| Grade 7 | 1 of 120 | 1 of 120 |
+| All | 243 of 969 | 108 of 969 |
+
+These numbers are not a measure of the pass. The checker cannot judge meaning. It lists a question when the
+word's own lesson has two or more other words of its kind and the sentence has three or fewer other meaningful
+words, so it rewards long sentences. The game draws wrong options from the whole grade, not the lesson. In
+Kindergarten the count was 58 after round 1 and rose to 67 after round 2, because round 2 cut every question back
+to 10 words or fewer. Many of the 108 still listed are short sentences that were read and judged sound, and of
+the 84 different quiz sentences quoted in the fault tables below the checker lists only 5. The second number the checker prints
+(questions "with rivals") is unchanged in every grade, because no word changed its kind.
+
+## What the pass cost: longer sentences
+
+A clue that leaves only one answer takes words. Words in a quiz sentence, counted for this summary:
+
+| Grade | Average before | Average after | Longest before | Longest after |
+|---|---|---|---|---|
+| Kindergarten | 7.1 | 8.5 | 10 | 10 |
+| Grade 1 | 7.5 | 10.5 | 11 | 16 |
+| Grade 2 | 8.9 | 13.2 | 14 | 17 |
+| Grade 3 | 10.4 | 15.4 | 15 | 28 |
+| Grade 4 | 10.9 | 15.7 | 16 | 30 |
+| Grade 5 | 10.9 | 16.0 | 17 | 30 |
+| Grade 6 | 11.8 | 16.4 | 18 | 30 |
+| Grade 7 | 12.2 | 19.0 | 17 | 35 |
+
+The same sentences are used in four other steps, so those steps show the longer wording too: Meaning Match,
+Spell It, and the two units the game builds from every vocabulary sentence, Say It Out Loud (the child reads the
+sentence aloud) and Write What You Hear (the child types the whole sentence from hearing it). The change lists
+mention the first two. None of the four was reviewed in this pass, and whether a sentence of 28 to 35 words is
+fair to read aloud or to type from dictation was not looked at by anyone.
+
+## Faults the independent readers still report
+
+These come from the second independent read, after round 2. They are reported here as the readers gave them, with
+each reader's own rating word; the ratings are not on one scale across grades. None has been fixed. In every one
+the keyed answer is correct English; the fault is that another option can also be defended, or the wording or
+teaching is weak. "When X is drawn" means the fault shows only in the plays where the game happens to offer X.
+
+| Grade | Points still reported | A second answer can be defended | Other (wording, teaching, form, game rule) |
+|---|---|---|---|
+| Kindergarten | 2 | 2 | 0 |
+| Grade 1 | 7 | 5 | 2 |
+| Grade 2 | 6 | 4 | 2 |
+| Grade 3 | 13 | 8 | 5 |
+| Grade 4 | 7 | 6 | 1 |
+| Grade 5 | 5 | 5 (one is a stored question outside the 120) | 0 |
+| Grade 6 | 10 | 7 | 3 |
+| Grade 7 | 17 | 12 | 5 |
+| All | 67 | 49 | 18 |
+
+One point can cover several questions, so the number of questions touched is higher than 67.
+
+### Kindergarten
+
+All 123 questions were read, each against every other Kindergarten word of its kind (21 naming, 12 doing,
+5 describing). No keyed answer is wrong and no question has a second answer as good as the keyed one.
+
+| Rating | Lesson | Answer | Question | What is wrong | Reader's suggested fix |
+|---|---|---|---|---|---|
+| Minor | Doing Words | climb | We _____ the hill to go sledding. | When walk is drawn, a child can defend it: children do walk up a sledding hill, and only the missing "up" rules it out. The meaning shown after the answer, "to go up using your hands and feet", is not how anyone goes up a sledding hill, so it does not justify the marking. | A sentence where hands and feet are needed: "I _____ the ladder to get to my top bunk." |
+| Minor | Family, Body and Food | sad | I make a _____ face when my tower falls down. | happy is offered in 3 plays out of 5, and many children build towers to watch them crash. Nothing in the sentence states the feeling; the other two sad questions each carry a clue. | Add a feeling clue such as crying, within the 10-word limit. |
+
+Also noted, outside Fill the Blank: "A ball is a round toy that bounces." is used by Meaning Match too, where the
+sentence now states the meaning it asks for. The 12 stored "Which word fits?" questions were read and none is
+faulty.
+
+### Grade 1
+
+| Rating | Lesson | Answer | Question | What is wrong | Reader's suggested fix |
+|---|---|---|---|---|---|
+| Fault | Feelings and Friends | tired | Baby Noor rubs her eyes. She is _____ and needs a nap. | small still fits: "She is small and needs a nap" is true of a baby. small is on screen in about 27% of plays. Round 1 named this rival and the rewrite did not remove it. | "Baby Noor yawns and rubs her eyes. She feels _____ and needs a nap." |
+| Fault | Feelings and Friends | proud | Our team won the game, and we were _____ of our hard work. | tired can be defended: a Grade 1 child reads "hard work" and thinks "tired", and only "of" against "from" separates the two. About 27% of plays. | "We were so _____ of our team for winning the game." |
+| Fault, rare | Opposite Day | down | The baby bird looked _____ from the nest at the ground far below. | The wrong options come from all 39 other Grade 1 words, because there are too few adverbs. When scared is drawn (about 8% of plays), "The baby bird looked scared ..." reads well, and "the ground far below" makes it more convincing. | None given. |
+| Fault in the game rule, 9 questions | Opposite Day | up, down, fast | I climbed _____ the ladder to get to the top of the slide. <br> The sun comes _____ in the morning. <br> The balloon floated slowly _____ to the ceiling. <br> We slid _____ the hill on a sled. <br> After we stand and sing, we sit _____ on the carpet. <br> The baby bird looked _____ from the nest at the ground far below. <br> The hockey puck slid so _____ across the ice that I could not see it. <br> My heart beats _____ when I run. <br> Dad drives slowly near the school, not _____. | A typical screen is "down / beaver / proud / share", which a child can answer by grammar alone. The opposite word, which is what this lesson teaches, is offered in about 8% of plays, so these nine questions do not test opposites. | No wording can fix this. `vocab_items` in `server.py` would have to draw from the word's own lesson when fewer than three words of its kind exist. |
+| Weak, optional | Feelings and Friends | scared | On the first day of school, Ali felt _____ of the big kids. | "proud of the big kids" and "tired of the big kids" are good English, and nothing gives a reason for the feeling. scared is clearly the likeliest. | Add a consequence: "... and stayed close to his dad." |
+| Weak, optional | Feelings and Friends | sorry | Tell your friend, "I am _____ you are sick," to show you care. | "to show you care" rules out angry but not scared (worried). sorry is the set phrase and clearly best. | None given; a judgement call. |
+| Minor wording, optional | Words All Around (rain), Feelings and Friends (hug) | rain, hug | Plants need drops of _____ to grow. <br> I like to _____ my teddy bear in my arms at night. | Only the keyed answer fits, but the added clue reads stilted: "drops of" is there only as a cue, and "hug ... in my arms" says the same thing twice. | None given. |
+
+### Grade 2
+
+The wrong options are 3 of the other 26 adjectives, drawn by chance.
+
+| Rating | Lesson | Answer | Question | What is wrong | Reader's suggested fix |
+|---|---|---|---|---|---|
+| Clear fault | Touch, Taste and Weather Words | smooth | One stone was bumpy, but the other was _____ and flat like glass. | When sparkling is drawn: "sparkling and flat like glass" is a sensible sentence. Glass is what a child knows as shiny, and the grade's own sparkling question says a window can be sparkling. "flat" already answers the contrast with "bumpy". | Drop "like glass": "One stone was bumpy, but the other was _____ and flat, with no bumps at all." |
+| Minor | Around My Neighbourhood | rocky | The mountain path was so _____ that the goat's hooves clicked on stone at every step. | When quiet is drawn: the result is a sound, and "so quiet that you could hear every click" is a familiar pattern. Only "on stone" points to rocky. | Make the result something seen: "The mountain path was so _____ that there was no dirt or grass on it, only stones." |
+| Minor | Around My Neighbourhood | friendly | Our new puppy is _____ to everyone it meets and never growls. | When quiet is drawn: "never growls" is about noise, and quiet is ruled out only by the preposition, which a Grade 2 English learner cannot be expected to use. | "Our new puppy is _____ to everyone it meets and wags its tail at them." |
+| Minor (also listed as still open in grade_2.md) | Around My Neighbourhood | muddy | After soccer in the rain, my white socks were so _____ that they looked brown. | When soggy is drawn: "in the rain" invites the wet words, and soaked socks on a dirty field do look brown. | "My white socks were so _____ after soccer that dried dirt fell off them the next day." |
+| Minor wording, no rival fits | Around My Neighbourhood | sparkling | I cleaned my room until the window was _____. | Slightly illogical: cleaning a room does not end when the window sparkles. | "I wiped the dirty window until it was _____ in the sun." |
+| Minor lesson fit, no rival fits, 2 questions | Touch, Taste and Weather Words | gloomy | Liam felt _____ when his best friend moved away. <br> When I feel _____, a sunny song can cheer me up. | The lesson teaches gloomy as a weather or place word (its card is "The sky was gloomy and grey before the storm."), but two of the three questions are about feelings and none is about weather. Round 1 turned the only weather sentence into a feelings one. | Return one to the weather sense: "Dark clouds hid the sun and made the afternoon so _____ that we turned on the lamps." |
+
+### Grade 3
+
+All 120 questions were read against the whole pool (13 other adjectives, 15 other verbs, 9 other nouns). 18
+questions have a remark: 8 with a second answer that can be defended, none of them clear-cut, and 10 minor.
+
+| Rating | Lesson | Answer | Question | What is wrong | Reader's suggested fix |
+|---|---|---|---|---|---|
+| Moderate | Word Explorer: Part 2 | discover | Please do not tell me how the story ends. I want to keep reading and _____ it for myself. | When solve is drawn: "keep reading and solve it for myself" is what a child reading a mystery says, and the grade's own solve question is about mysteries in stories. | Name the object: "... and _____ the ending for myself." |
+| Moderate | Word Explorer: Part 2 | exhausted | I was _____ after my swimming lesson and went to bed early. | When delighted is drawn: it is sound English. The only clue is "went to bed early", joined by "and", not "so". This sentence was not touched in either round. | "I was so _____ after my swimming lesson that I fell asleep before supper." |
+| Moderate to weak | Thinking and Reading Words | clue | A slammed door in a story is not proof, but it is a _____ that the character may be angry. | When reason is drawn: the lesson's own meaning of reason ("why something happens, or why someone thinks something") lets a child defend it. | "... but it is a _____ that helps the reader guess how the character feels." |
+| Weak | Thinking and Reading Words | recall | Think back to this morning and try to _____ where you last saw your mittens. | When describe (less so explain) is drawn: "try to describe where you last saw your mittens" is what a parent would say. | Add what only memory does: "... or have you forgotten?" |
+| Weak | Thinking and Reading Words | solve | Detectives in stories follow clues to _____ a mystery and find out who did it. | When explain is drawn: "explain a mystery" is ordinary English, and the clause added in round 1 does not shut it out. | None given. |
+| Weak | Thinking and Reading Words | describe | Use your five senses to _____ the apple: how does it look, smell and taste? | When notice or discover is drawn: "use your five senses" is about taking things in, and describing is done with words. It also says five senses and names three. | "Use words to _____ the apple to a partner: tell how it looks, smells and tastes." |
+| Weak | Nature and Our World | steep | That sledding hill is too _____ for little kids: the sleds go almost straight down. | When swift is drawn: children do call a hill "too fast", and the clue describes the sleds, not the slope. | "...: it drops almost straight down." |
+| Weak | Word Explorer: Part 1 | curious | I was so _____ about the strange tapping on my window that I got up to find out what it was. | When cautious is drawn: checking a strange noise is something a careful person does. The weakest of the eight. | None given. |
+| Minor, fact | Word Explorer: Part 1 | gather | Squirrels _____ nuts from many trees into one hiding spot for the winter. | Untrue of the grey and black squirrels Ontario children see, which bury each nut in a different spot. "Into one hiding spot" was added in round 1 to keep scatter out. | Use chipmunks, or children gathering acorns into one pail. |
+| Minor, meaning shown does not match | Word Explorer: Part 1 | vanish, gather | The snowman will _____ when the warm spring sun comes out. <br> Please _____ close together on the carpet for story time. <br> Dark clouds began to _____ over the lake and joined into one big grey blanket before the rain. | vanish is taught as "to disappear suddenly", and a snowman melts over days. gather is taught as "to bring things together in one place", and both gather sentences use the other sense, "to come together". | None given. |
+| Minor, form | Word Explorer: Part 2 (glance), Nature and Our World (sturdy) | glance, sturdy | _____ at your work before you hand it in. <br> _____ hiking boots protect your feet on rocky trails. | The blank is the first word, so the options show in lower case where a capital belongs. This was fixed in Kindergarten and Grade 2. The glance sentence also tells a child that a quick look at their work is enough, and it is the one Grade 3 question `check_blanks.py` still lists. | None given. |
+| Minor, teaching | Thinking and Reading Words | explain | My big sister had to _____ to me why I lost a turn in the board game. <br> Omar had to _____ to his mom why his boots were full of mud. <br> The park ranger will _____ to our class why beavers build dams. | No second answer fits, but all three have the frame "_____ to [someone] why", so a child can answer from the pattern, and none shows "how", the other half of the taught meaning. | None given. |
+| Minor, Canadian wording | Thinking and Reading Words | sort | We _____ our garbage into recycling, compost and trash. | "trash" leans American, and garbage as the whole with trash as one part is muddled. | "We _____ our waste into recycling, compost and garbage." |
+
+Known and left on purpose: the word "at" alone decides all three glance questions. Still open from the change
+list: den and burrow overlap in Meaning Match.
+
+### Grade 4
+
+| Rating | Lesson | Answer | Question | What is wrong | Reader's suggested fix |
+|---|---|---|---|---|---|
+| Real, wording cannot settle it, 3 questions | Thinking Words | classify | Scientists _____ every rock on Earth into one of three types by the way it was formed. <br> Weather scientists _____ every cloud in the sky into one of ten main kinds by its shape and how high it floats. <br> We can _____ every animal into one of two big groups: animals with a backbone and animals without one. | When organize is drawn: "organize ... into groups" is ordinary English, and the lesson's own organize question ("Before you write, _____ your ideas into a plan.") teaches that frame. "classify ... as" would let identify in instead. | A classify / organize pair never offered together, in `vocab_items`. |
+| Real, wording cannot settle it, 3 questions | Word Explorers | vast | The distance from Toronto to Vancouver is so _____ that the train trip takes about four days. <br> Outer space is so _____ and empty that a spaceship could fly for thousands of years without reaching another star. <br> At night in the north, the _____ sky spreads wide and open above us, full of stars. | When massive is drawn: in everyday English massive means huge, and the Power Words teaching panel itself says "'Massive' tells more than 'big'". | A vast / massive pair never offered together. Rewording has been tried twice. |
+| Real, fixable by wording | Word Explorers | vast | Outer space is so _____ and empty that a spaceship could fly for thousands of years without reaching another star. | When harsh is drawn: "and empty" already explains the long flight, and "so harsh and empty" is true and natural. | Drop "and empty". |
+| Real, fixable by wording | Word Explorers | observe | If you _____ the goalie from the bench during the game, you will see which side she guards. | When examine is drawn (card: "to look at something closely"), it fits. The other two observe questions were moved in round 2 to "observe X do something", which examine cannot take; this one was not. | "... _____ the goalie make her saves during the game ..." |
+| Minor, fixable by wording | Wild Canada Words | migrate | Some caribou _____ hundreds of kilometres to find food. | When require is drawn (card: "to need"): "need hundreds of kilometres to find food" is sensible. The sentence has no clue about seasons, which is the point of the card. | "Each spring, some caribou _____ hundreds of kilometres north to find fresh food." |
+| Thin, 3 questions | Power Words | examine | We turned the leaf over and used a magnifying glass to _____ both sides for tiny insect eggs. <br> Before the bike trip, Dad will kneel down and _____ each tire for tiny holes. <br> The librarian will _____ each returned book for torn pages before she puts it back on the shelf. | When observe is drawn: grade_4.md says "'observe ... for eggs' is not English", but "observe X for Y" is standard English, so only "closely" against "carefully" separates the two cards. The leaf sentence is the weakest. A teacher would still prefer examine. | An observe / examine pair never offered together. |
+| Low, teaching | Thinking Words | select | With ten flavours at the ice cream shop, it took Zoe five minutes to _____ just one for her cone. | The lesson is about words that tests and teachers use to tell you what to do. The one quiz sentence that showed select as a test instruction was replaced, so all three (this one, the coach and captains, the peaches) are now everyday. The answers are not in doubt. | None given. |
+
+### Grade 5
+
+| Rating | Lesson | Answer | Question | What is wrong | Reader's suggested fix |
+|---|---|---|---|---|---|
+| Borderline, most worth fixing | Word Power: Getting Along | sincere | Grandpa's advice was _____; he told me what he honestly believed, not just what I wanted to hear. | When thoughtful or responsible is drawn (about 1 play in 6 each): "thoughtful advice" is ordinary English and the taught meaning of thoughtful supports it. | Turn the sentence on meant-it against said-for-show, as the other two sincere sentences do. |
+| Borderline | Word Power: Getting Along | thoughtful | The coach was _____: she knew how sad it feels to sit on the bench all game, so she made sure every player got a turn. | When responsible is drawn: making sure every player gets a turn is what a responsible coach does. | Use "it was _____ of the coach to ..." with an act that is only about someone's feelings. |
+| Borderline | Word Power: Getting Along | compromise | If you both want the swing for all of recess, _____: each of you gives up half the time and swings for the other half. | When cooperate is drawn: any adult would say and accept it; sharing a swing by turns is working together. | Never offer cooperate and compromise together (a code change), or rebuild the sentence so the blank is followed by "on" and the middle point. |
+| Borderline, lower | Word Power: Describers | vivid | Jun told such a _____ story that we could almost smell the campfire. | When precise is drawn: from the taught meanings a child can argue that a story exact in every detail is the one that lets you smell the campfire. | "Jun mixed up a few facts, but his story was so _____ that ..." |
+| Low, outside the 120 | Prepositions and Commas, a stored backup question | in | Which preposition tells WHEN? 'My birthday is ___ July.' (options: above, under, near, in) | "near" is used for time ("near Christmas"), so "near July" also tells when, and the explanation that the others tell where is not true of it. | Replace near with beside or behind. |
+
+### Grade 6
+
+All 120 questions were read against every word the game can offer with them; the reader reports the other 110
+as sound.
+
+| Rating | Lesson | Answer | Question | What is wrong | Reader's suggested fix |
+|---|---|---|---|---|---|
+| Moderate | Word Power: Making Your Case | objective | It is hard to be _____ about your own little brother's drawings. | The only clue is "own". eloquent and profound both make sensible sentences, and benevolent can be defended. Neither round changed this sentence. | "..., because you love him too much to see only the facts." |
+| Moderate | Word Power: Big Hearts, Sharp Minds | inevitable | Growing up is _____, but you can still keep your sense of fun. | When profound is drawn (card: "very deep or serious; having a big effect"): the "but" contrast suits it at least as well. Nothing says growing up cannot be avoided. | "Nobody can stay a child forever: growing up is _____, but you can still keep your sense of fun." |
+| Moderate | Word Power: Making Your Case | assert | Scientists cannot simply _____ that a new idea is true and expect everyone to believe them; they must test it. | When emphasize is drawn, it fits. The notes say round 2 replaced the assert sentences where emphasize was tempting, but only two were replaced. | "A scientist cannot simply stand up, _____ that her new idea is true without giving any proof, and expect everyone to believe her; she must test it." |
+| Moderate | Word Power: Nature in Motion | accumulate | If you never tidy your room, dust and clutter will _____. | When deteriorate is drawn (card: "to slowly become worse"), it can be defended. The sentence ends at the blank with no clue about piling up. | "..., a little more each week, until there are piles in every corner." |
+| Low to moderate | Word Power: Big Hearts, Sharp Minds | compassion | Reading stories about people whose lives are hard can help us feel _____ for them. | The wrong options come from all 39 other words, because Grade 6 has only 3 nouns. "feel sorry for them" shows that grammar does not shut out an adjective, and if benevolent is drawn its meaning is right for the sentence. | A frame only a noun can fill: "... can fill us with _____ for them." |
+| Low | Word Power: Thinkers and Doers | plausible | Scientists do not trust a _____ explanation just because it could be true; they test it first. | When subjective or biased is drawn: both give a true, sensible sentence. plausible is clearly the best fit. | "An explanation can sound _____, as if it could easily be true, and still be wrong, so scientists test it before they trust it." |
+| Low | Word Power: Making Your Case | assert | Mei did not shout or repeat herself to emphasize her point; she chose to _____ once, in a firm voice, that she had won the race. | The notes say the sentence "says outright that Mei did not emphasize". It does not, so emphasize can be defended, though clumsily. The sentence is also long, with three commas round the blank. | "Mei did not stress her words or repeat herself. She chose to _____ just once, in a calm, firm voice, that she had won the race." Or accept it; the risk is small. |
+| Low, wording only | Word Power: Making Your Case | credible | The other stories about the goal were only plausible, but one witness had stood two steps away, so the referee found her _____ and trusted every word. | "The other stories" has nothing to refer to, and stories are compared with a person. One of the longest sentences in the grade. | "Several fans gave plausible accounts of the goal, but only one witness had stood two steps away, so the referee found her _____ and trusted every word." |
+| Low, wording only | Word Power: Big Hearts, Sharp Minds | vigilant | Our goalie was _____, alert to the danger of a sudden shot every second of the game. | It reads as if a shot comes every second. | "Every second of the game, our goalie was _____, alert to the danger of a sudden shot." |
+| Known and unchanged, 9 questions | Big Hearts, Sharp Minds; Making Your Case; Nature in Motion | compassion, consensus, phenomenon | All nine noun questions. | The wrong options come from all 39 other words, almost always adjectives and verbs, so these questions test the kind of word more than its meaning. Apart from the compassion sentence above, none has a second right answer. | More Grade 6 nouns, or a code change. Rewording cannot fix it. |
+
+### Grade 7
+
+All 120 questions were read against every word they can be offered with (19 other adjectives, 11 other verbs,
+7 other nouns). 17 questions are listed (1 clear, 7 arguable, 5 weak, 4 wording only), and the "an" pattern
+touches 10 more.
+
+| Rating | Lesson | Answer | Question | What is wrong | Reader's suggested fix |
+|---|---|---|---|---|---|
+| Clear | Academic Words I | mitigate | An honest apology cannot undo unkind words, but it can _____ the harm they do to a friendship. | When acknowledge is drawn (3 draws in 11): "acknowledge the harm" is correct and arguably the more natural reading, because admitting the harm is what an honest apology does. grade_7.md says only mitigate fits the three mitigate sentences; that does not hold for this one. | Use a subject that cannot admit anything, such as sandbags and flood harm. |
+| Arguable | Academic Words II | proponent | As a _____ of the new bike lane, Lena spoke at the council meeting. | When repercussion is drawn (3 draws in 7): the sentence is grammatical and makes sense. Nothing says Lena is in favour of the lane. | Say she spoke in favour of it. |
+| Arguable | Words for Change and Community | prevalent | The survey did not ask how much worry about tests matters, only whether it is _____, and it is: about six in ten students feel it before most tests, though the rest hardly ever do. | When substantial is drawn (3 draws in 19): it can be defended in its amount sense. The sentence is also hard to read: 35 words with three turns. | None given. |
+| Arguable | Words for Change and Community | equitable | Giving every class the same number of laptops would be simple, would favour nobody and would leave no class out, but it would not be _____: some classes have far more students who need one. | When pragmatic is drawn (3 draws in 19): a plan that leaves the classes with the most need short is not a practical one. Also 35 words long. | None given. |
+| Arguable | Words for Change and Community | unanimous | Tonight our family's choice of pizza toppings was _____: all five of us voted for mushrooms. | When unprecedented is drawn: "Tonight" sets this evening against others, so "all five agreeing was a first" reads naturally. | Drop "Tonight" and say it often happens. |
+| Arguable | Academic Words I | articulate | I used to struggle to find the right words, but writing a draft first helped me become more _____ about my feelings. | When coherent is drawn: "more coherent about my feelings" is ordinary English. No article guards this blank, as "an" does in the other two articulate sentences. | None given. |
+| Arguable, already conceded in the change list, 2 questions | Academic Words I | substantial | The sticks the storm blew into our garden were small and worth nothing, but the pile they made was _____: it stood taller than the fence. <br> Mateo asked for only a thin slice of pie, but Grandma cut him a _____ one, nearly a quarter of the whole pie. | When significant is drawn: in everyday English it also means sizeable. The first sentence is also stiff. | Wording will not close this pair; it needs a never-offer-together list in `server.py`. |
+| Weak | Words for Arguments and Evidence | compelling | Ahmed made a _____ case for adding a quiet room to the library; by the end, even the doubtful teachers were convinced. | When coherent is drawn: "a coherent case" is a common phrase and can convince doubters. | None given. |
+| Weak | Academic Words II | justify | In math, you _____ each step by showing how you got the answer. | When corroborate is drawn: its card ends "to confirm", and "you confirm each step by showing how you got the answer" is sensible. This rests on the card's loose wording, not the word's real meaning. | None given. |
+| Weak | Words for Arguments and Evidence | acknowledge | At the banquet, the coach paused to _____ that the season would have failed without the volunteers who ran the canteen. | When contend is drawn: by its card it fits. The sentence also uses acknowledge in its "thank publicly" sense, which the card does not state. | None given. |
+| Weak | Words for Arguments and Evidence | rebuttal | When a classmate said the trip was too expensive, Dana's calm _____ showed that the cost had been overestimated. | When perspective is drawn (3 draws in 7): it reads as normal English. | None given. |
+| Weak | Academic Words II | contradict | The two reports _____ each other: one says the pond is warming, and the other says it is cooling. | When discredit is drawn: two reports that say opposite things do weaken trust in each other. | None given. |
+| Wording only | Words for Arguments and Evidence | reputable | We hired a _____ plumber, one whom her customers have trusted and praised for twenty years. | Stiff, and "her" arrives before the reader knows whom it means. | "a plumber whose customers have trusted and praised her for twenty years" |
+| Wording only | Academic Words I | evaluate | After the fun fair, our class met to _____ it: we listed what had worked well, what had gone wrong and whether it was worth doing again. | You cannot "list whether". | "... and decided whether it was worth doing again." |
+| Wording only | Academic Words II | contradict | Even when you are sure a speaker is wrong, it is polite to wait until she finishes before you _____ her by saying the opposite. | "contradict her by saying the opposite" says the same thing twice. | None given. |
+| Wording only | Academic Words II | significant | Learning to skate backward took only an afternoon, but it was a _____ day for our new player, one she still talks about. | "it" has nothing to refer to. | "... but the day she managed it was a _____ one for our new player ..." |
+| Pattern, weak, 10 questions | Academic Words I; Words for Arguments and Evidence; Words for Change and Community | articulate (2), impartial (2), equitable (2), inclusive (1), unprecedented (3) | Every question where "an" stands directly before the blank. | 13 of the 19 other adjectives need "a", so in about 3 draws in 10 all three wrong options are ungrammatical and the child can answer without knowing the word. Worst for unprecedented, where all three sentences have it. | None given. |
+
+## What rewording cannot fix
+
+The editors and the readers arrive at the same three changes outside the lesson sentences. None was made in this
+pass, because `server.py` and the word lists were outside it.
+
+- **Pairs never to offer together.** Some words in the same grade overlap in real use, so no sentence closes
+  them for certain: for example classify / organize, vast / massive and observe / examine (Grade 4), cooperate /
+  compromise (Grade 5), assert / emphasize (Grade 6), substantial / significant (Grade 7). Each change list names
+  its pairs. The fix is a short list of pairs in the lesson data, read by `vocab_items`.
+- **Kinds with too few words.** When a word has fewer than three others of its kind, its wrong options come from
+  every word in the grade and can be ruled out by grammar: the adverbs up, down and fast in Grade 1, and the
+  three nouns in each of Grade 5 and Grade 6 (9 questions in each case). The fix is to draw from the word's own
+  lesson, or to add words of that kind.
+- **Stored wrong options.** With a stored list of wrong options for each sentence, the sentences could be as
+  short as they were before this pass.
+
+Until one of these is done, adding any word to a grade can reopen questions that are sound today, because the
+new word joins the pool of wrong options.
+
+## Not done
+
+- No teacher has reviewed the questions, and nothing was tried with children.
+- The faults in the section above have not been fixed.
+- The questions were not played in the running game or heard in its voice.
+- Meaning Match, Spell It, Say It Out Loud and Write What You Hear use the same sentences and were not reviewed.
+- Facts in the new sentences come from general knowledge and were not looked up (grade_4.md lists the ones it
+  used; a Grade 3 reader has already found one that is wrong, the squirrels).
+- The opening lines of each change list, and some notes in their first halves, describe round 1 only. Where a
+  "Second round" section disagrees with them, the second round is current.
+
+## Checks on the finished files
+
+| Command | Result |
+|---|---|
+| `python validate_content.py` | OK: 8 file(s) valid |
+| `python check_blanks.py` | the "After" column above |
+| `python test_starter.py` | all setup checks passed |
+| `python test_game.py` | all checks passed (8 grade files); listening and speaking checks passed; the voice test was skipped because no local voice is installed on the machine that ran it |
+
+No test needed changing. Each sentence quoted in the tables above was checked by script to be in the lesson files
+as quoted.
