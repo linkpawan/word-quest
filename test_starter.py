@@ -152,8 +152,12 @@ assert not any(p[2].exists() for p in S.parts())
 # 3. Windows is missing Microsoft's C++ runtime
 missing, opened = [["msvcp140.dll"]], []
 S.vc_runtime_missing = lambda: missing[0]
+said.clear()
+S.ask = lambda q, default=True: bool(said.append("ASKED"))   # says no, and notes when the question came
 msg = fails(S.setup_vc_runtime)
-assert "Microsoft Visual C++ Runtime" in msg and "learn.microsoft.com" in msg and "Microsoft Visual C++ Runtime" in "\n".join(said)
+assert "Microsoft Visual C++ Runtime" in msg and "learn.microsoft.com" in msg
+told = "\n".join(said[:said.index("ASKED")])                  # what it is and why, before it asks
+assert "Microsoft Visual C++ Runtime" in told and "What it is" in told and "Why" in told and "into Windows" in told
 S.ask = lambda q, default=True: True
 S.fetch = lambda key, dest: (dest.parent.mkdir(parents=True, exist_ok=True), dest.write_bytes(b"installer"), dest)[-1]
 os.startfile = opened.append       # the installer is "opened" but the grown-up cancels it

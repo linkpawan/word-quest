@@ -222,8 +222,10 @@ def setup_vc_runtime():
     f = FILES["vcredist"]
     say(f"""
  Windows on this computer is missing the {f['name']}.
- It is a free, official Microsoft add-on ({size(f['bytes'])}) that the voice and the speech
- checker need. Many programs and games install it; this PC does not have it yet.""")
+ What it is: a free, official Microsoft add-on ({size(f['bytes'])}) that many programs
+ and games use. Why: the voice and the speech checker cannot run without it.
+ Unlike the rest of Word Quest, it is installed into Windows itself, so
+ Windows will ask for your permission.""")
     if not ask(" Download Microsoft's installer and open it now?"):
         raise SetupError(f"Word Quest cannot run its voice or speech checker without the {f['name']}.\n"
                          "   Start Word Quest again when you are ready, or install it yourself from\n"
