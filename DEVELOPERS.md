@@ -64,9 +64,20 @@ Edit `downloads.json` (address, bytes, sha256, licence) and the matching row in 
 Python also the three `set` lines at the top of `Start Word Quest.bat`. `python test_starter.py` fails if they
 disagree. Then run the starter once in a scratch copy on a machine with a normal internet connection.
 
+## Assumptions to check when publishing
+
+The README was written before the repository was public. It assumes, in these places only:
+
+| Assumption | Where it is used |
+|---|---|
+| The repository is named `word-quest` and its default branch is `main` | README, "Set it up" step 1: the ZIP is called `word-quest-main.zip` |
+| GitHub Issues are enabled | README, "Getting help" and "For parents"; `curriculum/NOTICE.md` ("please open an issue") |
+| The ZIP is GitHub's own "Download ZIP" of the default branch (no release assets) | README, "Set it up" step 1 and "Updating" |
+
 ## Known gaps
 
-- In Basic mode the Me page still shows the journal's badge, setting and history link.
 - No per-child delete.
+- The child-safety message names a Canadian helpline as its example; other countries edit `CONCERN_MSG` in
+  `server.py` (README, "For parents").
 - Not yet run on: a PC without the Microsoft Visual C++ runtime, Windows 10, a PC with under 16 GB of memory,
   Windows on ARM, or a path containing non-English letters.

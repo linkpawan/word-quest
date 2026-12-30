@@ -9,6 +9,8 @@ read aloud.
 - **Ages:** about 4 to 13 (Kindergarten to Grade 7). A short warm-up check places each child at the right level.
 - **Free:** no cost, no account, no adverts, nothing to buy.
 - **Private:** everything stays on your PC. Nothing your child types, says or scores is sent anywhere.
+- **Tidy:** everything lives inside the Word Quest folder. Nothing is installed into Windows itself except the two
+  items that need it: Ollama (Full mode only) and Microsoft's Visual C++ runtime (only if your PC does not have it).
 - **What you need:** a Windows 10 or Windows 11 PC or laptop (an ordinary one is fine), about 2 GB of free disk space,
   an internet connection **for the first start only** (it downloads about 690 MB, roughly 4 minutes on a typical home
   connection), and about 10 minutes of your time. A microphone is needed only for the read-aloud lessons.
@@ -117,8 +119,6 @@ The starter looks at your PC and tells you which mode it can run. Most family la
 | Writing and speaking marked by an AI helper on your PC ("Use It", "Write", "Talk About It") | No, these steps are left out | Yes |
 | Daily handwritten journal (photo) and daily Think & Talk | No, hidden | Yes |
 
-In Basic mode a few words on the **Me** page still mention the journal; they do nothing there.
-
 To switch later (for example after buying a new PC), double-click **Change Setup**. On a PC without a suitable
 graphics card Full mode is possible but not sensible: the AI would take minutes to mark each answer.
 
@@ -166,7 +166,6 @@ Everything Word Quest saves is in the **`data`** folder inside the Word Quest fo
 ## Removing everything
 
 1. Stop the game and delete the Word Quest folder. That removes the game, its downloads and your child's data.
-   In Basic mode nothing else was put on your PC.
 2. Full mode only: open **Settings > Apps > Installed apps**, find **Ollama** and choose **Uninstall**. Then delete
    the folder `C:\Users\you\.ollama` (replace `you` with your Windows user name) to free about 11 GB.
 3. If the starter installed the Microsoft Visual C++ Redistributable, you can leave it: other programs use it.
@@ -214,9 +213,13 @@ your child's name or their save file.
   anywhere.
 - **Full mode: an AI marks free writing and talks.** It can be wrong, in both directions. Treat its scores as a
   guide and read the parent report with your own judgement. If an answer sounds as if a child may be unsafe or very
-  unhappy, the game does not score it, shows the child a kind message with the Kids Help Phone number (a Canadian
-  service; if you live elsewhere, tell your child who to talk to), and flags it at the top of the parent report.
-  That check is automatic and can miss things or raise false alarms. It is not a substitute for you.
+  unhappy, the game does not score it, shows the child a kind message telling them to talk to a grown-up they trust,
+  and flags it at the top of the parent report. That check is automatic and can miss things or raise false alarms.
+  It is not a substitute for you.
+- **You can change the safety message.** It ends by naming Kids Help Phone, a Canadian helpline, as an example. If
+  you live elsewhere, put in your own country's child helpline: right-click `server.py`, choose **Open with >
+  Notepad**, find the line near the top that starts `CONCERN_MSG`, change the words between the quotation marks
+  (keep the quotation marks), save, and start Word Quest again.
 - **It is a study aid, not a school.** The lessons have not been reviewed by a certified teacher. Sit with younger
   children for the first few sessions, and tell us if you spot a mistake.
 
