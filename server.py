@@ -150,8 +150,9 @@ CONCERN_RE = re.compile(r"\b(kill(ing)? myself|hurt(ing)? myself|cut(ting)? myse
                         r"hate myself|nobody (loves|likes|cares about) me|(hits|hurts|touched|touches|kicks) me\b|abus\w*|"
                         r"scared to go home|afraid to go home|run away from home|not safe at home)", re.I)
 CONCERN_MSG = ("Thank you for telling me. This sounds important, so I won't give it a score. Please talk to a grown-up you "
-               "trust, like a parent, caregiver or teacher. You can also call or text Kids Help Phone any time: "
-               "1-800-668-6868, or text 686868. If you are in danger right now, call 911.")
+               "trust, like a parent, caregiver or teacher. If you are in danger right now, call your emergency number. "
+               "In Canada you can also call or text Kids Help Phone any time: 1-800-668-6868, or text 686868.")
+# ^ families outside Canada: change the last sentence to your own country's child helpline (see README, "For parents")
 RANKS = [(0, "🌱 Seedling"), (150, "🐣 Rookie"), (400, "🧭 Explorer"), (900, "🥷 Word Ninja"),
          (1800, "🦸 Story Hero"), (3500, "🧙 Word Wizard"), (6000, "🏆 Legend")]
 
@@ -1010,7 +1011,7 @@ def report(pid):
     wl = L["writing_level"]
     alert = (f"""<div class="alert"><h2>⚠️ Please read: {len(flagged)} answer{'s' if len(flagged) != 1 else ''} may need a grown-up</h2>
 <p>These sounded like your child might be unhappy or unsafe, so they were not scored. The check is automatic and can be wrong:
-read them and talk with your child. Kids Help Phone (Canada): 1-800-668-6868.</p><table><tr><th>When</th><th>Task</th><th>What they wrote or said</th></tr>
+read them and talk with your child. In Canada: Kids Help Phone, 1-800-668-6868. Elsewhere: your local child helpline.</p><table><tr><th>When</th><th>Task</th><th>What they wrote or said</th></tr>
 {''.join(f"<tr><td>{e(r['created'][:16])}</td><td>{e(r['prompt'])}</td><td>{e(r['answer'])}</td></tr>" for r in flagged)}</table></div>"""
              if flagged else "")
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Word Quest report: {e(p['name'])}</title>
