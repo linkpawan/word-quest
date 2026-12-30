@@ -509,3 +509,12 @@ def shown(error):
 
 assert not shown(ConnectionAbortedError()) and "ValueError" in shown(ValueError("x"))
 print("walkthrough fixes ok")
+
+# the Fill the Blank reading list: themed rivals + a sentence with few clues is flagged, a well-pinned one is not
+import check_blanks
+colours = {"units": [{"title": "Colours", "words": [
+    ["red", "", ["card", "I have a red hat."], "adjective"], ["blue", "", ["card"], "adjective"], ["green", "", ["card"], "adjective"],
+    ["dog", "", ["card", "The dog barks loudly at every mail carrier who walks past our gate."], "noun"]]}]}
+total, rivalled, rows = check_blanks.flagged(colours)
+assert total == 4 and rivalled == 3 and ("I have a red hat." in [r[4] for r in rows]) and not any(r[3] == "dog" for r in rows), rows
+print("blank checker ok")

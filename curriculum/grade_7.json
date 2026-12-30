@@ -2854,7 +2854,7 @@
             "Covered in mud, Mom hosed off the dog.",
             "Mom hosed off the mud-covered dog.",
             "Covered in mud, the hose cleaned the dog.",
-            "Mom hosed off the dog covered in mud."
+            "Hosing off the dog, the mud washed away."
           ],
           "answer": 1,
           "explain": "'Mud-covered' sits right before 'dog,' so it clearly describes the dog.",

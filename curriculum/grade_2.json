@@ -2448,7 +2448,7 @@
           "prompt": "'Maya plays hockey. ___ is a good skater.' Which pronoun fits?",
           "options": [
             "He",
-            "They",
+            "It",
             "She"
           ],
           "answer": 2,
