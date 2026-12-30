@@ -283,7 +283,14 @@ S.GRADER = S.JOURNAL = False
 assert not any(l.endswith(("-use", "-write", "-talk")) for g in S.grade_keys() for l in S.lessons(g))
 assert S.plan(kid)["journal"]["off"] and S.plan(kid)["talk"]["off"] and raises(S.daily, kid, "talk", "x")
 assert all(it["type"] not in ("write", "talk") for g in S.grade_keys() for un in S.CURRICULUM[g]["units"] for it in un.get("items", []))
+# ... and the Me page does not mention a journal that isn't there: no Dear Diary badge, and every journal line is guarded
+newbie = S.create_profile("Basic", 7, S.FREE_AVATARS[0])
+assert "Dear Diary" not in [b["name"] for b in S.plan(newbie)["badges"]]
+page = (S.ROOT / "index.html").read_text(encoding="utf-8")
+me_page = page[page.index("$('#meBox').innerHTML"):page.index("Report for parents and teachers")]
+assert all("noJ" in line for line in me_page.splitlines() if "journal" in line.lower())
 S.GRADER = S.JOURNAL = True
+assert "Dear Diary" in [b["name"] for b in S.plan(newbie)["badges"]]
 assert any(l.endswith("-use") for l in S.lessons("2")) and not S.plan(kid)["talk"]["off"]
 # listening: a story with several questions at once; replays are counted
 lu_i = S.CURRICULUM["2"]["units"].index(lu)

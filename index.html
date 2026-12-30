@@ -694,6 +694,7 @@ async function openMe() {
   const L = plan.learner, cls = v => v < 60 ? 'low' : v < 80 ? 'mid' : 'hi';
   const chips = st => L.skills.filter(s => s.status === st).map(s => `<span class="chip ${st}">${s.icon} ${esc(s.title)} · ${s.grade === 'L' ? 'writing' : 'Gr ' + s.grade} · ${s.mastery}%</span>`).join('');
   const cg = plan.journal.grade, wl = L.writing_level, li = L.listening;
+  const noJ = plan.journal.off;   // no journal on this computer (basic mode): don't mention it
   $('#meBox').innerHTML = `<h1>${buddy(me.avatar)} ${esc(me.name)}</h1>
     <p class="row"><span class="pill">${me.rank}</span><span class="pill">⭐ ${me.xp} XP</span><span class="pill">🔥 ${me.streak}</span><span class="pill">💰 ${fmt(me.coins)}</span><span class="pill" title="Streak freezes">🧊 ${me.freezes}</span></p>
     <div class="card"><h2>🏅 Badges</h2><div class="badges">${plan.badges.map(b => `<div class="badge ${b.earned ? '' : 'off'}" title="${esc(b.desc)}"><span>${b.icon}</span>${esc(b.name)}</div>`).join('')}</div></div>
@@ -704,17 +705,17 @@ async function openMe() {
     ${chips('checkup') ? `<h3>Time for a check-up</h3><div class="chips">${chips('checkup')}</div>` : ''}
     ${chips('strong') ? `<h3>Super strong ⭐</h3><div class="chips">${chips('strong')}</div>` : ''}</div>
     <div class="card"><h2>✍️ From my own words</h2>
-      <p>${wl ? `My writing and talking sound like <b>${gradeName(wl)}</b> (I'm working on ${gradeName(cg)}). ${ORDER.indexOf(wl) >= ORDER.indexOf(cg) ? '🌟 Right on track!' : '📔 Daily journals help it grow!'}` : 'Write a daily journal 📔 and I\'ll show how your own writing is growing.'}</p>
+      <p>${wl ? `My writing and talking sound like <b>${gradeName(wl)}</b> (I'm working on ${gradeName(cg)}). ${ORDER.indexOf(wl) >= ORDER.indexOf(cg) ? '🌟 Right on track!' : noJ ? '' : '📔 Daily journals help it grow!'}` : noJ ? '' : 'Write a daily journal 📔 and I\'ll show how your own writing is growing.'}</p>
       <p>${li ? `🎧 Listening focus: I played each story <b>${li.plays}</b> time${li.plays === 1 ? '' : 's'} on average and got <b>${li.score}%</b> right. ${li.plays <= 1.5 ? 'Super focused!' : 'Try to catch it all the first time!'}` : '🎧 Do a Listen Up lesson to see your listening focus.'}</p></div>
     <div class="card settings"><h2>⚙️ Settings <small class="muted">for grown-ups</small></h2>
       <p class="muted" style="margin:0">💰 Earned today: ${fmt(me.earned_today)}</p>
-      <label><input type="checkbox" data-set="hand" ${me.settings.hand ? 'checked' : ''}> Score handwriting in the journal (it never changes the money)</label>
+      ${noJ ? '' : `<label><input type="checkbox" data-set="hand" ${me.settings.hand ? 'checked' : ''}> Score handwriting in the journal (it never changes the money)</label>`}
       <label>⏱️ Question timer <select data-set="time">${[['normal', 'Normal'], ['more', 'Extra time (double)'], ['off', 'No timer']].map(([v, t]) => `<option value="${v}" ${me.settings.time === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
       <label><input type="checkbox" data-set="calm" ${me.settings.calm ? 'checked' : ''}> Less movement (no bouncing or confetti)</label>
       <label><input type="checkbox" data-set="easy" ${me.settings.easy ? 'checked' : ''}> Easy-read letters (wider spacing)</label></div>
-    <p class="center"><button class="ghost" id="meHist">📜 My journal &amp; talk history</button></p>
+    ${noJ && plan.talk.off ? '' : `<p class="center"><button class="ghost" id="meHist">📜 My journal &amp; talk history</button></p>`}
     <p class="center"><a class="ghost" href="/report?p=${me.id}" target="_blank" rel="noopener">📄 Report for parents and teachers</a></p>`;
-  $('#meHist').onclick = () => openHistory();
+  if ($('#meHist')) $('#meHist').onclick = () => openHistory();
   $('#meBox').querySelectorAll('[data-set]').forEach(el => el.onchange = async () => {
     try { me = await api('/api/settings', {profile_id: me.id, settings: {[el.dataset.set]: el.type === 'checkbox' ? el.checked : el.value}}); applySettings(); toast('Saved ✅'); }
     catch (e) { toast(e.message); }

@@ -1259,7 +1259,8 @@ def plan(pid):
     weak, stale = focus_skills(p["id"])
     data = {"profile": summary(p), "grades": grades, "start": GRADE_KEYS[start], "review_due": due,
             "focus": {"weak": len(weak), "checkup": len(stale)}, "learner": learner_profile(p["id"]),
-            "badges": [{"icon": i, "name": n, "desc": d, "earned": k in earned} for k, (i, n, d) in BADGES.items()]}
+            "badges": [{"icon": i, "name": n, "desc": d, "earned": k in earned} for k, (i, n, d) in BADGES.items()
+                       if JOURNAL or k != "journal" or k in earned]}   # no journal on this computer: don't show its badge
     with db() as con:
         played = {r[0] for r in con.execute("SELECT day FROM days WHERE profile_id=? AND day>=?", (p["id"], today(-6)))}
     data["week"] = [{"day": (datetime.date.today() - datetime.timedelta(days=6 - i)).strftime("%a")[0],
