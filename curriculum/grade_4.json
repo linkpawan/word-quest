@@ -711,8 +711,8 @@
           "correct and exact, with no mistakes",
           [
             "Her measurement of the table was accurate.",
-            "The weather report was accurate, so we packed umbrellas and stayed dry.",
-            "Check that your answer is accurate before you hand in the math test.",
+            "The weather report called for rain at noon, and it was accurate: the first drops fell at exactly twelve o'clock.",
+            "Check your addition twice to be sure your answer is accurate before you hand in the math test.",
             "Grandpa's old map was still accurate, and it led us right to the lake."
           ],
           "adjective"
@@ -723,8 +723,8 @@
           [
             "Do not hesitate to ask for help.",
             "I saw Amir hesitate at the edge of the diving board before he jumped.",
-            "If you hesitate too long, the other team will steal the puck.",
-            "The shy puppy would hesitate before taking a treat from a stranger."
+            "If you hesitate too long, unsure where to pass, the other team will steal the puck.",
+            "The shy puppy loved treats, but it would always hesitate to take one from a stranger's hand."
           ],
           "verb"
         ],
@@ -733,9 +733,9 @@
           "to watch carefully",
           [
             "We observe the birds at the feeder each morning.",
-            "In science class, we observe how ice melts in a warm room.",
-            "Scientists observe the stars through a giant telescope.",
-            "If you observe the goalie closely, you will see which side she guards."
+            "In science class, we stand back for ten minutes and observe the ice cube slowly melt into a puddle.",
+            "Night after night, scientists use a giant telescope to observe a far-off comet move slowly across the sky.",
+            "If you observe the goalie from the bench during the game, you will see which side she guards."
           ],
           "verb"
         ],
@@ -746,7 +746,7 @@
             "Can you predict the end of the story?",
             "The forecasters predict heavy snow in Ottawa tomorrow.",
             "Before the experiment, write down what you predict will happen.",
-            "Nobody could predict which team would win the close game."
+            "The two teams were so evenly matched that nobody could predict how the game would end."
           ],
           "verb"
         ],
@@ -756,8 +756,8 @@
           [
             "A fallen tree was an obstacle on the trail.",
             "The obstacle course at recess had tires, ropes and a tunnel.",
-            "Learning a new language was an obstacle, but Lina practised English every day.",
-            "The beaver dam was an obstacle for our canoe, so we carried it around."
+            "Not knowing English was the biggest obstacle Lina faced at her new school, but she practised every day and got past it.",
+            "The beaver dam was the only obstacle between us and the lake, so we carried our canoe around it and paddled on."
           ],
           "noun"
         ],
@@ -766,8 +766,8 @@
           "to get someone to agree with you",
           [
             "I tried to persuade my mom to get a puppy.",
-            "Our posters helped persuade students to recycle their juice boxes.",
-            "Kofi could not persuade his little sister to try the spicy soup.",
+            "Our posters gave good reasons and helped persuade students that recycling juice boxes matters.",
+            "No matter what he said, Kofi could not persuade his little sister to try the spicy soup.",
             "A good opinion paragraph uses strong reasons to persuade the reader."
           ],
           "verb"
@@ -788,9 +788,9 @@
           "very large and wide",
           [
             "The prairies are a vast area of flat land.",
-            "The vast ocean stretched as far as we could see from the ferry.",
-            "Our school library has a vast collection of books about animals.",
-            "At night in the north, the vast sky is full of stars."
+            "The distance from Toronto to Vancouver is so vast that the train trip takes about four days.",
+            "Outer space is so vast and empty that a spaceship could fly for thousands of years without reaching another star.",
+            "At night in the north, the vast sky spreads wide and open above us, full of stars."
           ],
           "adjective"
         ]
@@ -833,7 +833,7 @@
             "The inquisitive kitten sniffed every corner of the new box.",
             "Inquisitive students ask lots of questions on a field trip to the museum.",
             "My inquisitive little brother wanted to know why the sky is blue.",
-            "The inquisitive raccoon lifted the cooler lid to see what was inside."
+            "The raccoon was so inquisitive that it had to lift the lid of the cooler to find out what was inside."
           ],
           "adjective"
         ],
@@ -842,9 +842,9 @@
           "very big and heavy",
           [
             "A moose is a massive animal.",
-            "A massive snowplow cleared our street after the storm.",
-            "The library got a massive pile of new books for the reading challenge.",
-            "The old tree had a massive trunk that was too wide for us to hug."
+            "The snowplow was so massive that the ground shook as it rumbled down our street after the storm.",
+            "A blue whale is so massive that it weighs more than twenty elephants put together.",
+            "The fallen tree had a massive trunk, so big and heavy that it took a crane to lift it off the road."
           ],
           "adjective"
         ],
@@ -854,7 +854,7 @@
           [
             "Be careful with the delicate glass bowl.",
             "A butterfly's wings are so delicate that you should never touch them.",
-            "Grandma washes her delicate lace tablecloth by hand.",
+            "Grandma's new lace tablecloth is so delicate that she always washes it gently by hand to keep it from tearing.",
             "New seedlings are delicate, so we water them gently."
           ],
           "adjective"
@@ -865,7 +865,7 @@
           [
             "My considerate friend shared her snack with me when I forgot mine.",
             "It is considerate to keep your voice down when the baby is sleeping.",
-            "The considerate player helped her opponent up after he fell on the ice.",
+            "It was considerate of the player to help her opponent up after he fell on the ice.",
             "Holding the door for someone carrying boxes is a considerate thing to do."
           ],
           "adjective"
@@ -875,9 +875,9 @@
           "very old and valuable, from long ago",
           [
             "We saw antique tools at the museum.",
-            "Grandpa winds his antique clock every Sunday morning.",
-            "The antique canoe in the park office is over one hundred years old.",
-            "Mom found an antique teapot at the yard sale."
+            "The clock that Grandpa winds every Sunday is antique: it is over a hundred years old and worth a lot of money.",
+            "The canoes in the park office are over one hundred years old and very valuable, so people call them antique canoes.",
+            "The teapot Mom found at the yard sale was made two hundred years ago and is worth far more than she paid, which makes it antique."
           ],
           "adjective"
         ],
@@ -886,9 +886,9 @@
           "short, not lasting long",
           [
             "The teacher gave a brief talk before recess.",
-            "There was a brief snow shower, and then the sun came out.",
-            "Write a brief note to tell your family where you are going.",
-            "The soccer coach called a brief time-out to change the plan."
+            "The snow shower was so brief that it was over before I could find my mittens.",
+            "Keep your note brief: one short sentence is enough to tell your family where you are going.",
+            "The hockey coach called a brief time-out to change the plan."
           ],
           "adjective"
         ],
@@ -897,7 +897,7 @@
           "careful because there might be danger or a problem",
           [
             "Be wary when you walk on icy sidewalks.",
-            "The deer were wary and ran off when they heard our footsteps.",
+            "The deer were so wary that they ran off the moment they heard our footsteps.",
             "Hira was wary of the message from a stranger, so she showed it to her dad.",
             "Skaters should be wary of thin ice near the edge of the pond."
           ],
@@ -908,9 +908,9 @@
           "to look at something closely",
           [
             "The doctor will examine your sore arm.",
-            "We used a magnifying glass to examine the leaf.",
-            "Examine the picture closely and find the hidden owl.",
-            "The coach will examine the video to see who scored."
+            "We turned the leaf over and used a magnifying glass to examine both sides for tiny insect eggs.",
+            "Before the bike trip, Dad will kneel down and examine each tire for tiny holes.",
+            "The librarian will examine each returned book for torn pages before she puts it back on the shelf."
           ],
           "verb"
         ]
@@ -6631,9 +6631,9 @@
           "to make a careful guess about an amount or size",
           [
             "Can you estimate how many jelly beans are in the jar?",
-            "We had to estimate how long the hike would take before it got dark.",
-            "The builder will estimate how much wood the new deck needs.",
-            "Before the race, I estimate my time and then check it with a stopwatch."
+            "We had no watch, so we had to estimate the time from how low the sun was, and we were off by only ten minutes.",
+            "Without counting, the builder can estimate the number of boards in the pile at a glance: about fifty.",
+            "With no ruler in the boat, I can only estimate the length of the fish in my hands: about thirty centimetres."
           ],
           "verb"
         ],
@@ -6642,7 +6642,7 @@
           "facts or clues that show something is true",
           [
             "The muddy paw prints were evidence that the dog had been inside.",
-            "Use evidence from the story to explain why Mia was upset.",
+            "Find two pieces of evidence in the story that show why Mia was upset.",
             "Scientists collect evidence before they decide what is true.",
             "The empty cookie jar was evidence that someone had a snack."
           ],
@@ -6653,8 +6653,8 @@
           "to decide something after thinking about the facts",
           [
             "From the wet sidewalk, we can conclude that it rained last night.",
-            "After testing the paper airplanes, we conclude that the ones with folded wings fly farthest.",
-            "What can you conclude about the character from the way she acts?",
+            "The snowman is gone and a puddle sits where it stood, so we can conclude that it melted while we were at school.",
+            "The girl in the story shares her lunch and helps her brother, so from these facts we can conclude that she is kind.",
             "The coach looked at the scores and had to conclude that we needed more practice."
           ],
           "verb"
@@ -6664,9 +6664,9 @@
           "to find and name something",
           [
             "Can you identify the bird by its red chest?",
-            "Use the map to identify the capital city of Manitoba.",
-            "The teacher asked us to identify the main idea of the paragraph.",
-            "Ella could identify her lost mitten by the star on the cuff."
+            "The map had no names on it, but Priya could still identify one long lake as Lake Winnipeg by its shape.",
+            "After we read the paragraph, the teacher asked us to identify its main idea and say it in our own words.",
+            "When the teacher held up a lost mitten, Ella could identify it as hers by the star on the cuff."
           ],
           "verb"
         ],
@@ -6676,7 +6676,7 @@
           [
             "Put the pictures in the right sequence to tell the story.",
             "The dance has a sequence of steps that we practise every day.",
-            "A recipe lists the steps in sequence, from first to last.",
+            "If you change the sequence of the steps and bake before you mix, the recipe will not work.",
             "The seasons follow the same sequence every year."
           ],
           "noun"
@@ -6686,9 +6686,9 @@
           "a way of doing something",
           [
             "Grandma has a special method for making bannock.",
-            "Our class tried a new method for learning spelling words.",
-            "What method did you use to solve the math problem?",
-            "The best method for drying wet mittens is to hang them near the heater."
+            "Our class tried a new method of learning spelling words: we clap out each letter.",
+            "What method did you use to add the numbers: counting on your fingers or drawing a number line?",
+            "Hanging wet mittens near the heater is a quicker method of drying them than leaving them in your coat pockets."
           ],
           "noun"
         ],
@@ -6697,9 +6697,9 @@
           "to put things in order or arrange them neatly",
           [
             "Let's organize the books by size on the shelf.",
-            "The student council will organize a food drive in December.",
+            "After the food drive, the student council will organize the cans into neat rows on the shelves, with every label facing the front.",
             "Before you write, organize your ideas into a plan.",
-            "Every Sunday, Dad helps me organize my hockey bag."
+            "Every Sunday, Dad helps me organize my hockey bag so that each piece of gear is neatly in its own place."
           ],
           "verb"
         ],
@@ -6708,7 +6708,7 @@
           "the answer to a problem",
           [
             "We found a solution to the puzzle after ten minutes.",
-            "Taking turns on the swing was a fair solution for the two friends.",
+            "Both friends wanted the swing, and taking turns was a fair solution to their problem.",
             "Check your solution to the math question with a calculator.",
             "The town needed a solution for the busy crosswalk, so it hired a crossing guard."
           ],
@@ -6719,9 +6719,9 @@
           "to sort things into groups by what they have in common",
           [
             "In science, we classify animals as mammals, birds, fish, reptiles or amphibians.",
-            "Can you classify these rocks by colour and size?",
-            "The librarian helped us classify the books as fiction or nonfiction.",
-            "At the recycling centre, workers classify paper, plastic and metal."
+            "Scientists classify every rock on Earth into one of three types by the way it was formed.",
+            "Weather scientists classify every cloud in the sky into one of ten main kinds by its shape and how high it floats.",
+            "We can classify every animal into one of two big groups: animals with a backbone and animals without one."
           ],
           "verb"
         ],
@@ -6730,9 +6730,9 @@
           "to choose carefully",
           [
             "Please select one book from the shelf to read today.",
-            "The coach will select two players to be team captains.",
-            "At the market, Mom likes to select the ripest peaches.",
-            "Select the best answer from the four choices."
+            "The coach may select any two of her twenty players as team captains, and she is taking all week to decide.",
+            "At the market, Mom lets me select any six peaches I like for our basket, so I take my time.",
+            "With ten flavours at the ice cream shop, it took Zoe five minutes to select just one for her cone."
           ],
           "verb"
         ],
@@ -6741,7 +6741,7 @@
           "to need",
           [
             "Plants require sunlight and water to grow.",
-            "Most parks require dogs to be on a leash.",
+            "Sled dogs work hard in the cold, so they require far more food than pet dogs do.",
             "This science project will require glue, string and a cardboard box.",
             "Hockey games require skates, sticks and a puck."
           ],
@@ -6801,9 +6801,9 @@
           "the natural home of a plant or animal",
           [
             "The wetland is a habitat for frogs, ducks and turtles.",
-            "Polar bears need a cold, icy habitat where they can hunt seals.",
-            "Our class built a small habitat in a jar for the caterpillars.",
-            "When forests are cut down, many animals lose their habitat."
+            "The Arctic sea ice is the natural habitat of the polar bear, the place where it lives and hunts seals.",
+            "The shady forest floor is the natural habitat of the trillium, Ontario's official flower, which grows wild there every spring.",
+            "When forests are cut down, animals lose more than a shelter: they lose their whole habitat, the place where they find food, water and a home."
           ],
           "noun"
         ],
@@ -6812,7 +6812,7 @@
           "to move from one place to another when the seasons change",
           [
             "Canada geese migrate south every fall.",
-            "Monarch butterflies migrate all the way to Mexico.",
+            "Each fall, monarch butterflies migrate all the way to Mexico, and each spring they fly north again.",
             "Some caribou migrate hundreds of kilometres to find food.",
             "Some whales migrate to warmer water to have their babies."
           ],
@@ -6825,7 +6825,7 @@
             "Bears survive the winter by sleeping in their dens.",
             "Plants cannot survive without water and sunlight.",
             "The small tree managed to survive the strong windstorm.",
-            "Camels can survive for days in the desert without drinking."
+            "Camels can go without water for days in the hot desert and still survive, when other animals would die of thirst."
           ],
           "verb"
         ],
@@ -6834,9 +6834,9 @@
           "a place that protects you from weather or danger",
           [
             "We waited in the bus shelter until the rain stopped.",
-            "The hikers built a shelter out of branches.",
+            "The hikers built a shelter out of branches to keep the rain off while they slept.",
             "Our family adopted a cat from the animal shelter.",
-            "A hollow log can be a shelter for a rabbit in winter."
+            "When the hail began, a rabbit darted into a hollow log and used it as a shelter until the storm had passed."
           ],
           "noun"
         ],
@@ -6845,8 +6845,8 @@
           "the usual weather of a place over many years",
           [
             "The climate in Nunavut is cold for most of the year.",
-            "Lemon trees grow best in a warm climate.",
-            "Scientists study how the climate is changing around the world.",
+            "The climate of California is warm and sunny for most of the year, so lemon trees grow well there.",
+            "By comparing weather records from the last hundred years, scientists study how the climate is changing.",
             "Vancouver has a mild, rainy climate."
           ],
           "noun"
@@ -6867,9 +6867,9 @@
           "able to grow lots of healthy plants",
           [
             "The farm has fertile soil, so the corn grows tall.",
-            "The river floods each spring and leaves fertile mud behind.",
-            "Worms help make garden soil more fertile.",
-            "Compost from our lunch scraps made the school garden fertile."
+            "The river floods each spring and leaves fertile mud behind, so the farmers' crops grow tall there.",
+            "Worms help make garden soil more fertile, so the vegetables grow bigger.",
+            "Compost from our lunch scraps made the school garden so fertile that the beans grew taller than we are."
           ],
           "adjective"
         ],
@@ -6879,8 +6879,8 @@
           [
             "The harsh winter wind made our faces sting.",
             "Arctic animals have thick fur to protect them from the harsh cold.",
-            "The coach's words were harsh, but he said sorry later.",
-            "Few plants grow in the harsh, dry desert."
+            "The coach's voice was so harsh when he shouted that it hurt our feelings, but he said sorry later.",
+            "The desert sun is so harsh that few plants can stay alive under it."
           ],
           "adjective"
         ],
@@ -6889,7 +6889,7 @@
           "a long time with little or no rain",
           [
             "During the drought, the farmer's fields turned brown.",
-            "The town asked people to save water because of the drought.",
+            "It had not rained for two months, so the town asked people to save water because of the drought.",
             "The pond shrank to a puddle after a summer of drought.",
             "Many crops could not grow during the long drought."
           ],
@@ -6900,9 +6900,9 @@
           "thick and packed closely together",
           [
             "The forest was so dense that little sunlight reached the ground.",
-            "Dense fog covered the lake, so the ferry moved slowly.",
-            "The dense crowd at the parade made it hard to see the floats.",
-            "This bread is dense and heavy, not light and fluffy."
+            "The patch of fog on the lake was small, but it was so dense that we could not see the front of our own ferry as we passed through it.",
+            "A beaver's fur is so dense, with the hairs packed tightly together, that water cannot soak through to its skin.",
+            "This small loaf of bread is dense and heavy, not light and fluffy."
           ],
           "adjective"
         ],
@@ -6923,7 +6923,7 @@
           [
             "Waves erode the rocks along the shore.",
             "Heavy rain can erode the soil on a hill.",
-            "Over many years, the river will erode a deep canyon.",
+            "Over many years, the river will erode the soft rock beneath it and cut a deep canyon.",
             "Plant roots hold the dirt in place so the wind does not erode it."
           ],
           "verb"

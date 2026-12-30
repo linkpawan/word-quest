@@ -2196,8 +2196,8 @@
           "a place where kids go to learn",
           [
             "I ride the bus to school.",
-            "Our school has a big gym.",
-            "After school, I play at the park.",
+            "Our school has a big gym and ten classrooms.",
+            "After school, I tell Mom what I learned in class today.",
             "My sister will start school in the fall."
           ],
           "noun"
@@ -2207,7 +2207,7 @@
           "a person who helps you learn",
           [
             "My teacher reads us a story.",
-            "The swim teacher showed me how to float.",
+            "The swim teacher got in the pool and showed me how to float.",
             "Our teacher keeps a plant on her desk.",
             "Grandpa was a music teacher a long time ago."
           ],
@@ -2229,9 +2229,9 @@
           "water that falls from clouds",
           [
             "I wear boots in the rain.",
-            "The rain made big puddles on the path.",
-            "Our soccer game stopped because of the rain.",
-            "Plants need rain to grow."
+            "Drops of rain made big puddles on the path.",
+            "Our soccer game stopped when the rain poured down.",
+            "Plants need drops of rain to grow."
           ],
           "noun"
         ],
@@ -2241,7 +2241,7 @@
           [
             "We made a fort in the snow.",
             "The snow on the roof melted in the sun.",
-            "My dog loves to roll in the snow.",
+            "My dog loves to roll in the cold white snow.",
             "We shovel snow off the driveway."
           ],
           "noun"
@@ -2251,8 +2251,8 @@
           "the coldest season of the year",
           [
             "We skate on the pond in winter.",
-            "In winter, the days are short and dark.",
-            "Bears sleep for most of the winter.",
+            "In winter, the days are short, dark and cold.",
+            "Bears sleep for most of the cold winter.",
             "I wear my warm coat all winter."
           ],
           "noun"
@@ -2262,9 +2262,9 @@
           "the hottest season of the year",
           [
             "We swim at the lake in summer.",
-            "This summer, I learned to ride a bike.",
-            "Strawberries are ripe in summer.",
-            "There is no school in the summer."
+            "This summer, I rode my bike on hot, sunny days.",
+            "Strawberries are ripe in summer, when the sun is hot.",
+            "There is no school in the hot summer months."
           ],
           "noun"
         ],
@@ -2275,7 +2275,7 @@
             "We saw a beaver swim across the pond.",
             "A beaver slaps its flat tail on the water.",
             "The beaver chewed a tree with its big teeth.",
-            "There is a beaver on the Canadian nickel."
+            "The furry animal on the Canadian nickel is a beaver."
           ],
           "noun"
         ]
@@ -2956,9 +2956,9 @@
           "large in size; the opposite of small",
           [
             "An elephant is big.",
-            "I ate a big bowl of soup.",
-            "We built a big fort with the couch pillows.",
-            "My brother is big enough to ride the bus."
+            "This bowl is so big that it holds soup for three kids.",
+            "We built a pillow fort so big that five kids fit inside.",
+            "My brother grew so much that he is big enough to reach the top shelf."
           ],
           "adjective"
         ],
@@ -2967,9 +2967,9 @@
           "little in size; the opposite of big",
           [
             "A mouse is small.",
-            "This shirt is too small for me now.",
-            "We found a small shell at the beach.",
-            "Our class planted a small tree in the yard."
+            "I grew, so this shirt is too small for me now.",
+            "We found a shell so small that it fit on the tip of my finger.",
+            "Our class planted a small tree that only comes up to my knee."
           ],
           "adjective"
         ],
@@ -2978,9 +2978,9 @@
           "very warm; the opposite of cold",
           [
             "The soup is hot.",
-            "It was a hot day, so we went for a swim.",
+            "It was a hot, sunny day, so we went for a swim.",
             "Do not touch the stove. It is hot!",
-            "After soccer, my face felt hot and red."
+            "After soccer in the sun, my face felt hot and red."
           ],
           "adjective"
         ],
@@ -2989,9 +2989,9 @@
           "not warm at all; the opposite of hot",
           [
             "Snow feels cold on my hands.",
-            "I drink cold milk with my lunch.",
-            "The lake was too cold to swim in.",
-            "Close the door. The wind is cold!"
+            "I drink cold milk from the fridge with my lunch.",
+            "There was ice on the lake, so it was too cold to swim in.",
+            "Close the door. The winter wind is cold!"
           ],
           "adjective"
         ],
@@ -3000,9 +3000,9 @@
           "toward the sky; the opposite of down",
           [
             "The kite went up high.",
-            "I climbed up the ladder to the slide.",
+            "I climbed up the ladder to get to the top of the slide.",
             "The sun comes up in the morning.",
-            "The balloon floated up to the ceiling."
+            "The balloon floated slowly up to the ceiling."
           ],
           "adverb"
         ],
@@ -3012,8 +3012,8 @@
           [
             "The leaf fell down.",
             "We slid down the hill on a sled.",
-            "Please sit down on the carpet.",
-            "The baby bird looked down from the nest."
+            "After we stand and sing, we sit down on the carpet.",
+            "The baby bird looked down from the nest at the ground far below."
           ],
           "adverb"
         ],
@@ -3022,7 +3022,7 @@
           "moving very quickly; the opposite of slow",
           [
             "A rabbit can run fast.",
-            "The hockey puck slid fast across the ice.",
+            "The hockey puck slid so fast across the ice that I could not see it.",
             "My heart beats fast when I run.",
             "Dad drives slowly near the school, not fast."
           ],
@@ -3033,8 +3033,8 @@
           "moving in no hurry; the opposite of fast",
           [
             "A snail is slow.",
-            "The turtle is slow, but it does not stop.",
-            "Grandma likes a slow walk in the park.",
+            "A turtle is not fast like a rabbit. It is slow.",
+            "Grandma does not like to hurry. She likes a slow walk in the park.",
             "The music was slow and soft at bedtime."
           ],
           "adjective"
@@ -6042,9 +6042,9 @@
           "a tall plant with a trunk, branches and leaves",
           [
             "A bird sat in the tree.",
-            "We picked apples from the tree.",
-            "The tree lost its leaves in the fall.",
-            "I hid behind a tree when we played tag."
+            "We climbed a ladder to pick apples from the tree.",
+            "The maple tree lost its red leaves in the fall.",
+            "I hid behind the trunk of a tree when we played tag."
           ],
           "noun"
         ],
@@ -6053,9 +6053,9 @@
           "a flat, thin part of a plant that is often green",
           [
             "A red leaf fell on my head.",
-            "The caterpillar ate a leaf.",
-            "I glued a leaf on my art page.",
-            "Rain dripped off the big leaf."
+            "The caterpillar chewed a hole in a flat green leaf.",
+            "My art page has a red maple leaf, just like the flag of Canada.",
+            "Rain dripped off the tip of each green leaf on the tree."
           ],
           "noun"
         ],
@@ -6064,9 +6064,9 @@
           "the pretty, colourful part of a plant that can smell nice",
           [
             "I gave Mom a yellow flower.",
-            "A bee landed on the flower.",
-            "This flower opens in the morning sun.",
-            "We drew a flower on the card for our teacher."
+            "A bee landed on the soft pink petals of the flower.",
+            "This flower opens its petals in the morning sun.",
+            "I picked a pink flower and put it in a vase for our teacher."
           ],
           "noun"
         ],
@@ -6075,9 +6075,9 @@
           "thin green plants that cover the ground",
           [
             "Cows eat grass.",
-            "The grass is wet in the morning.",
-            "Dad cut the grass on Saturday.",
-            "We sat on the grass for a picnic."
+            "The green grass on the soccer field is wet in the morning.",
+            "Dad cut the grass with the lawn mower on Saturday.",
+            "Soft green grass covers our yard. We sat on it for a picnic."
           ],
           "noun"
         ],
@@ -6086,8 +6086,8 @@
           "a long stream of moving water",
           [
             "We crossed the river on a bridge.",
-            "Fish swim in the river.",
-            "The river was fast after the rain.",
+            "Fish swim in the river that runs under the bridge.",
+            "The water in the river ran fast after the rain.",
             "We paddled down the river in a canoe."
           ],
           "noun"
@@ -6098,7 +6098,7 @@
           [
             "We slid down the snowy hill.",
             "My bike went fast down the hill.",
-            "Our house is at the top of a hill.",
+            "We drive up a hill to get to our house at the top.",
             "I was out of breath after I ran up the hill."
           ],
           "noun"
@@ -6108,9 +6108,9 @@
           "a hard piece of stone",
           [
             "I sat on a big rock by the lake.",
-            "We painted a rock for Grandma.",
-            "The crab hid under a rock.",
-            "I tripped on a rock on the path."
+            "We painted a face on a hard, heavy rock for Grandma.",
+            "The crab hid under a hard grey rock at the beach.",
+            "I tripped on a hard rock on the path and hurt my toe."
           ],
           "noun"
         ],
@@ -6119,9 +6119,9 @@
           "a home that a bird makes for its eggs",
           [
             "The robin sat on her nest.",
-            "There are three eggs in the nest.",
-            "Birds use twigs and grass to make a nest.",
-            "Our dog made a nest of blankets on the couch."
+            "The bird sat on her nest on a high branch to keep her eggs warm.",
+            "Birds make a bowl of twigs for their eggs. It is called a nest.",
+            "Our dog curled up in a nest of blankets, just like a bird."
           ],
           "noun"
         ],
@@ -6131,7 +6131,7 @@
           [
             "I planted a seed in a pot.",
             "A sunflower seed is black and white.",
-            "The bird ate a seed from my hand.",
+            "The bird ate a pumpkin seed from my hand.",
             "An apple seed can grow into a tree."
           ],
           "noun"
@@ -6143,7 +6143,7 @@
             "Plants need sun and water to grow.",
             "Puppies grow very fast.",
             "I want to grow tall like my dad.",
-            "We grow carrots in our garden."
+            "We water the seeds so they will grow into carrots."
           ],
           "verb"
         ],
@@ -6152,9 +6152,9 @@
           "the space above us where we see the sun, clouds and stars",
           [
             "The sky is blue today.",
-            "Birds fly across the sky.",
+            "Birds fly high up in the sky, above the clouds.",
             "At night the sky is full of stars.",
-            "The sky turned grey before the storm."
+            "The sky turned grey with clouds before the storm."
           ],
           "noun"
         ],
@@ -6163,7 +6163,7 @@
           "a small animal like an ant or a beetle",
           [
             "A bug crawled on my arm.",
-            "We looked for a bug under the log.",
+            "We looked under the log for a bug, like an ant or a beetle.",
             "The frog caught a bug with its tongue.",
             "Mia drew a bug with six legs."
           ],
@@ -6223,8 +6223,8 @@
           [
             "Sam was kind to the new girl.",
             "Be kind to animals.",
-            "The kind nurse gave me a sticker.",
-            "Our neighbour is kind and waves to us every day."
+            "The nurse was kind to me. She gave me a sticker to cheer me up.",
+            "Our neighbour is kind to us. She always helps us carry our bags."
           ],
           "adjective"
         ],
@@ -6255,9 +6255,9 @@
           "to make your mouth curve up because you feel happy",
           [
             "The baby will smile when you sing.",
-            "I smile when I see my dog.",
+            "I smile at the new girl to show that I want to be friends.",
             "Smile for the class picture!",
-            "My friend made me smile on a sad day."
+            "We must be quiet in the library, so I just smile at my friend."
           ],
           "verb"
         ],
@@ -6266,9 +6266,9 @@
           "to make happy sounds when something is funny",
           [
             "The clown made us laugh.",
-            "I laugh when Grandpa tells jokes.",
-            "We laugh and splash in the pool.",
-            "Please do not laugh at someone who falls."
+            "I laugh out loud when Grandpa tells jokes.",
+            "We laugh, ha ha ha, and splash in the pool.",
+            "Please do not laugh at someone who falls. They will hear you and feel sad."
           ],
           "verb"
         ],
@@ -6277,9 +6277,9 @@
           "to hold someone close in your arms",
           [
             "I hug my mom before school.",
-            "Let's hug our team after the game.",
-            "I like to hug my teddy bear at night.",
-            "Ask before you hug a friend."
+            "Let's hug our team tight after the game.",
+            "I like to hug my teddy bear in my arms at night.",
+            "Ask before you hug a friend. Some kids do not like to be held."
           ],
           "verb"
         ],
@@ -6288,9 +6288,9 @@
           "feeling mad or upset",
           [
             "Leo was angry when his block tower fell.",
-            "Take a deep breath when you feel angry.",
-            "The angry cat hissed at the dog.",
-            "I was angry, so I asked a grown-up for help."
+            "Take a deep breath when you feel angry and want to stomp your feet.",
+            "The cat was angry at the dog for taking her bed.",
+            "Max grabbed my toy. I was angry at him, so I asked a grown-up for help."
           ],
           "adjective"
         ],
@@ -6299,9 +6299,9 @@
           "feeling afraid",
           [
             "I was scared of the dark.",
-            "The kitten was scared of the loud noise.",
-            "Ali felt scared on the first day of school.",
-            "Hold my hand if you feel scared."
+            "The kitten was scared of the loud noise, so it shook and hid under the bed.",
+            "On the first day of school, Ali felt scared of the big kids.",
+            "Hold my hand if the thunder makes you feel scared."
           ],
           "adjective"
         ],
@@ -6310,9 +6310,9 @@
           "needing rest or sleep",
           [
             "I am tired after a long day.",
-            "The dog was tired after the walk.",
-            "My legs were tired from skating.",
-            "Baby Noor is tired, so she needs a nap."
+            "After the long walk, the dog was too tired to keep its eyes open.",
+            "My legs were tired from skating, so I sat down to rest.",
+            "Baby Noor rubs her eyes. She is tired and needs a nap."
           ],
           "adjective"
         ],
@@ -6321,9 +6321,9 @@
           "ready to do something even when it feels hard or a little scary",
           [
             "I was brave at the doctor.",
-            "It is brave to try something new.",
-            "The brave firefighter helped the family.",
-            "Kai was brave and read his story to the class."
+            "It is brave to try something new, even when you feel scared.",
+            "The tall ladder felt scary, but the firefighter was brave and she kept climbing.",
+            "Kai's knees shook at the top of the slide, but he was brave and went down."
           ],
           "adjective"
         ],
@@ -6332,9 +6332,9 @@
           "feeling happy about something good you or someone else did",
           [
             "I felt proud when I learned to swim.",
-            "Mom was proud of my drawing.",
-            "Our team was proud of our hard work.",
-            "Ella is proud of her tall block tower."
+            "Mom was proud of my drawing and put it on the fridge.",
+            "Our team won the game, and we were proud of our hard work.",
+            "Ella is proud of her tall block tower and shows it to everyone."
           ],
           "adjective"
         ],
@@ -6343,9 +6343,9 @@
           "feeling bad about something that happened or that you did",
           [
             "I said I was sorry for bumping her.",
-            "Lucas felt sorry that he broke the cup.",
-            "I am sorry you are sick.",
-            "We are sorry we were late."
+            "Lucas felt sorry for breaking the cup, so he helped clean it up.",
+            "Tell your friend, \"I am sorry you are sick,\" to show you care.",
+            "We told the teacher, \"We are sorry we were late.\" She said, \"That is okay.\""
           ],
           "adjective"
         ]
