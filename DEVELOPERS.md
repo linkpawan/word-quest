@@ -7,11 +7,13 @@ Parents: you do not need this page. See [README.md](README.md).
 | File | What it is |
 |---|---|
 | `Start Word Quest.bat` | Windows entry point. Fetches a private copy of Python into `tools\python` (pinned, SHA-256 checked with Windows' own `curl`, `certutil` and `tar`), then runs `starter.py`. `Change Setup.bat` runs it with `--setup`. |
-| `starter.py` | Setup logic, standard library only: hardware check, pinned downloads with resume and checksum, Ollama set-up for Full mode, writes `data/setup.json`, starts `server.py`. |
+| `starter.py` | Setup logic, standard library only: hardware check, pinned downloads with resume and checksum, Ollama set-up for Full mode, remembers the chosen mode in `tools/mode.txt`, writes `data/setup.json`, starts `server.py` with its temp folder set to `data/tmp` and its errors copied to `data/wordquest.log`. |
+| `safety-message.txt` | What a child sees when an answer sounds worrying; parents may edit it. `server.py` reads it at start. |
+| `check_blanks.py` | Lists the Fill the Blank questions most likely to have more than one fitting option (a rough reading list for a content pass; it does not judge meaning). |
 | `downloads.json` | Every download: address, size, SHA-256, licence. The single source of truth for the starter, the tests and `THIRD-PARTY-NOTICES.md`. |
 | `server.py`, `index.html` | The game: a standard-library HTTP server on 127.0.0.1 and one page. |
 | `curriculum/` | Lesson content (JSON), written by the project's author with AI assistance, MIT licence: see `curriculum/NOTICE.md`. Not reviewed by a certified teacher. |
-| `data/` (git-ignored) | Created on first run: `wordquest.db` (SQLite), `setup.json`, `recordings/`, `tts_cache/`, `wordquest.log`. |
+| `data/` (git-ignored) | Created on first run: `wordquest.db` (SQLite), `setup.json`, `recordings/`, `tts_cache/`, `wordquest.log`, `tmp/` (emptied at each start). |
 | `tools/` (git-ignored) | Everything the starter downloads. Safe to delete; it is fetched again. |
 
 ## Which feature needs which local service
@@ -38,6 +40,7 @@ python server.py            # needs only Python 3.11+; opens http://localhost:80
 python test_game.py         # game logic, Ollama and the speech checker stubbed out
 python validate_content.py  # curriculum checks
 python test_starter.py      # setup logic: pretend download site, pretend installers, never contacts Ollama
+python check_blanks.py      # Fill the Blank questions to review, per grade (--list shows them)
 ```
 
 Environment variables: `WORDQUEST_DATA` (data folder), `WORDQUEST_PORT` (default 8000; the starter moves up to the

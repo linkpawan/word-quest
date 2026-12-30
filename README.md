@@ -7,11 +7,14 @@ spends them on toys and pets for their own room. A clear voice reads to them and
 read aloud.
 
 - **Ages:** about 4 to 13 (Kindergarten to Grade 7). A short warm-up check places each child at the right level.
+- **Canadian English:** the lessons use Canadian spelling (colour, favourite, centre) and some Canadian references,
+  such as Canadian coins. In spelling questions the American spelling of such a word is also marked right, with a
+  note telling your child both spellings.
 - **Free:** no cost, no account, no adverts, nothing to buy.
 - **Private:** everything stays on your PC. Nothing your child types, says or scores is sent anywhere.
 - **Tidy:** everything lives inside the Word Quest folder. Nothing is installed into Windows itself except the two
   items that need it: Ollama (Full mode only) and Microsoft's Visual C++ runtime (only if your PC does not have it).
-- **What you need:** a Windows 10 or Windows 11 PC or laptop (an ordinary one is fine), about 2 GB of free disk space,
+- **What you need:** a Windows 10 or Windows 11 PC or laptop (an ordinary one with 8 GB of memory or more is fine: the game uses about 1.4 GB of memory while it runs), about 2 GB of free disk space,
   an internet connection **for the first start only** (it downloads about 690 MB, roughly 4 minutes on a typical home
   connection), and about 10 minutes of your time. A microphone is needed only for the read-aloud lessons.
 
@@ -32,7 +35,11 @@ assistance and **have not been reviewed by a certified teacher**.
 3. **Start.** Open the folder until you can see **Start Word Quest**, and **double-click** it.
    Windows may show a warning first: see [Windows warnings](#windows-warnings-you-may-see) just below.
 4. **Answer the black window.** A black window with white writing, titled **Word Quest**, opens. It explains each thing it needs and asks
-   before downloading: press **Y** to say yes. It then shows each download with its size and progress.
+   before downloading: press the **Y** key to say yes (just the key, no Enter). It then shows each download with
+   its size and progress. If your PC has a gaming graphics card it asks one more question first, **Press 1 for Basic
+   or 2 for Full**: press **1** unless you want the extra AI-marked lessons, which are a much larger download of over
+   10 GB (see [Basic mode and Full mode](#basic-mode-and-full-mode)). It asks this only once; to change your mind
+   later, double-click **Change Setup**.
    You can close it at any time; next time it carries on from where it stopped.
 5. **Wait for the game.** When the downloads finish, the game opens in your web browser by itself.
    **Leave the black window open** while your child plays.
@@ -84,7 +91,7 @@ On an ordinary laptop the black window says this (the first line describes your 
    Speech checker: its ear        148 MB
    Sound converter                119 MB
    Total                          674 MB   (about 4 min on a 25 Mbit/s connection)
- Download now? [Y/n]
+ Download now? Press Y for yes or N for no:
 ```
 
 ### How long it takes and how much space it uses
@@ -180,7 +187,7 @@ The black window always says in plain words what happened and what to do. The mo
 | The window flashes and closes, or Windows says the app "can't run on your PC" | Use a 64-bit Windows 10 or 11 PC. Windows in S mode, Chromebooks, tablets and Macs cannot run it. |
 | "Python could not be downloaded" or a download "stopped before it finished" | Check the internet and double-click **Start Word Quest** again: it carries on where it stopped. A school or work network may block downloads: use your home internet. |
 | "There is not enough free disk space" | Free up space (Basic mode needs about 2 GB), then start again. |
-| "Word Quest cannot save files in this folder" | Move the Word Quest folder into Documents and start again. |
+| "Word Quest cannot save files in this folder" | Move the Word Quest folder somewhere you can save, for example a new folder `C:\WordQuest`, and start again. |
 | The game does not open in the browser | Leave the black window open, open your browser yourself and type `localhost:8000` in the address bar. (If the black window names a different number, use that.) |
 | No voice | Check the PC's volume. The voice takes a few seconds the first time it speaks. |
 | "Please allow the microphone" | Click the padlock or microphone icon at the left of the browser's address bar and allow the microphone, or let your child tap **Skip**. Also check **Settings > Privacy & security > Microphone** in Windows. |
@@ -217,9 +224,9 @@ your child's name or their save file.
   and flags it at the top of the parent report. That check is automatic and can miss things or raise false alarms.
   It is not a substitute for you.
 - **You can change the safety message.** It ends by naming Kids Help Phone, a Canadian helpline, as an example. If
-  you live elsewhere, put in your own country's child helpline: right-click `server.py`, choose **Open with >
-  Notepad**, find the line near the top that starts `CONCERN_MSG`, change the words between the quotation marks
-  (keep the quotation marks), save, and start Word Quest again.
+  you live elsewhere, put in your own country's child helpline: double-click the file
+  **`safety-message.txt`** in the Word Quest folder (it opens in Notepad), change the words, save, and start Word
+  Quest again. When you update Word Quest, copy this file into the new folder too.
 - **It is a study aid, not a school.** The lessons have not been reviewed by a certified teacher. Sit with younger
   children for the first few sessions, and tell us if you spot a mistake.
 
