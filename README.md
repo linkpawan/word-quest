@@ -1,0 +1,229 @@
+# Word Quest
+
+**A free English-learning game for children from Kindergarten to Grade 7 that runs entirely on your own Windows PC.**
+
+Your child learns words, spelling, reading, grammar, listening and speaking in short lessons, earns pretend coins, and
+spends them on toys and pets for their own room. A clear voice reads to them and a speech checker listens when they
+read aloud.
+
+- **Ages:** about 4 to 13 (Kindergarten to Grade 7). A short warm-up check places each child at the right level.
+- **Free:** no cost, no account, no adverts, nothing to buy.
+- **Private:** everything stays on your PC. Nothing your child types, says or scores is sent anywhere.
+- **What you need:** a Windows 10 or Windows 11 PC or laptop (an ordinary one is fine), about 2 GB of free disk space,
+  an internet connection **for the first start only** (it downloads about 690 MB, roughly 4 minutes on a typical home
+  connection), and about 10 minutes of your time. A microphone is needed only for the read-aloud lessons.
+
+![The home screen](docs/2-home.png)
+
+Lessons are organised around the strands of the Ontario (Canada) Language curriculum. **This project is not affiliated
+with, endorsed by, or reviewed by the Ontario Ministry of Education.**
+
+---
+
+## Set it up (about 10 minutes, once)
+
+1. **Download.** On this page, click the green **Code** button, then **Download ZIP**. A file named like
+   `word-quest-main.zip` lands in your **Downloads** folder.
+2. **Unzip.** Open Downloads, **right-click** the ZIP file, choose **Extract All...**, then click **Extract**.
+   A normal folder opens. (Do not just double-click the ZIP: the game cannot run from inside it.)
+3. **Start.** Open the folder until you can see **Start Word Quest**, and **double-click** it.
+   Windows may show a warning first: see [Windows warnings](#windows-warnings-you-may-see) just below.
+4. **Answer the black window.** A black window with white writing opens. It explains each thing it needs and asks
+   before downloading: press **Y** to say yes. It then shows each download with its size and progress.
+   You can close it at any time; next time it carries on from where it stopped.
+5. **Wait for the game.** When the downloads finish, the game opens in your web browser by itself.
+   **Leave the black window open** while your child plays.
+6. **Make your child's player.** Type their first name (or a nickname) and age, let them pick a buddy, and click
+   **Let's go!**
+7. **Play.** Your child clicks the big orange button. The first lesson is a short warm-up check that finds their level.
+   If the browser asks to use the microphone, click **Allow**.
+
+![Making a player](docs/1-new-player.png)
+
+### Windows warnings you may see
+
+These appear because the game comes from the internet and is not signed by a big company. They do not mean
+something is wrong.
+
+| What you see | Why | What to do |
+|---|---|---|
+| A blue box: **"Windows protected your PC"** | Windows does not recognise the file you downloaded. | Click **More info**, then **Run anyway**. |
+| A grey box: **"Open File - Security Warning... The publisher could not be verified"** | The same reason, shown by older Windows versions. | Click **Run** (or **Open**). |
+| In the browser: **"localhost wants to use your microphone"** | The read-aloud lessons listen to your child. The sound stays on this PC. | Click **Allow**. If you click Block, those lessons can be skipped. |
+| Only on some PCs: **"Do you want to allow this app to make changes to your device?"** naming **Microsoft Visual C++ ... Redistributable**, publisher **Microsoft Corporation** | Windows is missing a free Microsoft add-on that the voice and speech checker need. The black window tells you first. | Click **Yes**, tick **I agree**, click **Install**, then **Close**. |
+| Full mode only: a window titled **"Setup - Ollama"** | Ollama is the free program that runs the AI helper. The black window tells you first. | Click **Install**. Close Ollama's own window if it opens afterwards. |
+
+Word Quest never asks for a password, an email address or payment. It should not trigger a Windows Firewall question,
+because it only talks to the PC it is running on; if one appears, you can click **Cancel**.
+
+### What the first start looks like
+
+On an ordinary laptop the black window says this (the first line describes your own PC):
+
+```
+ This computer: Windows 11, 16 GB memory, 47 GB free disk space,
+   graphics card: no NVIDIA card found
+
+ Word Quest will run in BASIC mode here. Your family gets:
+   YES  Every lesson your child answers by tapping, typing or reading aloud:
+        words, spelling, reading, grammar, listening stories and dictation.
+   YES  A clear voice that reads to your child, and a speech checker that
+        listens when they read aloud. Coins, shop, badges, parent report.
+   NO   Lessons where your child writes or talks freely and an AI marks it
+        (the "Use It", "Write" and "Talk About It" steps, the daily journal
+        and the daily Think & Talk). These need a gaming graphics card.
+
+ Still needed on this computer (downloaded once, from each project's official site):
+   Voice: helper files             43 MB
+   Voice: the voice itself        326 MB
+   Voice: speaking styles          28 MB
+   Speech checker: program          9 MB
+   Speech checker: its ear        148 MB
+   Sound converter                119 MB
+   Total                          674 MB   (about 4 min on a 25 Mbit/s connection)
+ Download now? [Y/n]
+```
+
+### How long it takes and how much space it uses
+
+Measured on the test laptop (Intel Core i7-11800H, 16 GB memory, Windows 11) in Basic mode:
+
+| | Measured |
+|---|---|
+| First start: download and unpack 686 MB | 20 seconds on a very fast connection (about 280 Mbit/s) |
+| Disk space used after the first start | 0.8 GB (downloads 784 MB, game 7 MB) |
+| Every later start, until the game answers | under 2 seconds, with no internet |
+| The voice: first sentence, then later ones | 2.4 seconds, then under 1 second |
+| Checking one read-aloud sentence: first, then later ones | 5 seconds, then 1.5 seconds |
+
+Not measured, only calculated from the download size: about 4 minutes at 25 Mbit/s and about 10 minutes at
+10 Mbit/s. Full mode's times were not measured; its extra download is 12.8 GB. Slower laptops will take longer
+to speak and to check speech.
+
+## Basic mode and Full mode
+
+The starter looks at your PC and tells you which mode it can run. Most family laptops run **Basic mode**.
+
+| | Basic mode | Full mode |
+|---|---|---|
+| Works on | Any 64-bit Windows 10 or 11 PC | A PC with an **NVIDIA graphics card with 6 GB or more** of its own memory (a "gaming" PC or laptop) |
+| Download on first start | about 690 MB | about 13.5 GB (Basic plus 12.8 GB) |
+| Free disk space to have | 2 GB | 20 GB |
+| Word, spelling, reading, grammar and listening lessons | Yes | Yes |
+| A clear voice reads to your child | Yes | Yes |
+| Read-aloud lessons checked word by word | Yes | Yes |
+| Coins, shop, room, badges, streaks, parent report | Yes | Yes |
+| Writing and speaking marked by an AI helper on your PC ("Use It", "Write", "Talk About It") | No, these steps are left out | Yes |
+| Daily handwritten journal (photo) and daily Think & Talk | No, hidden | Yes |
+
+In Basic mode a few words on the **Me** page still mention the journal; they do nothing there.
+
+To switch later (for example after buying a new PC), double-click **Change Setup**. On a PC without a suitable
+graphics card Full mode is possible but not sensible: the AI would take minutes to mark each answer.
+
+## Everyday use
+
+- **Start it again:** double-click **Start Word Quest**. After the first time it needs no internet and opens in a few
+  seconds. (Tip: to make a desktop shortcut, right-click **Start Word Quest** and choose **Send to > Desktop (create shortcut)**; on Windows 11 click **Show more options** first.)
+- **Stop it:** close the black window. Closing only the browser tab leaves the game running.
+- **Add another child:** in the game click **Switch** (bottom right), then fill in **New player**. Each child has their
+  own level, coins and room.
+- **See how your child is doing:** click **Me**, scroll down to **Report for parents and teachers**.
+- **Settings for grown-ups** (question timer, less movement, easy-read letters) are on the **Me** page too.
+
+![A question](docs/3-question.png)
+![The shop](docs/4-shop.png)
+
+## Your child's data
+
+Everything Word Quest saves is in the **`data`** folder inside the Word Quest folder, and nowhere else:
+
+| In `data` | What it is |
+|---|---|
+| `wordquest.db` | The save file: each player's name, age, progress, coins, and the answers they wrote or said |
+| `recordings` | Full mode only: the last 10 spoken answers, kept so a grown-up can check a problem |
+| `tts_cache` | Sound clips of lesson sentences made by the voice (nothing personal) |
+| `wordquest.log`, `setup.json` | An error log, and which mode you chose |
+
+- **Back it up:** stop the game, then copy the whole `data` folder to a USB stick or another folder.
+- **Restore or move to another PC:** stop the game and copy your saved `data` folder back into the Word Quest folder.
+- **Delete it:** stop the game and delete the `data` folder. The next start makes a new, empty one. There is no way
+  yet to delete one child and keep the others.
+- **OneDrive:** if you unzip Word Quest inside a folder that OneDrive backs up (often Desktop or Documents), OneDrive
+  uploads the `data` folder to your Microsoft account. To keep it on this PC only, keep Word Quest somewhere else,
+  for example `C:\WordQuest`. The starter warns you about this.
+
+## Updating
+
+1. Stop the game.
+2. Download and unzip the new version, as in steps 1 and 2 above. You now have a new folder.
+3. Move the **`data`** folder (your child's progress) and the **`tools`** folder (the downloads) from the old folder
+   into the new one.
+4. Double-click **Start Word Quest** in the new folder. If the new version needs anything new, it downloads only that.
+5. When you are happy, delete the old folder.
+
+## Removing everything
+
+1. Stop the game and delete the Word Quest folder. That removes the game, its downloads and your child's data.
+   In Basic mode nothing else was put on your PC.
+2. Full mode only: open **Settings > Apps > Installed apps**, find **Ollama** and choose **Uninstall**. Then delete
+   the folder `C:\Users\you\.ollama` (replace `you` with your Windows user name) to free about 11 GB.
+3. If the starter installed the Microsoft Visual C++ Redistributable, you can leave it: other programs use it.
+
+## Something went wrong
+
+The black window always says in plain words what happened and what to do. The most common cases:
+
+| What you see | What to do |
+|---|---|
+| "It looks like this file was opened from inside the ZIP file" | Unzip first (step 2 above), then double-click **Start Word Quest** in the unzipped folder. |
+| The window flashes and closes, or Windows says the app "can't run on your PC" | Use a 64-bit Windows 10 or 11 PC. Windows in S mode, Chromebooks, tablets and Macs cannot run it. |
+| "Python could not be downloaded" or a download "stopped before it finished" | Check the internet and double-click **Start Word Quest** again: it carries on where it stopped. A school or work network may block downloads: use your home internet. |
+| "There is not enough free disk space" | Free up space (Basic mode needs about 2 GB), then start again. |
+| "Word Quest cannot save files in this folder" | Move the Word Quest folder into Documents and start again. |
+| The game does not open in the browser | Leave the black window open, open your browser yourself and type `localhost:8000` in the address bar. (If the black window names a different number, use that.) |
+| No voice | Check the PC's volume. The voice takes a few seconds the first time it speaks. |
+| "Please allow the microphone" | Click the padlock or microphone icon at the left of the browser's address bar and allow the microphone, or let your child tap **Skip**. Also check **Settings > Privacy & security > Microphone** in Windows. |
+| "The game stopped because of an error" | Start it again. If it keeps happening, open `data\wordquest.log` and report what it says (see below). |
+| Full mode: "The AI helper is not fully ready" | The game still runs without the AI lessons. Start it again to retry; make sure Ollama is running (llama icon near the clock). |
+
+### A checksum does not match
+
+Every file the starter downloads has a "checksum", a fingerprint that proves it is exactly the file this version of
+Word Quest was tested with. If a fingerprint is wrong, the starter deletes the file, uses nothing from it, and tells
+you. Start again once: a download can be damaged on the way. If it fails a second time, do not work around it; the
+file on the internet may have changed. Please report it (below) and wait for an updated Word Quest.
+
+### Getting help
+
+Open an issue on this GitHub page (the **Issues** tab) and say what the black window showed. Please do not include
+your child's name or their save file.
+
+## For parents: privacy and safety
+
+- **Nothing leaves your PC.** The game, the voice, the speech checker and (in Full mode) the AI helper all run on
+  your computer. After the first start it works with the internet switched off. There are no accounts, no adverts and
+  no tracking.
+- **The first start downloads programs from the internet** (the list, with sizes, sources and licences, is in
+  [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)). Each one comes from its official publisher and is checked
+  against a known fingerprint before it is used.
+- **Only this PC can open the game.** Other devices on your Wi-Fi cannot reach it or read your child's answers.
+  Anyone who can use this PC can open the `data` folder, so treat it like any other family file.
+- **The coins are pretend.** Prices are shown as dollars and cents to teach saving; no real money is involved
+  anywhere.
+- **Full mode: an AI marks free writing and talks.** It can be wrong, in both directions. Treat its scores as a
+  guide and read the parent report with your own judgement. If an answer sounds as if a child may be unsafe or very
+  unhappy, the game does not score it, shows the child a kind message with the Kids Help Phone number (a Canadian
+  service; if you live elsewhere, tell your child who to talk to), and flags it at the top of the parent report.
+  That check is automatic and can miss things or raise false alarms. It is not a substitute for you.
+- **It is a study aid, not a school.** Sit with younger children for the first few sessions.
+
+## Credits and licences
+
+- The program code is under the [MIT licence](LICENSE), copyright linkpawan.
+- **Lesson content: provenance and licence pending.** Who wrote the lessons in `curriculum/`, and the licence they
+  can be shared under, are still being confirmed. They are not covered by the MIT licence. See
+  [curriculum/NOTICE.md](curriculum/NOTICE.md).
+- Shop and buddy pictures are Microsoft Fluent Emoji (MIT licence).
+- Programs and models the starter downloads have their own licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- Developers: see [DEVELOPERS.md](DEVELOPERS.md).
