@@ -1,6 +1,7 @@
 {
   "grade": "K",
   "title": "Word Sprouts",
+  "too_close": [["ball", "toy"]],
   "units": [
     {
       "title": "ABC Friends",
@@ -5900,7 +5901,7 @@
               "prompt": "Which word fits? 'My ___ is fun.'",
               "options": [
                 "🎤 sing",
-                "👋 wave",
+                "🍽️ eat",
                 "🧸 teddy"
               ],
               "answer": 2,

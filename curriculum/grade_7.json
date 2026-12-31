@@ -1,6 +1,7 @@
 {
   "grade": "7",
   "title": "Word Masters",
+  "too_close": [["alleviate", "mitigate"], ["substantial", "significant"], ["contradict", "discredit"], ["ubiquitous", "prevalent"], ["impartial", "equitable"]],
   "units": [
     {
       "title": "Root Decoder",

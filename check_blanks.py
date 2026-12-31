@@ -25,9 +25,10 @@ SMALL = set("a an the i you he she it we they my your his her its our their me h
 def flagged(grade):
     """-> (questions in all, how many have rivals, [(rivals, clues, unit title, word, sentence)]) for one grade."""
     total, rivalled, out = 0, 0, []
+    close = [set(p) for p in grade.get("too_close", [])]   # pairs the game never offers together: not rivals
     for unit in grade["units"]:
         for w, _, sentences, pos in unit.get("words", []):
-            rivals = [x[0] for x in unit["words"] if x[0] != w and pos and x[3] == pos]
+            rivals = [x[0] for x in unit["words"] if x[0] != w and pos and x[3] == pos and {w, x[0]} not in close]
             for s in sentences[1:] or sentences:
                 total += 1
                 rivalled += len(rivals) >= 2

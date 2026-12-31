@@ -1,6 +1,7 @@
 {
   "grade": "5",
   "title": "Word Adventurers",
+  "too_close": [["cooperate", "compromise"], ["meticulous", "precise"]],
   "units": [
     {
       "title": "Root Explorers",
@@ -1132,7 +1133,7 @@
               "options": [
                 "above",
                 "under",
-                "near",
+                "beside",
                 "in"
               ],
               "answer": 3,

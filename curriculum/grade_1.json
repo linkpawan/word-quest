@@ -1,6 +1,7 @@
 {
   "grade": "1",
   "title": "Word Explorers",
+  "too_close": [["home", "nest"]],
   "units": [
     {
       "title": "Short Vowel Fun",

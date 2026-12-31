@@ -1,6 +1,7 @@
 {
   "grade": "3",
   "title": "Story Seekers",
+  "too_close": [["den", "burrow"], ["timid", "cautious"], ["notice", "discover"], ["describe", "explain"]],
   "units": [
     {
       "title": "Prefix Power",

@@ -1,6 +1,7 @@
 {
   "grade": "6",
   "title": "Idea Makers",
+  "too_close": [["assert", "emphasize"], ["plausible", "credible"], ["diligent", "methodical"]],
   "units": [
     {
       "title": "Roots and Branches",

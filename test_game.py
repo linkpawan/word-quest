@@ -517,4 +517,35 @@ colours = {"units": [{"title": "Colours", "words": [
     ["dog", "", ["card", "The dog barks loudly at every mail carrier who walks past our gate."], "noun"]]}]}
 total, rivalled, rows = check_blanks.flagged(colours)
 assert total == 4 and rivalled == 3 and ("I have a red hat." in [r[4] for r in rows]) and not any(r[3] == "dog" for r in rows), rows
+colours["too_close"] = [["red", "blue"]]   # a pair the game never offers together is not a rival
+assert check_blanks.flagged(colours)[1] == 1
 print("blank checker ok")
+
+# wrong options in Fill the Blank and Meaning Match, over many draws in every grade: the two words of a "too_close"
+# pair are never offered together; a word with fewer than three others of its kind is offered all of them
+# (today the Grade 1 adverbs and the Grade 5 and 6 nouns), and every other word gets its own kind only
+import json, random
+random.seed(1)
+pairs, few = 0, set()
+for gk in S.grade_keys():
+    pool, close = S.vocab_pool(gk), S.CURRICULUM[gk].get("too_close", [])
+    meaning = {w[0]: w[1] for w in pool}
+    pairs += len(close)
+    for un in [u for u in S.CURRICULUM[gk]["units"] if u["strand"] == "vocab"] * 100:
+        for step in ("blank", "meaning"):
+            for (w, _, _, pos), it in zip(un["words"], S.vocab_items(un["words"], step, gk)):
+                partners = {x for p in close if w in p for x in p} - {w}
+                same = {x[0] for x in pool if x[3] == pos} - {w} - partners
+                wrong = set(it["options"][1:])
+                assert len(wrong) == 3 and not wrong & (partners if step == "blank" else {meaning[x] for x in partners}), (gk, w, wrong)
+                if step == "blank":
+                    assert (same <= wrong) if len(same) < 3 else (wrong <= same), (gk, w, wrong)
+                    few |= {w} if len(same) < 3 else set()
+assert pairs and few, (pairs, few)
+# the validator refuses a pair with a word the grade does not teach, and a list that leaves a word short of options
+grade, bad = json.loads(files[0].read_text(encoding="utf-8")), Path(tempfile.mkdtemp()) / files[0].name
+ws = [w[0] for u in grade["units"] for w in u.get("words", [])]
+for close, msg in (([[ws[0], ws[0] + "x"]], "too_close must be"), ([[ws[0], x] for x in ws[3:]], "fewer than 3")):
+    bad.write_text(json.dumps({**grade, "too_close": close}), encoding="utf-8")
+    assert any(msg in x for x in validate_content.check(bad)), (msg, validate_content.check(bad))
+print(f"wrong options ok ({pairs} pairs never offered together, {len(few)} words with too few of their kind)")

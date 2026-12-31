@@ -33,6 +33,16 @@ def check(path):
         e(f"needs >= {MIN_READING} reading units with a passage")
     if sum(len(u.get("words", [])) for u in units if u.get("strand") == "vocab") < MIN_VOCAB_WORDS:
         e(f"needs >= {MIN_VOCAB_WORDS} vocabulary words")
+    # too_close: pairs of taught words that overlap in real use, so the game never offers one as a wrong option for the other
+    taught = {w[0] for u in units if u.get("strand") == "vocab" for w in u.get("words", []) if isinstance(w, list) and w and s(w[0])}
+    close = d.get("too_close", [])
+    if not isinstance(close, list) or not all(isinstance(p, list) and len(p) == 2 and s(p[0]) and s(p[1]) and p[0] != p[1]
+                                              and set(p) <= taught for p in close):
+        e("too_close must be a list of [word, word] pairs of two different words taught in this grade")
+    else:
+        for w in sorted(taught):
+            if len(taught - {w} - {x for p in close if w in p for x in p}) < 3:
+                e(f"too_close leaves '{w}' with fewer than 3 possible wrong options")
     longest = [it for u in units for top in u.get("items", []) for it in [top] + top.get("alts", [])
                if isinstance(it, dict) and it.get("type") == "mcq" and len(it.get("options", [])) >= 3
                and [len(o) for o in it["options"]].count(max(len(o) for o in it["options"])) == 1]

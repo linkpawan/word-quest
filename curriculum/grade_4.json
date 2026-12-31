@@ -1,6 +1,7 @@
 {
   "grade": "4",
   "title": "Idea Builders",
+  "too_close": [["examine", "observe"], ["classify", "organize"], ["vast", "massive"], ["estimate", "predict"]],
   "units": [
     {
       "title": "Prefix and Suffix Builders",

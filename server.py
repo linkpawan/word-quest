@@ -686,14 +686,19 @@ def vocab_pool(gk):
     return [w for u in CURRICULUM[gk]["units"] if u["strand"] == "vocab" for w in u["words"]]
 
 
-def vocab_items(words, step, pool):
+def vocab_items(words, step, gk):
     """The word card shows the first example; quizzes use the others, so a word isn't tied to one sentence.
-    Wrong options are the same part of speech when the content says it, so they can't be ruled out by grammar."""
+    Wrong options are the same part of speech when the content says it, so they can't be ruled out by grammar;
+    a kind with fewer than three other words gives all it has, and the rest come from the other words.
+    The two words of a grade's "too_close" pair overlap in real use, so neither is offered as wrong for the other."""
+    pool, close = vocab_pool(gk), [set(p) for p in CURRICULUM[gk].get("too_close", [])]
     out = []
     for w, m, es, pos in words:
         e = random.choice(es[1:] or es)
-        same = [x for x in pool if x[0].lower() != w.lower() and pos and x[3] == pos]
-        others = random.sample(same, 3) if len(same) >= 3 else random.sample([x for x in pool if x[0].lower() != w.lower()], 3)
+        ok = [x for x in pool if x[0].lower() != w.lower() and {w, x[0]} not in close]
+        same = [x for x in ok if pos and x[3] == pos]
+        others = random.sample(same, min(3, len(same)))
+        others += random.sample([x for x in ok if x not in same], 3 - len(others))
         if step == "meaning":   # meaning from a sentence the kid hasn't seen on the card (when there is one)
             out.append({"type": "mcq", "prompt": f'{e}\nWhat does "{w}" mean here?' if len(es) > 1 else f'What does "{w}" mean?',
                         "options": [m] + [o[1] for o in others], "answer": 0, "explain": f'"{w}" means {m}. {e}'})
@@ -765,7 +770,7 @@ def listen_set(story, tops, n, skill, alt):
 def skill_items(gk, u, n, alt=False):
     """n practice items for one skill (unit), as (src, passage, skill, alt) ready for prepare()."""
     unit, skill = (LANG[u] if gk == "L" else CURRICULUM[gk]["units"][u]), f"{gk}-{u}"
-    pool = ([it for st in ("meaning", "blank", "spell") for it in vocab_items(unit["words"], st, vocab_pool(gk))]
+    pool = ([it for st in ("meaning", "blank", "spell") for it in vocab_items(unit["words"], st, gk)]
             if unit["strand"] == "vocab" else unit["items"])
     return [(it, unit.get("passage"), skill, alt) for it in random.sample(pool, min(n, len(pool)))]
 
@@ -824,7 +829,7 @@ def build(gk, u, step, pid=None, replay=False):
         cards = [prepare({"type": "teach", **t}) for t in unit["teach"]]
         return cards + [prepare({"type": "card", "word": w, "meaning": m, "example": es[0]}) for w, m, es, _ in unit.get("words", [])]
     if step in ("meaning", "blank", "spell"):
-        items = vocab_items(unit["words"], step, vocab_pool(gk))
+        items = vocab_items(unit["words"], step, gk)
         random.shuffle(items)
         return mix_refresh([prepare(it, None, skill) for it in items], pid, skill)
     if step == "use":

@@ -28,6 +28,9 @@ three other words, the wrong options come from every word in the grade. So the w
 in the lesson files. The only thing a content pass can change is the sentence, and a sentence is sound only if no
 other word the game can offer with it also fits.
 
+That was the rule while the pass was done. It was changed afterwards (step 7 below): near words are no longer
+offered together, and a kind with fewer than three other words now gives all it has first.
+
 ## What was done
 
 1. **Round 1.** An editor for each grade read every Fill the Blank question against every word the game can offer
@@ -44,6 +47,12 @@ other word the game can offer with it also fits.
    could. The next section gives the result. No independent reader has read it.
 6. **Checks.** The four project checks and a comparison with `main` were run on the finished files (results near
    the end).
+7. **After the pass: a change to the game.** `vocab_items` in `server.py` was changed to close faults that no
+   wording could. Each lesson file now has a list `too_close` of pairs of near words that are never offered
+   together, and a word with fewer than three others of its kind is now offered all of them. Two stored wrong
+   options were changed as well. "Faults still open" and "What rewording cannot fix" describe the files after
+   this step. "The corrections", the tables of counts and the record at the end describe the files as step 6 left
+   them, except where they say otherwise. No independent reader has read the lists of pairs.
 
 "`main`" below means the lesson files before this pass (commit `e7a235d`). "After round 2" means the files as
 steps 1 to 4 left them (commit `3e65aa3`).
@@ -67,6 +76,10 @@ word-card sentences, or any other stored question or explanation. Rounds 1 and 2
 
 A script compared every stored value of the eight lesson files with `main`. 672 values differ: 670 quiz sentences
 and the 2 wrong options kept above. Nothing else differs, and `git diff main` shows the same 672 lines.
+
+That was the count when the pass ended. After step 7 the same script counts 670 quiz sentences, 4 wrong options
+(the 2 above, and "wave" and "near", which were changed after all: see "Closed after the pass") and the 46 words
+of the eight `too_close` lists.
 
 ### 2. Shorter sentences
 
@@ -111,8 +124,8 @@ iceberg is massive, but the ocean is vast"). Each change list gives the reason f
 
 "Fixed" is each editor's own judgement; no reader has checked it. In Grade 7, 15 points were fixed by rewriting
 and 1 no longer applies (it was about an "evaluate" sentence, which went with the word). The point left in
-Grade 4 is part fixed. The 10 points left are listed under "Faults still open", with 4 more that the corrections
-opened again or that an editor flags.
+Grade 4 is part fixed. The 10 points left, with 4 more that the corrections opened again or that an editor
+flags, are listed under "Faults still open": 6 are open, and 8 were closed after the pass by step 7.
 
 ### 4. Also fixed: sentences the dictation check could not mark fairly
 
@@ -164,36 +177,28 @@ kind.
 
 ## Faults still open
 
-This is what the editors report as open after the corrections. In every one the keyed answer is correct English.
-**No independent reader has read the corrected sentences.** After each of the two earlier rounds a separate reader
-found faults the editor had missed, so this list is likely to be short of the truth.
+The editors reported 14 entries as open after the corrections. The change to the game after the pass (step 7)
+closed 8 of them, which are listed under "Closed after the pass" below; 6 are open. In every entry, open or
+closed, the keyed answer is correct English. **No independent reader has read the corrected sentences or the
+lists of pairs.** After each of the two earlier rounds a separate reader found faults the editor had missed, so
+this list is likely to be short of the truth.
 
-| Grade | Open | A second answer can be defended | Other (wording, teaching, form, game rule) |
-|---|---|---|---|
-| Kindergarten | 2 | 1 | 1 |
-| Grade 1 | 1 (9 questions) | 0 | 1 |
-| Grade 2 | 1 | 0 | 1 |
-| Grade 3 | 4 | 0 | 4 |
-| Grade 4 | 1 (3 questions) | 1 | 0 |
-| Grade 5 | 1 (a stored question outside the 120) | 1 | 0 |
-| Grade 6 | 1 (9 questions) | 0 | 1 |
-| Grade 7 | 3 (9 questions) | 3 | 0 |
-| All | 14 | 6 | 8 |
+| Grade | Open now | A second answer can be defended | Other (wording, teaching, form) | Closed after the pass |
+|---|---|---|---|---|
+| Kindergarten | 1 | 0 | 1 | 1 |
+| Grade 1 | 0 | 0 | 0 | 1 (9 questions) |
+| Grade 2 | 1 | 0 | 1 | 0 |
+| Grade 3 | 4 | 0 | 4 | 0 |
+| Grade 4 | 0 | 0 | 0 | 1 (3 questions) |
+| Grade 5 | 0 | 0 | 0 | 1 (a stored question outside the 120) |
+| Grade 6 | 0 | 0 | 0 | 1 (9 questions) |
+| Grade 7 | 0 | 0 | 0 | 3 (9 questions) |
+| All | 6 | 0 | 6 | 8 |
 
 ### Kindergarten
 
-- **A stored backup question in All About Me, put back on purpose, so open again.** "My ___ is fun." (answer:
-  teddy) offers "wave" again, as on `main`. "My wave is fun." is weak but correct English. Round 2 had swapped the
-  option for "eat"; the question on `main` was not plainly wrong, so it was put back. Changing it is a one-word
-  edit if the owner wants it.
 - **ball, a reader's side note, not a second answer.** "A _____ is a round toy that bounces." is also used by
   Meaning Match, where the sentence states the meaning it asks for. Left as it is.
-
-### Grade 1
-
-- **up, down and fast: the game rule, 9 questions.** These are the only three adverbs in Grade 1, so the game
-  draws their wrong options from all 39 other words, and most screens can be answered by grammar alone. No wording
-  fixes it. It needs a change to `vocab_items` in `server.py`.
 
 ### Grade 2
 
@@ -218,58 +223,54 @@ None of the four is a second answer.
   as on `main`. The glance sentence also tells a child that a quick look at their work is enough, and it is the
   one Grade 3 question `check_blanks.py` lists.
 - **explain: all three questions have the frame "_____ to [someone] why", and none shows "how".** A child can
-  answer from the pattern. "How" was tried and dropped, because "describe how beavers build dams" is good English,
-  so a "how" sentence lets describe in.
+  answer from the pattern. "How" was tried and dropped during the pass, because "describe how beavers build dams"
+  is good English, so a "how" sentence let describe in. Describe and explain are now a `too_close` pair, so
+  describe is no longer offered with explain and a "how" sentence can be written. None has been written.
 - **sort: "trash" leans American.** "We _____ our garbage into recycling, compost and trash." As on `main`. The
   reader's wording is ready if the owner wants it: "We _____ our waste into recycling, compost and garbage."
 
-### Grade 4
+### Closed after the pass
 
-- **examine and observe, the reader's "thin" rating, 3 questions. Part fixed.** The weakest question (a leaf
-  under a magnifying glass) was replaced by "Mom will _____ my scraped knee for bits of gravel before she cleans
-  it." The other two were only shortened and keep the frame "examine each X for Y": "Before the bike trip, Dad
-  will _____ each tire for tiny holes." and "The librarian will _____ each returned book for torn pages." Observe
-  is still a thin case there. The reader says a teacher would prefer examine, and wording cannot close it for
-  certain. The sure fix is a pair never offered together, in `vocab_items` in `server.py`.
+These 8 entries were open when the pass ended. Step 7 closed them: six by the change to `vocab_items` described
+under "What rewording cannot fix", and the two stored questions by a one-word edit each. The quiz sentences are
+as the corrections left them.
 
-### Grade 5
-
-- **A stored backup question in Prepositions and Commas, outside the 120.** "Which preposition tells WHEN? 'My
-  birthday is ___ July.'" with the options above, under, near, in. "Near" is used for time ("near Christmas"), and
-  the explanation says the others tell where. Left as on `main`: it is stored content, and it is not plainly
-  wrong, since "in" is the only natural answer and the reader rated the point low. To fix it, change the one
-  option "near" to "beside" or "behind"; the explanation is then true of every option.
-
-### Grade 6
-
-- **The nine noun questions (compassion, consensus, phenomenon).** Grade 6 has only 3 nouns, so their wrong
-  options come from all 39 other words and are nearly always adjectives and verbs. These questions test the kind
-  of word more than its meaning. Rewording cannot fix it; it needs more Grade 6 nouns (a change to the taught
-  words) or a change to `vocab_items` in `server.py`. The editor reports that no second answer fits any of the
-  nine now.
-
-### Grade 7
-
-- **substantial and significant, 2 questions.** Both are rewritten and shorter: "Mateo asked for a thin slice of
-  pie, but Grandma cut him a _____ one." and "The junk mail was worthless, but the pile was _____: it filled two
-  garbage bags." "Significant" in its everyday sense of "sizeable" can still be defended, and the card for
-  substantial itself says "large in amount or importance". Wording cannot close this pair.
-- **alleviate and mitigate, 6 questions, opened again by putting the word back.** With alleviate a Grade 7 word
-  again, the two verbs are in the same pool, and one is offered as a wrong option for the other in about 27 plays
-  in 100. The six sentences are split by what is eased: alleviate takes an ache, a sore throat and an itch, and
-  mitigate takes the harm or damage from a fall, from wind and from a flood. That follows both word cards, but
-  dictionaries give "alleviate" as a meaning of mitigate, so a second answer can still be defended. This point is
-  not on the second reader's list, because that reader saw the files with evaluate in them.
-- **contradict and discredit, the reader's "weak" rating, 1 question.** Counted as fixed above: "The two signs
-  _____ each other: one says the rink is open, the other says closed." A reader who holds that any disagreement
-  weakens trust can still argue for discredit, weakly.
-
-All three need the same fix: a list of pairs never offered together, in `vocab_items` in `server.py`.
+- **Kindergarten, a stored backup question in All About Me.** "My ___ is fun." (answer: teddy) offered "wave", and
+  "My wave is fun." is weak but correct English. The option is now "eat", which cannot fit.
+- **Grade 1, up, down and fast: the game rule, 9 questions.** These are the only three adverbs in Grade 1, so
+  the game drew their wrong options from all 39 other words, and most screens could be answered by grammar alone.
+  Each of the three now always offers the other two, with one word of another kind to make three. So up is on
+  every down screen and down on every up screen, and the opposite is what the lesson teaches. What is left: the
+  third wrong option is still another kind of word, the same two adverbs show every time, and slow, the opposite
+  of fast, is tagged an adjective, so a fast screen shows it only by chance.
+- **Grade 4, examine and observe, 3 questions.** "Mom will _____ my scraped knee for bits of gravel before she
+  cleans it.", "Before the bike trip, Dad will _____ each tire for tiny holes." and "The librarian will _____ each
+  returned book for torn pages." Observe was a thin case in all three. The two words are now a `too_close` pair
+  and are never offered together.
+- **Grade 5, a stored backup question in Prepositions and Commas, outside the 120.** "Which preposition tells
+  WHEN? 'My birthday is ___ July.'" offered "near", which is used for time ("near Christmas"), while the
+  explanation says the others tell where. The option is now "beside", so the explanation is true of every option.
+- **Grade 6, the nine noun questions (compassion, consensus, phenomenon).** Grade 6 has only 3 nouns, so their
+  wrong options came from all 39 other words and were nearly always adjectives and verbs. Each noun now always
+  offers the other two nouns, with one word of another kind to make three. The same holds for the three Grade 5
+  nouns (data, hypothesis, category). What is left is the same as in Grade 1; more nouns in these two grades
+  would give variety.
+- **Grade 7, substantial and significant, 2 questions.** "Mateo asked for a thin slice of pie, but Grandma cut him
+  a _____ one." and "The junk mail was worthless, but the pile was _____: it filled two garbage bags."
+  "Significant" in its everyday sense of "sizeable" could be defended. Now a `too_close` pair.
+- **Grade 7, alleviate and mitigate, 6 questions.** One verb was offered as a wrong option for the other in about
+  27 plays in 100, and dictionaries give "alleviate" as a meaning of mitigate. Now a `too_close` pair, so that
+  never happens. The six sentences still split the two by what is eased (an ache, a sore throat and an itch;
+  the harm or damage from a fall, from wind and from a flood).
+- **Grade 7, contradict and discredit, the reader's "weak" rating, 1 question.** "The two signs _____ each other:
+  one says the rink is open, the other says closed." Now a `too_close` pair.
 
 ### Also true of the files now
 
 - Each change list has its own list of thinner cases that its editor flags ("Still open", "Still weak" or "Still
   close" in its corrections). They are not repeated here, and they are the first place for a reader to look.
+  The change lists were not edited after step 7. Where one says that a pair can still be offered together, or
+  that the fix is outside the pass, check the pair against the `too_close` table below.
 - Two sentences that are as on `main` still quote a word, which the dictation check counts with its quotation
   marks: "Her text message was ambiguous: did 'fine' mean she was happy or upset?" (Grade 6) and "A school poster
   that calls the other team 'pure evil' is a silly example of propaganda." (Grade 7).
@@ -279,31 +280,59 @@ All three need the same fix: a list of pairs never offered together, in `vocab_i
 
 ## What rewording cannot fix
 
-The editors and the readers arrive at the same three changes outside the lesson sentences. None was made in this
-pass, because `server.py` and the word lists were outside it.
+The editors and the readers arrived at the same three changes outside the lesson sentences. None was made during
+the pass, because `server.py` and the word lists were outside it. The first two were made afterwards (step 7).
+The third was not.
 
-- **Pairs never to offer together.** Some words in the same grade overlap in real use, so no sentence closes
-  them for certain: for example examine / observe, classify / organize and vast / massive (Grade 4), cooperate /
-  compromise (Grade 5), assert / emphasize and plausible / credible (Grade 6), substantial / significant and
-  alleviate / mitigate (Grade 7). The corrections closed several of these by wording, but the two words of each
-  pair can still be offered together. Each change list names its pairs. The fix is a short list of pairs in the
-  lesson data, read by `vocab_items`.
-- **Kinds with too few words.** When a word has fewer than three others of its kind, its wrong options come from
-  every word in the grade and can be ruled out by grammar: the adverbs up, down and fast in Grade 1, and the
-  three nouns in each of Grade 5 and Grade 6 (9 questions in each case). The fix is to draw from the word's own
-  lesson, or to add words of that kind.
-- **Stored wrong options.** With a stored list of wrong options for each sentence, the sentences could go back
-  to their length on `main`.
+- **Pairs never to offer together. Done.** Some words in the same grade overlap in real use, so no sentence
+  closes them for certain. Each lesson file now has a list `too_close` of such pairs at the top, and `vocab_items`
+  never offers one word of a pair as a wrong option for the other. This holds in Fill the Blank and in Meaning
+  Match, where the wrong options are the meanings of the same three words. `validate_content.py` checks that both
+  words of a pair are taught in that grade and that every word is left with at least three possible wrong
+  options, and `check_blanks.py` no longer counts a pair as rivals (its counts did not change).
 
-Until one of these is done, adding any word to a grade can reopen questions that are sound today, because the
-new word joins the pool of wrong options.
+  | Grade | `too_close` |
+  |---|---|
+  | Kindergarten | ball / toy |
+  | Grade 1 | home / nest |
+  | Grade 2 | chilly / frosty, damp / soggy, rocky / bumpy |
+  | Grade 3 | den / burrow, timid / cautious, notice / discover, describe / explain |
+  | Grade 4 | examine / observe, classify / organize, vast / massive, estimate / predict |
+  | Grade 5 | cooperate / compromise, meticulous / precise |
+  | Grade 6 | assert / emphasize, plausible / credible, diligent / methodical |
+  | Grade 7 | alleviate / mitigate, substantial / significant, contradict / discredit, ubiquitous / prevalent, impartial / equitable |
+
+  The 23 pairs come from this file and from the pairs the change lists name as close, weak or still open. A pair
+  was listed only if the two words can stand in for each other in ordinary sentences, or if one is a kind of the
+  other by the lesson's own meaning (a ball is "a round toy", a nest is "a home", a burrow is a den). An AI editor
+  chose them; no independent reader and no teacher has reviewed the lists. Other pairs the change lists name were
+  left out because the two words share sentences without meaning the same thing, so wording is what separates
+  them: for example busy / noisy and toss / sprinkle (Grade 2), sort / gather (Grade 3), habitat / shelter and
+  method / solution (Grade 4), thoughtful / responsible and determine / reveal (Grade 5), scrutinize / verify and
+  deteriorate / dwindle (Grade 6), coherent / articulate and inclusive / equitable (Grade 7). To add one, add the
+  pair to `too_close` in the grade's lesson file.
+
+  The sentences were not changed when the pairs were listed. Several still name the near word ("An iceberg is
+  massive, but the ocean is vast"). They are still sound, and no longer need the near word.
+- **Kinds with too few words. Done, as far as the taught words allow.** When a word had fewer than three others
+  of its kind, all three wrong options came from every word in the grade and could be ruled out by grammar: the
+  adverbs up, down and fast in Grade 1, and the three nouns in each of Grade 5 and Grade 6 (9 questions in each
+  case). `vocab_items` now offers the words of the same kind that exist first and fills the rest from the other
+  words, so each of these nine words always shows the other two of its kind. The third wrong option is still
+  another kind of word. Only more words of that kind would change that.
+- **Stored wrong options. Not done.** With a stored list of wrong options for each sentence, the sentences could
+  go back to their length on `main`.
+
+Adding a word to a grade can still reopen questions that are sound today, because the new word joins the pool of
+wrong options. If the new word is close to a taught word, add the pair to `too_close`.
 
 ## Not done
 
 - No teacher has reviewed the questions, and nothing was tried with children.
 - No independent reader has read the 547 sentences the corrections rewrote. Each was read by the editor who wrote
   it, against the words it can be offered with.
-- The faults in "Faults still open" have not been fixed.
+- The 6 faults in "Faults still open" have not been fixed.
+- The `too_close` lists have not been read by an independent reader, and the game was not played after step 7.
 - The questions were not played in the running game or heard in its voice.
 - Meaning Match, Spell It, Say It Out Loud and Write What You Hear use the same sentences. The corrections looked
   at their length, and at quoted words and figures for the dictation check, and at nothing else. No child has
@@ -312,7 +341,7 @@ new word joins the pool of wrong options.
   spell from hearing (listed in kindergarten.md and grade_2.md).
 - Facts in the new sentences come from general knowledge and were not looked up (grade_3.md and grade_4.md list
   the ones they used). The one a reader found wrong, the squirrels in Grade 3, is fixed.
-- `server.py` was not changed.
+- `server.py` was not changed during the pass. Step 7 changed `vocab_items` and the two lines that call it.
 
 ## Checks on the finished files
 
@@ -324,7 +353,14 @@ new word joins the pool of wrong options.
 | `python test_game.py` | all checks passed (8 grade files); listening and speaking checks passed; the voice test was skipped because no local voice is installed on the machine that ran it |
 | the script below | 670 quiz sentences and 2 other values differ from `main`; both length limits hold in every grade |
 
-No test needed changing. Scripts also checked that each quiz sentence holds its word exactly once, that no
+No test needed changing during the pass. Step 7 added tests to `test_game.py`: over 100 seeded draws of every
+vocabulary lesson in every grade, the two words of a `too_close` pair are never offered together in Fill the
+Blank or Meaning Match, a word with fewer than three others of its kind is always offered all of them, and every
+other word is offered its own kind only. After step 7 the four commands give the same results as in the table,
+and `test_game.py` also prints "wrong options ok (23 pairs never offered together, 9 words with too few of their
+kind)". The script below now reports the 4 wrong options and the `too_close` words as "other values".
+
+Scripts also checked that each quiz sentence holds its word exactly once, that no
 sentence is used twice in a grade, that none holds a figure, and that every sentence quoted under "Faults still
 open" is in the lesson files as quoted.
 

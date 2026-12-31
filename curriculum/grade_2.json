@@ -1,6 +1,7 @@
 {
   "grade": "2",
   "title": "Word Builders",
+  "too_close": [["chilly", "frosty"], ["damp", "soggy"], ["rocky", "bumpy"]],
   "units": [
     {
       "title": "Magic E",
