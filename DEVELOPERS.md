@@ -82,6 +82,11 @@ The README was written before the repository was public. It assumes, in these pl
 - No per-child delete.
 - The child-safety message names a Canadian helpline as its example; other countries edit `safety-message.txt`
   (README, "For parents").
+- Full mode was run end to end once, on a PC that already had Ollama 0.40.8 and both models: the starter's Ollama
+  installer step and its `ollama pull` have not been run for real. A journal page was a drawn image, not a photo.
+- The mode question's "extra download" counts both models even when Ollama already has them.
+- `ollama()` in `server.py` says "Can't reach Ollama" for any HTTP error Ollama answers with, not only when it is
+  not running (seen once, on a journal photo, while Ollama was up and two other programs were using the model).
 - Not yet run on: a PC without the Microsoft Visual C++ runtime, Windows 10, a PC with under 16 GB of memory, or
   Windows on ARM. The game was run from folders with accented and non-Latin names, but the `.bat`'s own Python
   download was not tried from one.

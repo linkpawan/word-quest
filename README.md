@@ -130,8 +130,21 @@ Measured on the test laptop (Intel Core i7-11800H, 16 GB memory, Windows 11) in 
 | Checking one read-aloud sentence: first, then later ones | 5 seconds, then 1.5 seconds |
 
 Not measured, only calculated from the download size: about 4 minutes at 25 Mbit/s and about 10 minutes at
-10 Mbit/s. Full mode's times were not measured; its extra download is 12.8 GB. Slower laptops will take longer
-to speak and to check speech.
+10 Mbit/s. Slower laptops will take longer to speak and to check speech.
+
+Full mode, measured once on the same laptop (NVIDIA RTX 3060 graphics card, 6 GB) with invented answers, while
+other programs were also using the graphics card:
+
+| | Measured |
+|---|---|
+| First start, on a PC that already had Ollama and both AI models | 38 seconds on a very fast connection: the same downloads as Basic mode and nothing more |
+| Marking one typed answer ("Use It", "Write") | 6 to 8 seconds; up to 27 seconds when the laptop was hot and had slowed itself down |
+| Marking one spoken answer ("Talk About It"), listening included | 9 to 18 seconds |
+| Marking the daily Think & Talk (a 20-second answer) | 30 seconds |
+| Reading and marking one journal photo | 60 seconds |
+
+Not measured: Full mode's own extra download of 12.8 GB (the Ollama installer and two AI models) and the time it
+takes.
 
 ## Basic mode and Full mode
 
@@ -150,7 +163,8 @@ The starter looks at your PC and tells you which mode it can run. Most family la
 | Daily handwritten journal (photo) and daily Think & Talk | No, hidden | Yes |
 
 To switch later (for example after buying a new PC), double-click **Change Setup**. On a PC without a suitable
-graphics card Full mode is possible but not sensible: the AI would take minutes to mark each answer.
+graphics card Full mode is possible but not sensible: the AI is expected to take minutes to mark each answer
+(this has not been tried).
 
 ## Everyday use
 
@@ -172,7 +186,7 @@ Everything Word Quest saves is in the **`data`** folder inside the Word Quest fo
 | In `data` | What it is |
 |---|---|
 | `wordquest.db` | The save file: each player's name, age, progress, coins, and the answers they wrote or said |
-| `recordings` | Full mode only: the last 10 spoken answers, kept so a grown-up can check a problem |
+| `recordings` | Full mode only: the last 10 recordings of the daily Think & Talk, kept so a grown-up can check a problem |
 | `tts_cache` | Sound clips of lesson sentences made by the voice (nothing personal) |
 | `wordquest.log`, `setup.json` | An error log, and which mode you chose |
 
@@ -216,6 +230,7 @@ The black window always says in plain words what happened and what to do. The mo
 | "Please allow the microphone" | Click the padlock or microphone icon at the left of the browser's address bar and allow the microphone, or let your child tap **Skip**. Also check **Settings > Privacy & security > Microphone** in Windows. |
 | "The game stopped because of an error" | Start it again. If it keeps happening, open `data\wordquest.log` and report what it says (see below). |
 | Full mode: "The AI helper is not fully ready" | The game still runs without the AI lessons. Start it again to retry; make sure Ollama is running (llama icon near the clock). |
+| Full mode: an answer or a journal photo is not marked ("Can't reach Ollama", "That took too long", "The grading owl got confused") | Press **Check** again: nothing is lost, and it often works the second time. If it keeps happening, open **Ollama** from the Start menu, wait a few seconds and try again. A game or another program that is using the graphics card makes the AI helper slow. |
 
 ### A checksum does not match
 
@@ -241,7 +256,8 @@ your child's name or their save file.
   Anyone who can use this PC can open the `data` folder, so treat it like any other family file.
 - **The coins are pretend.** Prices are shown as dollars and cents to teach saving; no real money is involved
   anywhere.
-- **Full mode: an AI marks free writing and talks.** It can be wrong, in both directions. Treat its scores as a
+- **Full mode: an AI marks free writing and talks.** It can be wrong, in both directions: in our own run it twice
+  told a child to start a sentence with a capital letter when the sentence already had one. Treat its scores as a
   guide and read the parent report with your own judgement. If an answer sounds as if a child may be unsafe or very
   unhappy, the game does not score it, shows the child a kind message telling them to talk to a grown-up they trust,
   and flags it at the top of the parent report. That check is automatic and can miss things or raise false alarms.
@@ -266,8 +282,11 @@ the lessons, the setup program, the tests and this guide. What was checked, and 
   the record is in [docs/content-pass/](docs/content-pass/README.md).
 - **Not checked.** No certified teacher has reviewed the lessons. This public version has not been run on
   Windows 10 or on a PC without Microsoft's Visual C++ runtime, and its read-aloud check was tested with
-  computer-made speech, not with a child at a microphone. Full mode has not yet been run from a fresh download
-  with its real AI models. If something is wrong, please open an issue.
+  computer-made speech, not with a child at a microphone. Full mode was run once from a fresh copy with its real
+  AI models, on a PC that already had Ollama and both models (setup, every AI-marked step, the daily Think & Talk
+  and one journal page, using invented answers, computer-made speech and a page drawn in a handwriting-style
+  font), so the Ollama installer step, the 12.8 GB download, a photo of real handwriting and a real child have
+  not been tried. If something is wrong, please open an issue.
 
 ## Credits and licences
 
