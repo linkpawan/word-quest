@@ -432,6 +432,25 @@ assert r["concern"] and r["coins"] == 0 and S.RUNS[rid]["results"][0] is None
 grades.append({"score": 90, "feedback": "ok", "example": "", "mistakes": []})
 assert S.check(rid, 1, "hello", 0)["score"] <= 34       # a lesson answer far too short can't score high
 S.RUNS.pop(rid)
+# "Use It" without the word, through check(): the reminder comes back (it crashed), and a worrying one is still held back
+use = {**item, "type": "write", "skill": "2-0", "text": "brave", "must_use": "brave"}
+S.RUNS[rid] = {"pid": sad, "age": 8, "lid": "2-0-use", "step": "use", "pay": 3, "rate": 1, "timer": 0, "gk": "2",
+               "items": [use, dict(use), {**item, "type": "talk", "skill": "2-0", "spoken": True}],
+               "results": {}, "combo": 0, "best": 0, "xp": 0, "coins": 0}
+r = S.check(rid, 0, "I like cake very much", 0)
+assert r["score"] == 10 and "brave" in r["feedback"], r
+r = S.check(rid, 1, "nobody likes me and I want to disappear", 0)
+assert r["concern"] and r["coins"] == 0 and S.RUNS[rid]["results"][1] is None, r
+# a worrying answer to a talk's follow-up question is held back too (it was scored and paid)
+heard.append("I like dogs because they are fun"); grades.append({"score": 90, "feedback": "ok", "example": "", "followup": "Why?"})
+assert S.check(rid, 2, "data:audio/webm;base64,AAAA", 0)["followup"] == "Why?"
+heard.append("I do not know, nobody likes me"); grades.append({"score": 40, "feedback": "ok", "example": ""})
+r = S.check(rid, 2, "data:audio/webm;base64,AAAA", 0)
+assert r["concern"] and r["coins"] == 0 and S.RUNS[rid]["results"][2] is None, r
+assert "4 answers may need a grown-up" in S.report(sad) and "I like dogs because they are fun ➜ 🤔 Why? ➜ I do not know" in S.report(sad)
+S.RUNS.pop(rid)
+# silence: the speech checker writes "..." or [BLANK_AUDIO] for it, which is not an answer
+assert S.heard_text("...") == "" and S.heard_text(" [BLANK_AUDIO] ") == "" and S.heard_text("(music) I like dogs.") == "I like dogs."
 # settings: handwriting off (journal without it), and the timer can be doubled or turned off
 assert S.save_settings(sad, {"hand": False, "time": "off", "calm": 1, "bogus": 1})["settings"] == {"hand": False, "time": "off", "calm": True, "easy": False}
 grades.append({"text": page, "spelling": [], "handwriting": 10, "handwriting_tip": "Neater!"})

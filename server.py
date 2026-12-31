@@ -579,8 +579,13 @@ def transcribe_detailed(data_url, keep=None):
             words, secs = [], None
         else:
             raise GameError("The speech checker isn't installed on this computer.")
-    text = re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", text)  # drop [BLANK_AUDIO], (music) etc.
-    return {"text": " ".join(text.split()), "words": words, "secs": secs}
+    return {"text": heard_text(text), "words": words, "secs": secs}
+
+
+def heard_text(text):
+    """What was really said: no [BLANK_AUDIO], (music) etc., and nothing at all for silence, which comes back as "..."."""
+    text = " ".join(re.sub(r"\[[^\]]*\]|\([^)]*\)", " ", text).split())
+    return text if re.search(r"\w", text) else ""
 
 
 FILLERS = {"um", "umm", "uh", "uhh", "uhm", "er", "erm", "ah", "hmm", "mm"}
@@ -1564,11 +1569,12 @@ def grade_writing(run, item, answer):
     if not answer:
         raise GameError("Write an answer first")
     norm = lambda x: " ".join("".join(c for c in x.lower() if c.isalnum() or c.isspace()).split())
+    quick = {"habits": {}, "level": None, "words": 0, "concern": bool(CONCERN_RE.search(answer))}   # for answers the model never sees
     if item["text"] and norm(answer) == norm(item["text"]):  # the 7B model misses exact copies, so catch them here
-        return 0, "That's the same as the original! Try using your own words.", "", {"habits": {}, "level": None, "words": 0}
+        return 0, "That's the same as the original! Try using your own words.", "", quick
     # shortcut: substring check misses irregular forms (begin -> began); upgrade to a stem list if kids complain
     if item["must_use"] and item["must_use"].lower() not in answer.lower():
-        return 10, f'Remember to use the word "{item["must_use"]}" in your sentence!', "", {"habits": {}, "level": None, "words": 0}
+        return 10, f'Remember to use the word "{item["must_use"]}" in your sentence!', "", quick
     spoken = ("The child SPOKE this answer and speech recognition wrote it down, so ignore punctuation, capitals and "
               "spelling. Judge what they said: ideas, sentence building, vocabulary and spoken grammar.\n") if item.get("spoken") else ""
     prompt = (f"You are a kind, fair English teacher grading a child aged {run['age']}.\n{spoken}"
@@ -1790,16 +1796,17 @@ def check(run_id, index, answer, ms, plays=None):
         else:
             score, feedback, example, extra = grade_writing(run, item, heard or str(answer))
             score = short(score, heard or str(answer))
-            if extra["concern"]:   # held back: not scored or paid, and shown to the parent
-                run["results"][i] = None
-                with db() as con:
-                    flag_writing(con, run["pid"], run["lid"], item["instruction"] + " " + item["text"],
-                                 ("🎤 " + heard) if t == "talk" else str(answer))
-                return {"correct": None, "skipped": True, "concern": True, "feedback": CONCERN_MSG, "heard": heard,
-                        "gained": 0, "coins": 0, "chest": 0, "combo": run["combo"], "badges": []}
-            if t == "talk" and extra.get("followup"):   # ask one deeper question before scoring, like a teacher would
-                item["first"], item["asked"] = (score, heard, feedback, example, extra), extra["followup"]
-                return {"followup": extra["followup"], "heard": heard, "feedback": feedback}
+        if extra["concern"]:   # held back: not scored or paid, and shown to the parent (the answer to a follow-up too)
+            run["results"][i] = None
+            said = (f'{item["first"][1]} ➜ 🤔 {item["asked"]} ➜ ' if item.get("first") else "") + str(heard)
+            with db() as con:
+                flag_writing(con, run["pid"], run["lid"], item["instruction"] + " " + item["text"],
+                             ("🎤 " + said) if t == "talk" else str(answer))
+            return {"correct": None, "skipped": True, "concern": True, "feedback": CONCERN_MSG, "heard": heard,
+                    "gained": 0, "coins": 0, "chest": 0, "combo": run["combo"], "badges": []}
+        if t == "talk" and not item.get("first") and extra.get("followup"):   # ask one deeper question before scoring, like a teacher would
+            item["first"], item["asked"] = (score, heard, feedback, example, extra), extra["followup"]
+            return {"followup": extra["followup"], "heard": heard, "feedback": feedback}
         ok = score >= 50
         resp = {"correct": ok, "score": score, "feedback": feedback, "example": example, "heard": heard}
     elif t == "speak":
