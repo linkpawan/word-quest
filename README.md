@@ -3,11 +3,22 @@
 **A free English-learning game for children from Kindergarten to Grade 7. It runs entirely on your own Windows PC:
 no account, no adverts, and nothing your child types or says ever leaves the computer.**
 
-![The home screen](docs/2-home.png)
+![A quick look at Word Quest: make a player, answer questions, earn coins, visit the shop, furnish the room](docs/demo.gif)
 
 Your child plays short lessons in words, spelling, reading, grammar, listening and speaking, earns pretend coins, and
 spends them on toys and pets for their own room. A clear voice reads to them, and a speech checker listens when they
 read aloud.
+
+## Why I built it
+
+I built Word Quest for my own kids. They use it, and I keep changing it from what I see when they play. This is the
+version for other families: the same game, with a setup that asks before it downloads anything.
+
+If your child tries it, please tell me in **Issues** what worked and what did not. Please leave out your child's name.
+
+Made by Pawan Acharya, a product manager in Ontario, Canada.
+
+![The home screen](docs/2-home.png)
 
 ## Quick start
 
@@ -178,6 +189,8 @@ graphics card Full mode is possible but not sensible: the AI is expected to take
 
 ![A question](docs/3-question.png)
 ![The shop](docs/4-shop.png)
+![A child's own room](docs/5-room.png)
+![The lesson map](docs/6-map.png)
 
 ## Your child's data
 
