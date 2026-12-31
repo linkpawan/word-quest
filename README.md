@@ -276,7 +276,8 @@ the lessons, the setup program, the tests and this guide. What was checked, and 
   project. It is aligned to the Ontario (Canada) Language curriculum, but this project is not affiliated with or
   endorsed by the Ontario Ministry of Education, and the content has not been reviewed by a certified teacher. See
   [curriculum/NOTICE.md](curriculum/NOTICE.md).
-- Shop and buddy pictures are Microsoft Fluent Emoji (MIT licence).
+- Shop and buddy pictures in `assets/3d/` are Microsoft Fluent Emoji (MIT licence:
+  [assets/LICENSE-fluentui-emoji.txt](assets/LICENSE-fluentui-emoji.txt)).
 - Programs and models the starter downloads have their own licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - Developers: see [DEVELOPERS.md](DEVELOPERS.md).
 - The Fill the Blank questions were reworked by AI editors and readers, not by a teacher: what changed, and the

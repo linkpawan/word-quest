@@ -19,16 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-What this licence covers
-
-The MIT licence above covers the program code in this repository (the .py,
-.bat and .html files) and the lesson content in the curriculum/ folder.
-
-The lesson content was written by the project's author with AI assistance and
-is original to this project. See curriculum/NOTICE.md.
-
-Pictures in assets/3d/ are Microsoft Fluent Emoji (MIT licence, see
-assets/LICENSE-fluentui-emoji.txt). Programs and models that the starter
-downloads have their own licences, listed in THIRD-PARTY-NOTICES.md.
