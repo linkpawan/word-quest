@@ -266,7 +266,8 @@ the lessons, the setup program, the tests and this guide. What was checked, and 
   the record is in [docs/content-pass/](docs/content-pass/README.md).
 - **Not checked.** No certified teacher has reviewed the lessons. This public version has not been run on
   Windows 10 or on a PC without Microsoft's Visual C++ runtime, and its read-aloud check was tested with
-  computer-made speech, not with a child at a microphone. If something is wrong, please open an issue.
+  computer-made speech, not with a child at a microphone. Full mode has not yet been run from a fresh download
+  with its real AI models. If something is wrong, please open an issue.
 
 ## Credits and licences
 
