@@ -80,7 +80,8 @@ The README was written before the repository was public. It assumes, in these pl
 ## Known gaps
 
 - No per-child delete.
-- The child-safety message names a Canadian helpline as its example; other countries edit `CONCERN_MSG` in
-  `server.py` (README, "For parents").
-- Not yet run on: a PC without the Microsoft Visual C++ runtime, Windows 10, a PC with under 16 GB of memory,
-  Windows on ARM, or a path containing non-English letters.
+- The child-safety message names a Canadian helpline as its example; other countries edit `safety-message.txt`
+  (README, "For parents").
+- Not yet run on: a PC without the Microsoft Visual C++ runtime, Windows 10, a PC with under 16 GB of memory, or
+  Windows on ARM. The game was run from folders with accented and non-Latin names, but the `.bat`'s own Python
+  download was not tried from one.

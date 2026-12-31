@@ -1,12 +1,31 @@
 # Word Quest
 
-**A free English-learning game for children from Kindergarten to Grade 7 that runs entirely on your own Windows PC.**
+**A free English-learning game for children from Kindergarten to Grade 7. It runs entirely on your own Windows PC:
+no account, no adverts, and nothing your child types or says ever leaves the computer.**
 
-Your child learns words, spelling, reading, grammar, listening and speaking in short lessons, earns pretend coins, and
-spends them on toys and pets for their own room. A clear voice reads to them and a speech checker listens when they
+![The home screen](docs/2-home.png)
+
+Your child plays short lessons in words, spelling, reading, grammar, listening and speaking, earns pretend coins, and
+spends them on toys and pets for their own room. A clear voice reads to them, and a speech checker listens when they
 read aloud.
 
+## Quick start
+
+It takes about 10 minutes, once. You need a Windows 10 or Windows 11 PC, and the internet for the first start only.
+
+1. Click the green **Code** button at the top of this page, then **Download ZIP**.
+2. Open your **Downloads** folder, right-click the ZIP file and choose **Extract All...**
+3. In the folder that opens, double-click **Start Word Quest**. Windows may ask if you are sure:
+   [what to click](#windows-warnings-you-may-see).
+4. A black window lists what it will download (about 690 MB). Press **Y**. When it finishes, the game opens in your
+   web browser.
+
+Every step is explained in more detail under [Set it up](#set-it-up-about-10-minutes-once).
+
+## What is in it
+
 - **Ages:** about 4 to 13 (Kindergarten to Grade 7). A short warm-up check places each child at the right level.
+- **Lessons:** 142 lesson units across eight grades, with more than 1,400 questions and 323 taught words.
 - **Canadian English:** the lessons use Canadian spelling (colour, favourite, centre) and some Canadian references,
   such as Canadian coins. In spelling questions the American spelling of such a word is also marked right, with a
   note telling your child both spellings.
@@ -14,11 +33,15 @@ read aloud.
 - **Private:** everything stays on your PC. Nothing your child types, says or scores is sent anywhere.
 - **Tidy:** everything lives inside the Word Quest folder. Nothing is installed into Windows itself except the two
   items that need it: Ollama (Full mode only) and Microsoft's Visual C++ runtime (only if your PC does not have it).
-- **What you need:** a Windows 10 or Windows 11 PC or laptop (an ordinary one with 8 GB of memory or more is fine: the game uses about 1.4 GB of memory while it runs), about 2 GB of free disk space,
-  an internet connection **for the first start only** (it downloads about 690 MB, roughly 4 minutes on a typical home
-  connection), and about 10 minutes of your time. A microphone is needed only for the read-aloud lessons.
 
-![The home screen](docs/2-home.png)
+## What you need
+
+- A Windows 10 or Windows 11 PC or laptop. An ordinary one with 8 GB of memory or more is fine: the game uses about
+  1.4 GB of memory while it runs. Macs, Chromebooks, tablets and phones cannot run it.
+- About 2 GB of free disk space.
+- An internet connection **for the first start only**. It downloads about 690 MB, roughly 4 minutes on a typical
+  home connection. After that the game works with the internet switched off.
+- A microphone, only for the read-aloud lessons. Most laptops have one built in.
 
 Lessons are aligned to the strands of the Ontario (Canada) Language curriculum. **This project is not affiliated with
 or endorsed by the Ontario Ministry of Education.** The lessons were written by the project's author with AI
@@ -34,13 +57,13 @@ assistance and **have not been reviewed by a certified teacher**.
    A normal folder opens. (Do not just double-click the ZIP: the game cannot run from inside it.)
 3. **Start.** Open the folder until you can see **Start Word Quest**, and **double-click** it.
    Windows may show a warning first: see [Windows warnings](#windows-warnings-you-may-see) just below.
-4. **Answer the black window.** A black window with white writing, titled **Word Quest**, opens. It explains each thing it needs and asks
-   before downloading: press the **Y** key to say yes (just the key, no Enter). It then shows each download with
-   its size and progress. If your PC has a gaming graphics card it asks one more question first, **Press 1 for Basic
-   or 2 for Full**: press **1** unless you want the extra AI-marked lessons, which are a much larger download of over
-   10 GB (see [Basic mode and Full mode](#basic-mode-and-full-mode)). It asks this only once; to change your mind
-   later, double-click **Change Setup**.
-   You can close it at any time; next time it carries on from where it stopped.
+4. **Say yes to the downloads.** A black window with white writing, titled **Word Quest**, opens. It lists each
+   thing it needs, with its size, and asks before downloading anything: press the **Y** key (just the key, no Enter).
+   - If your PC has a gaming graphics card, it asks one more question first: **Press 1 for Basic or 2 for Full**.
+     Press **1** unless you want the extra AI-marked lessons, which are a much larger download of over 10 GB (see
+     [Basic mode and Full mode](#basic-mode-and-full-mode)). It asks only once; to change your mind later,
+     double-click **Change Setup**.
+   - You can close the window at any time. Next time it carries on from where it stopped.
 5. **Wait for the game.** When the downloads finish, the game opens in your web browser by itself.
    **Leave the black window open** while your child plays.
 6. **Make your child's player.** Type their first name (or a nickname) and age, let them pick a buddy, and click
@@ -229,6 +252,21 @@ your child's name or their save file.
   Quest again. When you update Word Quest, copy this file into the new folder too.
 - **It is a study aid, not a school.** The lessons have not been reviewed by a certified teacher. Sit with younger
   children for the first few sessions, and tell us if you spot a mistake.
+
+## How it was made
+
+Word Quest was made by its author working with [Claude Code](https://claude.com/claude-code), an AI coding agent:
+the lessons, the setup program, the tests and this guide. What was checked, and what was not:
+
+- **Automatic checks.** `test_game.py`, `test_starter.py` and `validate_content.py` check the game's rules, the
+  setup program and every lesson file. They run in seconds; see [DEVELOPERS.md](DEVELOPERS.md).
+- **A first-time parent's walkthrough.** An AI reviewer that had never seen the project followed this guide from a
+  fresh download on Windows 11, as a parent would. The ten problems it hit were fixed.
+- **The lesson sentences.** All 670 Fill the Blank sentences were rewritten and then re-read by a separate AI reader;
+  the record is in [docs/content-pass/](docs/content-pass/README.md).
+- **Not checked.** No certified teacher has reviewed the lessons. This public version has not been run on
+  Windows 10 or on a PC without Microsoft's Visual C++ runtime, and its read-aloud check was tested with
+  computer-made speech, not with a child at a microphone. If something is wrong, please open an issue.
 
 ## Credits and licences
 
