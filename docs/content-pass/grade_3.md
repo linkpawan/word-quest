@@ -1,6 +1,6 @@
 # Grade 3: Fill the Blank content pass
 
-Grade 3 has 120 Fill the Blank questions (40 words, 3 quiz sentences each). 80 were changed; 40 were checked and left as they were.
+Grade 3 has 120 Fill the Blank questions (40 words, 3 quiz sentences each). As the lesson file stands now, 89 of them differ from the original on the branch `main` and 31 are as they were. This list has three parts, in the order the work was done: the first round below (80 changed), the [Second round](#second-round) (19 changed, 7 of them for the first time), and the [Corrections](#corrections) at the end, which rewrote 79 sentences to make them shorter and to fix the faults the second independent reader still reported. Where the parts disagree, Corrections is current: most of the 'New question' wording in the first two tables is no longer in the lesson file.
 
 ## How the game makes these questions
 
@@ -166,3 +166,199 @@ An independent reader went through the Fill the Blank questions after the first 
 - The changes were applied by a script that replaces each old sentence in place and stops unless it is found exactly once, the new one holds the keyed word exactly once, every word still has four different sentences, and nothing else in the file differs.
 - `python validate_content.py`: OK, 8 files valid.
 - `python check_blanks.py`: Grade 3 has 1 of 120 questions to review first ('Glance at your work before you hand it in.', unchanged) and 114 with rivals. As said above, this script judges by sentence length, not meaning.
+
+## Corrections
+
+A third pass, made after the summary in [README.md](README.md) named three problems with the first two rounds: they changed things outside the quiz sentences, their sentences were much longer than the originals, and the second independent reader still found questions where a second option could be defended. Like the rounds above, this pass was done by an AI editor (Claude) working from written instructions. No teacher has reviewed it, and the questions were not played in the running game. "Original" below means the lesson file on the branch `main`. "Before" means the file as the second round left it.
+
+Where this section disagrees with anything above it, this section is current.
+
+### Restored
+
+- **The word card for `glance`** is back to the original, 'Take a quick glance at the clock.' The second round had changed it to 'Glance at the clock to check the time.' (fault 16). A word card is not a quiz sentence, and the original is not wrong: it is correct English and it shows what the word means. It does use glance as a naming word under a meaning written for a doing word ('to look at something quickly'), which is what the first reader pointed out. Whether that matters is for the owner to decide. The second round's sentence is the ready fix if it is wanted.
+- Nothing else needed restoring. A script compared everything in the lesson file except the 120 quiz sentences with the original: the 40 words, their meanings, their kinds, the 40 word cards and every other unit are identical.
+
+### Sentence length
+
+Words in a quiz sentence, counted as the README counts them (split on spaces):
+
+| | Average | Longest | Sentences over 15 words |
+|---|---|---|---|
+| Original | 10.40 | 15 | 0 |
+| Before this pass | 15.43 | 28 | 59 |
+| Now | 11.97 | 14 | 0 |
+
+Both limits set for this pass hold. No sentence is longer than the original longest (15), and the average is within two words of the original average (it is 1.57 above it). 79 quiz sentences were changed: 78 became shorter, and one original sentence became one word longer to fix a reader's fault (`exhausted`, 12 to 13).
+
+The wrong options are still drawn by the game, so they could not be chosen here, and the sentence is still the only thing that can rule a second answer out. The first two rounds made room for the clue by adding a clause. Here the clue is carried by the shape of the sentence: 'so _____ that', 'too _____ to', 'as _____ as', 'brave but _____', a result after 'so' or 'because', or the near word named in the sentence (den beside burrow, explain beside solve, fact beside opinion).
+
+Ten sentences written in the first two rounds were short enough already and were left as they were:
+
+- `enormous`: Our snowman was _____, so we needed a ladder to put on its hat. (14)
+- `cautious`: To stay safe, Lena was _____ on the icy steps and held the railing. (14)
+- `gather`: Please _____ close together on the carpet for story time. (10)
+- `ancient`: Dinosaur bones are _____, far older than any tree or building on Earth. (13)
+- `swift`: As _____ as an arrow, the cat jumped and caught the toy mouse. (13)
+- `protect`: Mother geese _____ their goslings from foxes by hissing loudly. (10)
+- `explain`: Omar had to _____ to his mom why his boots were full of mud. (14)
+- `explain`: The park ranger will _____ to our class why beavers build dams. (12)
+- `clue`: The detective found a _____ beside the door: a button from a red coat. (14)
+- `shallow`: The stream was _____, so the water only came up to our ankles. (13)
+
+### What the second reader still reported
+
+The README lists 13 points for Grade 3. Nine are fixed and four are left. None of the four that are left is about a second answer.
+
+| Reader's point | Answer | Result |
+|---|---|---|
+| solve also fits (moderate) | discover | Fixed. 'Do not tell me! I want to keep reading and _____ the ending myself.' The blank has 'the ending' as its object, as the reader suggested. |
+| delighted also fits (moderate) | exhausted | Fixed. 'I was too _____ after my swimming lesson to stay awake for supper.' This was an original sentence that neither round had touched. |
+| reason also fits (moderate to weak) | clue | Fixed. 'The story never says Mia is sad, but her tears are a _____.' Tears are not a reason for being sad. |
+| describe and explain also fit (weak) | recall | Fixed with the reader's own wording: 'Can you _____ where you last saw your mittens, or have you forgotten?' |
+| explain also fits (weak) | solve | Fixed. 'The detective will _____ the mystery and then explain how she did it.' The sentence uses explain for the telling, so the blank is the finding out. |
+| notice and discover also fit (weak) | describe | Fixed. 'Use your words to _____ this apple: how does it look, smell and taste?' An original sentence. It also no longer says five senses and names three. |
+| swift also fits (weak) | steep | Fixed. 'That hill is too _____ for sledding because it drops almost straight down.' The clue describes the hill, not the sleds, as the reader suggested. |
+| cautious also fits (weak) | curious | Fixed. 'I was too _____ about the tapping at my window to feel scared.' |
+| Fact: squirrels do not put nuts in one hiding spot | gather | Fixed. 'We _____ acorns from all over the yard into one pail.' |
+| The meaning shown does not match: a snowman melts slowly, and gather is used as 'come together' (3 sentences) | vanish, gather | Left. The snowman sentence is an original, and the 'come together' sense of gather is in the two original sentences too ('Please gather around the carpet for story time.' and 'Dark clouds began to gather over the lake before the rain.'). The pass did not bring it in. A fix means either dropping those scenes or widening the two meanings on the word cards, and meanings were outside this pass. |
+| The blank is the first word, so the options show without a capital (2 sentences) | glance, sturdy | Left. Both are original sentences that no round touched. The remark that 'Glance at your work before you hand it in.' tells a child a quick look is enough also stands. |
+| All three sentences have the frame '_____ to [someone] why', and none shows 'how' | explain | Left. One of the three was shortened and keeps the frame. 'How' was tried and dropped: 'describe how beavers build dams' is good English, so a 'how' sentence lets describe in. |
+| 'trash' leans American | sort | Left. An original sentence that no round touched. The reader's wording is ready if it is wanted: 'We _____ our waste into recycling, compost and garbage.' |
+
+### Every sentence changed in this pass
+
+"Before" is the wording the second round left. '(original sentence)' marks the two that neither round had changed. "Words" is the length before and now.
+
+#### Word Explorer: Part 1
+
+| Answer | Before | Now | Words | Why |
+|---|---|---|---|---|
+| curious (adjective) | I was so _____ about the strange tapping on my window that I got up to find out what it was. | I was too _____ about the tapping at my window to feel scared. | 21 to 13 | Reader fault (cautious). 'Too _____ to feel scared' shuts out cautious and timid, which the old ending did not. |
+| curious (adjective) | The raccoon was _____ about what was inside our tent, so it walked right in to look. | The raccoon was _____ about our tent and walked right in to look. | 17 to 13 | Shorter. 'Walked right in' still keeps cautious and timid out. |
+| enormous (adjective) | After the storm, the puddle was so _____ that it covered half the schoolyard. | The puddle was so _____ that it covered half the schoolyard. | 14 to 11 | Shorter: the opening phrase was not a clue. |
+| fragile (adjective) | The thin paper map was as _____ as a dry leaf, and it tore when Ben unfolded it too fast. | The map was as _____ as a dry leaf and tore easily. | 20 to 12 | Shorter. 'As _____ as a dry leaf' still shuts out ancient and enormous. |
+| fragile (adjective) | Grandma's new teacups are _____, so we wrapped each one in soft paper to keep it from cracking. | Grandma's new teacups are _____, so we wrapped each one in soft paper. | 18 to 13 | Shorter. 'New' still keeps ancient out; the wrapping is the clue. |
+| cautious (adjective) | Mom is _____ in the kitchen and always uses oven mitts so she does not get burned. | Mom is _____ in the kitchen, so she always uses oven mitts. | 17 to 12 | Shorter. 'So' makes the oven mitts the result of the word, which keeps swift and gentle out. |
+| cautious (adjective) | Ahmed is not afraid on his bike, but he is _____: he always wears a helmet and looks both ways at every corner. | Ahmed is brave but _____, so he looks both ways before he crosses. | 23 to 13 | Was 23 words. 'Brave but' keeps timid out, as 'not afraid' did, and looking both ways is care about safety. |
+| generous (adjective) | It was _____ of Noah to give half of his new markers to his little sister. | It was _____ of Noah to give his sister half of his markers. | 16 to 13 | Shorter, same frame. |
+| generous (adjective) | Everyone called the family _____ because they gave warm coats to anyone who needed one. | People call that family _____ because they give away warm coats. | 15 to 11 | Shorter. The giving is still the reason for the word. |
+| generous (adjective) | Thank you for being so _____ and sharing your birthday cake with all of us! | You shared your birthday cake with us. How _____ of you! | 15 to 11 | Shorter. 'Thank you for being so gentle' could be defended; 'how _____ of you' after sharing cannot. |
+| vanish (verb) | One moment the rabbit was there, and the next it seemed to _____ into the tall grass. | The rabbit ran so fast that it seemed to _____ into the tall grass. | 17 to 14 | Shorter. A rabbit running fast does not 'glance into' the grass. |
+| gather (verb) | Squirrels _____ nuts from many trees into one hiding spot for the winter. | We _____ acorns from all over the yard into one pail. | 13 to 11 | Reader fault (fact): squirrels here bury each nut in a different spot. Children with one pail are true, and 'into one pail' keeps scatter and sort out. |
+| gather (verb) | Dark clouds began to _____ over the lake and joined into one big grey blanket before the rain. | Dark clouds began to _____ into one big grey blanket over the lake. | 18 to 13 | Shorter. 'Into one big grey blanket' still keeps scatter and vanish out. |
+| ancient (adjective) | That oak tree is not just old, it is _____: it began to grow hundreds of years ago. | We call that oak tree _____ because it is hundreds of years old. | 18 to 13 | Shorter. Its age is given as the reason for the word, so enormous and sturdy do not fit. |
+| ancient (adjective) | Because the pyramids in Egypt are _____, no one alive today saw them being built. | Because the pyramids are _____, no one alive saw them being built. | 15 to 12 | Shorter, same clue. |
+
+#### Word Explorer: Part 2
+
+| Answer | Before | Now | Words | Why |
+|---|---|---|---|---|
+| delighted (adjective) | The team was _____ to win the final game, and nobody could stop smiling. | The team was so _____ to win that nobody could stop smiling. | 14 to 12 | Shorter. Smiling still keeps exhausted out. |
+| delighted (adjective) | Mrs. Park was _____ when she saw the flowers the class had planted, and she clapped her hands with joy. | Mrs. Park was so _____ with our flowers that she clapped for joy. | 20 to 13 | Shorter, same clue. |
+| delighted (adjective) | When I came home from school, the puppy was so _____ that it ran in happy circles, and its tail would not stop wagging. | My puppy was so _____ to see me that it ran in circles. | 24 to 13 | Shorter, same clue. |
+| exhausted (adjective) | The puppy was so _____ from playing all day that it fell asleep in its food bowl. | The puppy was so _____ that it fell asleep in its food bowl. | 17 to 13 | Shorter, same clue. |
+| exhausted (adjective) | I was _____ after my swimming lesson and went to bed early. (original sentence) | I was too _____ after my swimming lesson to stay awake for supper. | 12 to 13 | Reader fault (delighted). This was the original sentence, 'and went to bed early', which delighted fits. 'Too _____ to stay awake' fits only a tired child. |
+| exhausted (adjective) | The players felt so _____ at the end of the long tournament that they could hardly walk to the bus. | After the long tournament, the players were so _____ that they could hardly walk. | 20 to 14 | Shorter, same clue. |
+| discover (verb) | Scientists dug for many years to _____ where the dinosaurs had laid their eggs. | Scientists dug for years to _____ where dinosaurs laid their eggs. | 14 to 11 | Shorter, same clue. |
+| discover (verb) | I asked everyone in my class, but I could not _____ who had left the note on my desk. | I asked everyone, but I could not _____ who left the note. | 19 to 12 | Shorter, same clue. |
+| discover (verb) | Please do not tell me how the story ends. I want to keep reading and _____ it for myself. | Do not tell me! I want to keep reading and _____ the ending myself. | 19 to 14 | Reader fault (solve). The blank now has 'the ending' as its object, as the reader suggested: an ending is found out, not solved. |
+| gentle (adjective) | A _____ breeze barely moved the leaves, and it was too soft to fly our kite. | A _____ breeze barely moved the leaves on the trees. | 16 to 10 | Shorter: the original sentence with one word added. 'Barely' keeps swift out. |
+| gentle (adjective) | Grandma gave me a hug that was soft and _____, not a tight squeeze. | Grandma's hug was soft and _____, not a tight squeeze. | 14 to 10 | Shorter, same clue. |
+| swift (adjective) | The river was so _____ that it carried the leaf out of sight in seconds. | The river was so _____ that it carried the leaf away in seconds. | 15 to 13 | Shorter, same clue. |
+| swift (adjective) | Priya's pass was too _____ for the other team to stop, and her teammate scored. | Priya's pass was too _____ for the other team to stop. | 15 to 11 | Shorter, same clue. |
+| timid (adjective) | On the first day of school, Leo felt so _____ that his cheeks went red and he stared at his shoes when the teacher asked his name. | Leo blushed and felt too _____ to say hello to his new teacher. | 27 to 13 | Was 27 words. Blushing is shyness, not care about safety and not tiredness. |
+| timid (adjective) | Sam scraped his knee, but he was too _____ to tell his kind teacher, so he asked his best friend to tell her for him. | Sam knew the answer but felt too _____ to speak up in class. | 25 to 13 | Was 25 words. He knows the answer, so nothing calls for care; speaking up in class is what a shy child finds hard. |
+| timid (adjective) | Ava is not cautious at all and climbs every tree, but she is _____ in front of people, and her voice shakes when she reads to the class. | Ava's voice shook because she felt _____ reading to the whole class. | 28 to 12 | Was 28 words. The blank still describes Ava, not her voice, and a shaking voice in front of the class is nervousness. |
+
+#### Thinking and Reading Words
+
+| Answer | Before | Now | Words | Why |
+|---|---|---|---|---|
+| compare (verb) | At the store, Dad likes to _____ the prices of two brands to see which one costs less. | Dad likes to _____ two brands to see which costs less. | 18 to 11 | Shorter, same clue. |
+| compare (verb) | We do not need to measure you. Stand back to back so we can _____ your height with your brother's. | Put the ruler away. Stand back to back to _____ your heights. | 20 to 12 | Shorter. 'Put the ruler away' keeps measure out, as 'We do not need to measure you' did. |
+| compare (verb) | In science, we _____ ice in the sun with ice in the shade to see which melts faster. | In science, we _____ ice in the sun with ice in the shade. | 18 to 13 | Shorter. Setting one thing 'with' another is still only compare. |
+| describe (verb) | Use your five senses to _____ the apple: how does it look, smell and taste? (original sentence) | Use your words to _____ this apple: how does it look, smell and taste? | 15 to 14 | Reader fault (notice, discover). This was the original sentence, 'Use your five senses', which is about taking things in. 'Use your words' is about telling. It also no longer says five senses and names three. |
+| describe (verb) | Mia had to _____ her lost backpack to the helper, so she told him its colour, its size and its shape. | Mia used the words blue, small and striped to _____ her lost backpack. | 21 to 13 | Shorter. Using words for what it is like is describing; recall and explain do not fit. |
+| describe (verb) | In your story, _____ the dragon so the reader can picture its scales, its wings and its tail. | In your story, _____ the dragon so the reader can picture it. | 18 to 12 | Shorter, same clue. |
+| explain (verb) | My big sister had to _____ to me why I lost a turn in the board game. | My sister had to _____ to me why I lost a turn. | 17 to 12 | Shorter, same frame. |
+| notice (verb) | The recess bell was ringing loudly, but I was so busy reading that I did not _____ it at all. | I was so busy reading that I did not _____ the bell ring. | 20 to 13 | Shorter. 'Notice the bell ring' cannot be recall or discover. |
+| notice (verb) | Mom got her hair cut short, but Dad walked in and did not even _____ her new haircut. | Dad walked past Mom and did not even _____ her new haircut. | 18 to 12 | Shorter, same clue. |
+| notice (verb) | Did you _____ Ms. Lee wink at us when she said there would be a surprise? | Did you _____ our teacher wink at us just now? | 16 to 10 | Shorter. 'Just now' keeps recall out. |
+| solve (verb) | I am stuck on this tricky riddle. Can you _____ it and find the answer before lunch? | Our team was the first to _____ the riddle and shout out the answer. | 17 to 14 | Shorter. 'I am stuck. Can you explain it?' was natural English; a race to the answer is only solve. |
+| solve (verb) | The friends both wanted the swing, so they talked calmly to _____ the problem by taking turns. | Both friends wanted the swing. Taking turns helped them _____ the problem. | 17 to 12 | Shorter, same clue. |
+| solve (verb) | Detectives in stories follow clues to _____ a mystery and find out who did it. | The detective will _____ the mystery and then explain how she did it. | 15 to 13 | Reader fault (explain). The sentence now uses explain itself for the telling afterwards, so the blank can only be the finding out. |
+| measure (verb) | We use a cup to _____ the flour so the bread gets just the right amount. | We use a cup to _____ the right amount of flour. | 16 to 11 | Shorter, same clue. |
+| measure (verb) | The nurse will _____ your height in centimetres and write the number on your chart. | The nurse will _____ your height in centimetres and write it down. | 15 to 12 | Shorter, same clue. |
+| measure (verb) | We used a metre stick to _____ the snowbank, and it was 80 centimetres deep. | We used a metre stick to _____ the snowbank. It was one metre deep. | 15 to 14 | Still gives a result, which is what shows measuring. The figure '80' is gone: the dictation check counted 'eighty' as a missed word. |
+| sort (verb) | The clean socks were all in one big pile, so Mom asked me to _____ them: white socks here, striped socks there. | The socks were in one pile until I could _____ them into pairs. | 22 to 13 | Was 22 words. The socks start in one pile, so gather does not fit. |
+| sort (verb) | In science, we first gather pictures of animals, and then we _____ the pictures into groups, like birds and mammals. | The animal cards are mixed up. Please _____ them into birds and mammals. | 20 to 13 | Was 20 words. 'Mixed up' is the clue, in place of the gather clause. |
+| recall (verb) | I can still _____ that it snowed on my last birthday, even though it was a year ago. | It was a year ago, but I still _____ my snowy birthday. | 18 to 12 | Shorter, same clue. |
+| recall (verb) | Grandma closed her eyes and tried to _____ the name of the horse she rode as a girl. | Grandma closed her eyes and tried to _____ the name of her first horse. | 18 to 14 | Shorter, same clue. |
+| recall (verb) | Think back to this morning and try to _____ where you last saw your mittens. | Can you _____ where you last saw your mittens, or have you forgotten? | 15 to 13 | Reader fault (describe, explain). The reader's own fix: 'or have you forgotten' makes it about memory. |
+| clue (noun) | A slammed door in a story is not proof, but it is a _____ that the character may be angry. | The story never says Mia is sad, but her tears are a _____. | 20 to 13 | Reader fault (reason). A slammed door could be called a reason. Tears are not a reason for being sad; they are a sign the reader uses. |
+| clue (noun) | The last _____ in the treasure hunt was a note that said, 'Look under the old maple tree.' | The last _____ in the treasure hunt said to look under the maple tree. | 18 to 14 | Shorter. The quoted words are gone: the dictation check reads a quotation mark as part of the word, so a perfect answer lost marks. |
+| reason (noun) | Give a _____ for your answer. Start your sentence with the word 'because'. | Why do you think so? Give a _____ for your answer. | 13 to 11 | Shorter. 'Why' asks for a reason. The quoted word 'because' is gone, for the same reason as the treasure hunt sentence. |
+| fact (noun) | Our teacher asked us to find one _____ about owls that we could check in a book. | We each found one _____ about owls and checked it in a book. | 17 to 13 | Shorter, same clue. |
+| opinion (noun) | Everyone on the team had a different _____ about the new jerseys: some loved them and some did not. | I love our new jerseys, but my teammates have a different _____. | 19 to 12 | Shorter. What someone loves is what they think and feel. |
+| opinion (noun) | It is my _____, not a fact, that hockey is the best sport. I cannot prove it, but I can give reasons for it. | It is my _____, not a fact, that hockey is the best sport. | 24 to 13 | Was 24 words in two sentences. The first half already decides it. |
+
+#### Nature and Our World
+
+| Answer | Before | Now | Words | Why |
+|---|---|---|---|---|
+| den (noun) | A mother bear sleeps all winter in her _____, a cave in the side of a hill. | The mother bear's _____ is a cave where she sleeps all winter. | 17 to 12 | Shorter. A cave is not dug, so it is not a burrow. |
+| den (noun) | The coyote made its _____ in a hollow log, so it did not have to dig at all. | The coyote did not dig. It made its _____ inside a hollow log. | 18 to 13 | Shorter, same clue. |
+| den (noun) | A rabbit digs a burrow, but a wolf's _____ can be a small cave between the rocks. | A rabbit digs a burrow, but a wolf's _____ can be a cave. | 17 to 13 | Shorter, same clue. |
+| journey (noun) | In the story, the hero's _____ took a whole year and led her over three mountains. | The hero's _____ took a whole year and led her over three mountains. | 16 to 13 | Shorter, same clue. |
+| harvest (noun) | After all the corn was picked, we celebrated the _____ with a big family dinner. | When the corn was picked, we celebrated the _____ with a big dinner. | 15 to 13 | Shorter, same clue. |
+| hibernate (verb) | Some frogs _____ in the mud at the bottom of a pond all winter and wake up in spring. | Some frogs _____ in the mud all winter and wake up in spring. | 19 to 13 | Shorter, same clue. |
+| hibernate (verb) | Bears eat lots of food in the fall because they do not eat while they _____ all winter. | Bears eat lots of food in the fall before they _____ all winter. | 18 to 13 | Shorter: the original sentence with 'all winter' added, which keeps vanish out. |
+| hibernate (verb) | My little brother says he wants to _____ like a bear under his blanket until summer! | My brother wants to _____ like a bear under his blanket until summer! | 16 to 13 | Shorter, same clue. |
+| burrow (noun) | The groundhog's den is a _____: two long tunnels that it dug under our backyard. | The groundhog's den is a _____ that it dug under our backyard. | 15 to 12 | Shorter, same clue. |
+| burrow (noun) | A bear's den can be a cave, but a _____ is always a tunnel dug in the ground. | A den can be a cave, but a _____ is always dug underground. | 18 to 13 | Shorter, same clue. |
+| burrow (noun) | A den that an animal digs for itself is called a _____. The chipmunk dug one as long as our car. | A den that an animal digs for itself is called a _____. | 21 to 12 | Shorter: the second sentence was not needed. |
+| steep (adjective) | The stairs to the attic are so _____ that climbing them feels like climbing a ladder. | The attic stairs are so _____ that they feel like a ladder. | 16 to 12 | Shorter, same clue. |
+| steep (adjective) | Our trail was flat at first, but then it became _____ and went almost straight up the mountain. | The trail started flat, but it became _____ and hard to climb. | 18 to 12 | Shorter. Still the opposite of flat. |
+| steep (adjective) | That sledding hill is too _____ for little kids: the sleds go almost straight down. | That hill is too _____ for sledding because it drops almost straight down. | 15 to 13 | Reader fault (swift). The clue now describes the hill, not the sleds, as the reader suggested. |
+| sturdy (adjective) | The table is so _____ that it does not wobble, even when Dad stands on it. | The table is so _____ that it never wobbles when Dad stands on it. | 16 to 14 | Shorter, same clue. |
+| sturdy (adjective) | The branch looked thin, but it was _____ enough to hold up the tire swing and two kids. | The branch looked thin, but it was _____ enough to hold the tire swing. | 18 to 14 | Shorter, same clue. |
+| scatter (verb) | We _____ the seeds all over the soil with a toss of the hand, and then we water them. | We _____ the seeds all over the soil and then water them. | 19 to 12 | Shorter: the original sentence with 'on' changed to 'all over'. |
+| scatter (verb) | When a dog runs at them, the pigeons _____ in all directions like leaves in the wind and land on roofs all around the park. | When the dog barks, the pigeons _____ to roofs all around the park. | 25 to 13 | Was 25 words. Birds that land on roofs all around have not vanished, and 'glance to roofs' is not English. |
+| scatter (verb) | Please don't _____ your toys all over the floor. Keep them together in the toy box. | Keep your toys together. Please don't _____ them all over the floor. | 16 to 12 | Shorter, same clue. |
+| shallow (adjective) | Pour the paint into a _____ dish, not a deep one, so your brush can reach it. | Pour the paint into a _____ dish, not a deep one. | 17 to 11 | Shorter. Still the opposite of deep. |
+| shallow (adjective) | Ducks find food in the _____ water near the shore, where their beaks can reach the bottom. | Ducks find food in _____ water, where their beaks can reach the bottom. | 17 to 13 | Shorter, same clue. |
+
+### Also found: three sentences the dictation check could not mark fairly
+
+The game also uses every one of these sentences in Write What You Hear and Say It Out Loud. `read_score` in `server.py` compares the child's words with the sentence. It reads a quotation mark as part of the word, and it knows figures only up to 12. Three sentences from the first two rounds therefore took marks from a perfect answer (89 to 93 out of 100, with a word shown as missed): the one with the figure '80' (`measure`), and the two with quoted words (`clue`, 'Look under the old maple tree.', and `reason`, 'because'). All three were rewritten above. A script now checks that no quiz sentence holds a figure or a quotation mark.
+
+### What this changes in the notes above
+
+- Counts. 89 of the 120 questions now differ from the original and 31 are as they were. It was 87 and 33 before this pass, which changed two more original sentences (`exhausted` and `describe`, both on the reader's list).
+- The wording in the 'New question' columns of the two tables above is no longer in the lesson file, except for the ten sentences listed under Sentence length.
+- How the game makes these questions says that the word card sentences are unchanged. That is true again: fault 16 in the second round is undone.
+- timid and cautious. The timid sentences no longer name cautious. They rest on blushing, on speaking up in class and on a voice that shakes in front of the class. The cautious sentence for Ahmed says 'brave but', where it said 'not afraid'.
+- 'The new sentences are longer than the old ones: the longest are 28 and 27 words' (Still open, second round) no longer holds. The longest is 14.
+
+### Still open
+
+- **No independent reader has read the sentences of this pass.** The editor read each one against every other Grade 3 word of its kind (13 other adjectives, 15 other verbs, 9 other nouns). That is the same check the first two rounds made on their own work, and a separate reader found faults after each of them.
+- The closest calls in this pass, to read first: 'Sam knew the answer but felt too _____ to speak up in class.' (timid; cautious or exhausted), 'I asked everyone, but I could not _____ who left the note.' (discover; recall), 'We use a cup to _____ the right amount of flour.' (measure; gather), 'The raccoon was _____ about our tent and walked right in to look.' (curious; delighted).
+- The four reader's points marked Left in the table above.
+- den and burrow, as before. The three burrow questions still name a den and ask for the word that is left, and the overlap in Meaning Match is untouched. 'A den that an animal digs for itself is called a _____.' also states the meaning that Meaning Match asks for.
+- The average is still 1.57 words above the original. Going back to the original lengths needs what the README lists under "What rewording cannot fix": stored wrong options, or pairs that are never offered together. Both are changes to `server.py`.
+- Facts come from general knowledge and were not looked up: a coyote's den in a hollow log, a wolf's den in a cave, frogs that spend the winter in mud, ducks that feed where their beaks reach the bottom. All four came from the first round.
+
+### Checks for this pass
+
+- The changes were applied by a script that replaces each sentence in place and stops unless the old sentence is found exactly once. A second script then checked that everything outside the quiz sentences is identical to the original, that each quiz sentence holds its word exactly once, that none holds a figure or a quotation mark, and that no rewritten sentence has 'an' before the blank or the blank as its first word. The file keeps its line endings: 80 lines differ from the second round (79 quiz sentences and the word card) and 89 from the original.
+- Length, by the same script: original 120 sentences, average 10.40, longest 15; before 15.43 and 28; now 11.97 and 14. To see the current figures, run this from the project folder. It prints `120 11.97 14`:
+
+  ```
+  python -c "import json;g=json.load(open('curriculum/grade_3.json',encoding='utf-8'));L=[len(s.split()) for u in g['units'] for w in u.get('words',[]) for s in w[2][1:]];print(len(L),round(sum(L)/len(L),2),max(L))"
+  ```
+
+- `python validate_content.py`: OK, 8 files valid.
+- `python check_blanks.py`: Grade 3 has 1 of 120 questions to review first ('Glance at your work before you hand it in.', an original sentence) and 114 with rivals, the same as before this pass.
+- `python test_game.py`: all checks passed (8 grade files). The voice test was skipped because no local voice is installed.
+- The other grades were being corrected at the same time, so the two results that cover all 8 files are as of this run.

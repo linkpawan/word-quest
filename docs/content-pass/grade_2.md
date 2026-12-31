@@ -1,6 +1,6 @@
 # Grade 2 Fill the Blank content pass
 
-Grade 2 has 126 Fill the Blank questions (42 words, 3 quiz sentences each). 99 were changed; the other 27 were read against every word of the same kind in the grade and left as they were.
+Grade 2 has 126 Fill the Blank questions (42 words, 3 quiz sentences each). 103 of them differ from the sentences on `main` and 23 are as they were. This list records three rounds in order: the first pass (99 changed), the second round (25 changed, 4 of them for the first time), and the Corrections at the end, which rewrote 86 of the 103 to bring them back to a length a Grade 2 child can say aloud and write from dictation. Where the sections disagree, the Corrections section is current.
 
 ## How these questions are made (read this first)
 
@@ -229,3 +229,211 @@ An independent reader went through the Fill the Blank questions after the first 
 - cozy (bed): "my warm bed is so fuzzy that I never want to get up" is a weak rival that this wording does not fully remove. A bed is not covered with hair, and "cold mornings" against "warm bed" points to cozy, but a child thinking of a fuzzy blanket could argue it.
 - muddy (socks): the child still has to reason that brown means dirt, not water. Soggy socks are not brown, so the key is the only sound answer, but it is the closest call left in the grade.
 - As in the first round, "fits" was judged by reading each new sentence against every other word of the same kind. Nothing was play-tested with children or in the running game.
+
+## Corrections
+
+A third round, done like the first two by an AI editor working from written instructions. No teacher has reviewed it, and nothing was tried with children or played in the running game.
+
+The first two rounds left three problems, set out in [README.md](README.md): some things were changed that nobody asked to have changed, the sentences grew much longer, and the second reader still found questions where another option can be defended. This section records what was done about each in Grade 2. It is the current state: where it disagrees with anything above, this section is right.
+
+### 1. Was anything changed that should not have been?
+
+No, not in Grade 2. The lesson file was compared with `main` value by value. 103 values differ, and every one is a quiz sentence (the second, third or fourth example sentence of a word). The 42 words, their meanings, their kinds, the word-card sentences, the order of words and lessons, and every other question, explanation, passage and writing task are the same as on `main`. Nothing needed restoring.
+
+### 2. Sentence length
+
+The same sentences are read aloud in Say It Out Loud and typed from hearing in Write What You Hear. The limits for this round were taken from the sentences on `main`: no sentence longer than the longest one there, and an average within two words of the average there. Words are counted by splitting the sentence at spaces.
+
+| | Average | Longest | Shortest | Over 14 words |
+|---|---|---|---|---|
+| On `main` | 8.94 | 14 | 5 | 0 |
+| After the second round | 13.23 | 17 | 8 | 49 |
+| Now | 10.60 | 14 | 8 | 0 |
+
+Both limits hold: the longest is 14 (the limit is 14) and the average is 1.66 words above `main` (the limit is 2). 122 of the 126 sentences are 12 words or fewer. Three have 13 words and one has 14: the stomp sentence, which had 14 words on `main` too.
+
+| Lesson | Average on `main` | After the second round | Now |
+|---|---|---|---|
+| Same and Opposite | 9.67 | 12.12 | 10.38 |
+| Around My Neighbourhood | 8.71 | 13.75 | 10.92 |
+| Action Words | 9.28 | 12.82 | 10.54 |
+| Touch, Taste and Weather Words | 8.31 | 14.00 | 10.62 |
+
+86 sentences were rewritten. 85 are shorter than they were, and one is a word longer (gloomy, in part 3). The other 40 were left: the 23 that are still as on `main`, and 17 from the earlier rounds that were already short and sound.
+
+The game still draws the wrong options by chance from every word of the same kind in the grade, and this file cannot choose them, so a short sentence still has to shut out all 26 other adjectives or all 14 other verbs. The words were saved in four ways:
+
+- **One clue, not two.** Many sentences carried a clue and then a second one ("so prickly that it poked my finger when I picked it up"). The one that decides is kept.
+- **No scene-setting.** "On the walk home from school", "in the story" and "on game nights" told the child nothing about the missing word.
+- **No card meaning spelled out.** Some sentences held the word's meaning nearly word for word ("with little flashes of light", "wash off the wet dirt", "thin ice on every puddle"). That gave the answer away in Meaning Match as well as costing words.
+- **The contrast does the work.** "One stone felt bumpy, but the other felt smooth." and "Ali is quiet in class but very loud at recess." need nothing more.
+
+### 3. What the second reader still reported
+
+The reader's six points are in [README.md](README.md). The reader's own wordings for the first four are 15 to 17 words, over the limit, so shorter sentences on the same idea were written.
+
+| Reader's point | Decision | Sentence now |
+|---|---|---|
+| smooth, clear fault: "smooth and flat like glass" lets sparkling in | Fixed | One stone felt bumpy, but the other felt smooth. |
+| rocky, minor: the result was a sound (hooves clicking), so quiet fits | Fixed | The path was so rocky that stones rolled under our feet. |
+| friendly, minor: "never growls" is about noise, so quiet fits | Fixed | Our puppy is friendly to everyone and lets them pet it. |
+| muddy, minor: "in the rain" invites soggy | Fixed | My white socks were so muddy that they looked dark brown. |
+| gloomy, lesson fit (no other word fits): two of the three questions are about feelings and none is about weather | Fixed in one sentence | Dark clouds made the afternoon so gloomy that we needed a lamp. |
+| sparkling, wording (no other word fits): "I cleaned my room until the window was sparkling." | Left | Unchanged |
+
+- **gloomy.** The three questions are now one for weather (this one), one for a place (the basement) and one for a feeling (Liam). The sentence on `main` was about weather too ("A sunny song can cheer up a gloomy day."); the first round turned it into a feeling.
+- **sparkling.** The sentence is the one on `main`, and no other word fits it. This round changed original sentences only where a second answer can be defended, so it stays. The reader's wording is there for the owner to take: "I wiped the dirty window until it was sparkling in the sun."
+
+### Every sentence changed in this round
+
+"Words" gives the length on `main`, after the second round, and now. Each new sentence was read against every other word of its kind in the grade.
+
+#### Same and Opposite (12 changed)
+
+| Word | Before this correction | Now | Words: `main`, before, now | Note |
+|---|---|---|---|---|
+| huge | A blue whale is so huge that it is longer than two school buses. | A blue whale is huge, longer than two school buses. | 12, 14, 10 | Trimmed; the clue is the same. |
+| huge | We built a snow fort so huge that the whole class fit inside. | Our snow fort was so huge that the class fit inside. | 9, 13, 11 | Trimmed; the clue is the same. |
+| huge | Dad's pot of soup was huge, much too big for our family to finish. | The pot of soup was huge, too big to finish. | 11, 14, 10 | Trimmed; the clue is the same. |
+| tiny | The seed was so tiny that I could hardly see it in my hand. | The seed was tiny, smaller than a grain of rice. | 9, 14, 10 | New clue. "could hardly see it" let muddy or sandy be argued; "smaller than a grain of rice" takes only a size word. |
+| tiny | I wrote in tiny letters so my whole name would fit in the small box. | I wrote in tiny letters to fit my name in the box. | 13, 15, 12 | Trimmed; the clue is the same. |
+| quick | Zara is a quick runner, so she won the race at recess. | Zara is a quick runner, so she won the race. | 8, 12, 10 | Trimmed; the clue is the same. |
+| shout | When our team scores, fans shout the players' names so loudly that my ears hurt. | Fans shout our team's name so loudly that my ears hurt. | 10, 15, 11 | Trimmed. You cannot stomp or giggle a name, and "so loudly" rules out whisper. |
+| noisy | Loud music made our neighbours' party so noisy that I had to cover my ears. | Loud music made the party so noisy that I covered my ears. | 9, 15, 12 | Trimmed; "Loud music" is kept. |
+| noisy | The washing machine is so noisy when it spins that we cannot hear the TV. | The washing machine is so noisy that we cannot hear the TV. | 8, 15, 12 | Trimmed; the clue is the same. |
+| chilly | Put on a sweater if you feel chilly in the house. | Put on a sweater if you feel chilly. | 9, 11, 8 | Trimmed; the clue is the same. |
+| chilly | Even on a hot day, the lake water felt chilly and made me shiver. | Even on a hot day, the lake water felt chilly. | 10, 14, 10 | Trimmed. "Even on a hot day" calls for a cold word and rules out frosty; the shiver was not needed. |
+| chilly | It was not freezing, but my hands got chilly, so I warmed them in my pockets. | It was not freezing, but my hands still got chilly. | 9, 16, 10 | Trimmed. "not freezing, but ... still" keeps frosty out. |
+
+#### Around My Neighbourhood (20 changed)
+
+| Word | Before this correction | Now | Words: `main`, before, now | Note |
+|---|---|---|---|---|
+| leafy | One branch had no leaves at all, but the other was leafy and green. | One branch had no leaves, but the other was leafy and green. | 10, 14, 12 | Trimmed; the clue is the same. |
+| leafy | Our street is leafy all summer, but in the fall the trees are bare. | Our trees are leafy in summer but bare in winter. | 9, 14, 10 | Trimmed. Leafy against bare, summer against winter. |
+| busy | At recess, the playground gets so busy that kids line up for every swing. | The playground gets so busy that kids line up to swing. | 9, 14, 11 | Trimmed; the clue is the same. |
+| busy | At the parade, the sidewalk got so busy that I could not see past the people. | The pool got so busy that there was no room to swim. | 9, 16, 12 | New place, a pool for the parade sidewalk. "got" rules out tiny, and no room to swim is about people, not sound. |
+| busy | The hockey arena is so busy on game nights that it is hard to find a seat. | The arena got so busy that every seat was taken. | 8, 17, 10 | Trimmed. "got" rules out tiny (a small arena has few seats too). |
+| muddy | The dog's paws were so muddy that they left brown prints on the clean floor. | The dog's paws were so muddy that they left brown prints. | 7, 15, 11 | Trimmed; the clue is the same. |
+| muddy | After soccer in the rain, my white socks were so muddy that they looked brown. | My white socks were so muddy that they looked dark brown. | 10, 15, 11 | Reader's fault, fixed. "in the rain" invited soggy. The rain is gone, and "dark brown" is dirt, not water or sand. |
+| muddy | Your boots are muddy, so wash off the wet dirt before you come in. | Your boots are muddy, so wash off the dirt outside. | 8, 14, 10 | Trimmed. "wet dirt" was the card meaning word for word; "dirt" is enough. |
+| quiet | Ali is quiet in class, but he is the loudest kid at recess. | Ali is quiet in class but very loud at recess. | 12, 13, 10 | Trimmed. Quiet against loud. |
+| friendly | The bus driver is friendly to every kid and always waves hello. | The bus driver is friendly to every kid and waves hello. | 8, 12, 11 | Trimmed; the clue is the same. |
+| friendly | Our new puppy is friendly to everyone it meets and never growls. | Our puppy is friendly to everyone and lets them pet it. | 9, 12, 11 | Reader's fault, fixed. "never growls" was a clue about noise and let quiet in. Letting people pet it is about being nice, not about sound. |
+| friendly | Be friendly to the new student. Say hello and ask her to play. | Be friendly to the new student and ask her to play. | 11, 13, 11 | Trimmed to one sentence; the clue is the same. |
+| rocky | The beach was rocky, not sandy, and the hard stones hurt our bare feet. | The beach was rocky, not sandy, and the stones hurt our feet. | 7, 14, 12 | Trimmed; "not sandy" and the stones are kept. |
+| rocky | The mountain path was so rocky that the goat's hooves clicked on stone at every step. | The path was so rocky that stones rolled under our feet. | 9, 16, 11 | Reader's fault, fixed. Hooves clicking was a sound and let quiet in. Stones rolling under feet are seen and felt, not heard. |
+| rocky | The field was so rocky that the farmer's shovel hit a stone every time she dug. | The field was so rocky that my shovel kept hitting stones. | 10, 16, 11 | Trimmed; the clue is the same. |
+| sandy | My towel was so sandy that it left a little pile of sand on the car seat. | My towel was so sandy that it left sand in the car. | 10, 17, 12 | Trimmed; the clue is the same. |
+| sandy | The turtle's shell was sandy after she dug her nest on the dry beach. | The turtle's shell was sandy after she dug on the dry beach. | 7, 14, 12 | Trimmed; "dry beach" is kept, which rules out muddy, damp and soggy. |
+| sandy | My feet were so sandy after the beach that I had to brush them off. | My feet were so sandy after the beach that I brushed them off. | 8, 15, 13 | Trimmed; the clue is the same. |
+| sparkling | Fresh snow was sparkling like a million little stars in the morning sun. | Fresh snow was sparkling like little stars in the sun. | 8, 13, 10 | Trimmed; the clue is the same. |
+| sparkling | Mom's earrings were sparkling with little flashes of light as she danced at the wedding. | Mom's earrings were sparkling in the light at the wedding. | 7, 15, 10 | "with little flashes of light" was the card meaning word for word. "in the light" is enough. The dancing went, so wobbly has no support. |
+
+#### Action Words (21 changed)
+
+| Word | Before this correction | Now | Words: `main`, before, now | Note |
+|---|---|---|---|---|
+| tumble | Clowns trip on their big shoes and tumble to the ground to make us laugh. | Clowns trip on their big shoes and tumble to the ground. | 9, 15, 11 | Trimmed; the clue is the same. |
+| giggle | The funny puppet made us giggle, and our little laughs grew into big ones. | The puppet was so funny that we began to giggle. | 8, 14, 10 | New clue in fewer words: "so funny" calls for a laughing word. |
+| giggle | Try not to giggle during the play, even when you feel a laugh coming. | Try not to giggle when you feel a laugh coming. | 11, 14, 10 | Trimmed; the clue is the same. |
+| whisper | My voice was very soft, but Mom still heard me whisper goodnight to my cat. | Mom could hardly hear me whisper goodnight to my cat. | 8, 15, 10 | "could hardly hear" rules out shout. "very soft" was nearly the card meaning. |
+| toss | Dad likes to toss a pancake up in the air and catch it in the pan. | Dad can toss a pancake and catch it in the pan. | 8, 16, 11 | Trimmed; the clue is the same. |
+| toss | We toss a stick into the pond, and our dog swims out to get it. | We toss a stick for our dog to fetch. | 10, 15, 9 | Trimmed. A stick to fetch has to be thrown; it cannot be sprinkled. |
+| peek | The chipmunk poked its head out of its hole to peek around for danger. | The chipmunk poked its head out to peek around for danger. | 9, 14, 11 | Trimmed; the clue is the same. |
+| stomp | The giant in the story liked to stomp his big feet so hard that the ground shook. | The giant would stomp his feet so hard that the ground shook. | 11, 17, 12 | Trimmed; the clue is the same. |
+| stomp | When I am angry, I stomp my feet loudly, then I take a deep breath. | When I am angry, I stomp my feet loudly, then take a deep breath. | 14, 15, 14 | One word shorter ("then take"), 14 words as on `main`. "loudly" stays because it rules out wiggle. |
+| stomp | Kids lift their boots high and stomp down hard to crack the ice on frozen puddles. | We stomp our boots on frozen puddles to crack the ice. | 9, 16, 11 | Trimmed. Frozen puddles cannot be splashed, and "our boots" rules out tumble. |
+| munch | Horses munch hay for breakfast in the barn all winter. | Horses munch hay for breakfast in the barn. | 8, 10, 8 | Trimmed; the clue is the same. |
+| munch | On the walk home from school, I munch an apple until only the core is left. | I munch an apple until only the core is left. | 10, 16, 10 | Trimmed; the clue is the same. |
+| splash | Don't kick the water so hard, or you will splash everyone in the pool! | Don't kick so hard, or you will splash everyone in the pool! | 6, 14, 12 | Trimmed; the clue is the same. |
+| splash | The ducks flap hard in the pond and splash so much water that I get soaked. | Ducks flap hard and splash so much water that I get soaked. | 9, 16, 12 | Trimmed; "flap hard" and "so much water" are kept. |
+| splash | I jump in the puddle with both boots to splash water as high as I can. | I jump in puddles to splash water high in the air. | 10, 16, 11 | Trimmed. Water sent high cannot be sprinkled. |
+| gallop | The kids gallop around the gym like ponies in a race to see who is fastest. | The kids gallop around the gym like ponies in a race. | 8, 16, 11 | Trimmed. A race needs a running word. |
+| gallop | Wild horses gallop so fast down the dirt road that no one can catch them. | Wild horses gallop so fast that no one can catch them. | 8, 15, 11 | Trimmed; the clue is the same. |
+| gallop | When the bell rings, my dog likes to gallop to the door as fast as a racehorse. | My dog will gallop to the door like a fast horse. | 12, 17, 11 | Trimmed; the clue is the same. |
+| sprinkle | Hold your fingers over the card and sprinkle glitter down slowly, like falling snow. | I pinch some glitter and sprinkle it slowly over my card. | 7, 14, 11 | Trimmed. A pinch dropped slowly over a card is sprinkled, not tossed. |
+| squeeze | When Grandma hugs me, her arms squeeze me so tight that I can hardly move. | When Grandma hugs me, her arms squeeze me tight. | 9, 15, 9 | Trimmed; the clue is the same. |
+| squeeze | I squeeze the sides of the glue bottle hard to push the last drop out. | I squeeze the glue bottle hard to push a drop out. | 10, 15, 11 | Trimmed; the clue is the same. |
+
+#### Touch, Taste and Weather Words (33 changed)
+
+| Word | Before this correction | Now | Words: `main`, before, now | Note |
+|---|---|---|---|---|
+| soggy | Rain soaked our tent, and it got so soggy that water dripped on our heads. | Rain soaked our tent until it was soggy and dripping. | 8, 15, 10 | Trimmed. "soaked" and "dripping" contradict damp. |
+| soggy | The paper towel was soggy, not just damp, and it fell apart in my hand. | The paper towel was soggy, not just damp, and it fell apart. | 8, 15, 12 | Trimmed; the clue is the same. |
+| soggy | Crackers get soggy in soup, but they stay crunchy in the box. | Crackers get soggy in soup but stay crunchy in the box. | 9, 12, 11 | Trimmed; the clue is the same. |
+| frosty | The grass was so frosty this morning that it looked like someone had painted it white. | The grass was so frosty that it looked white. | 9, 16, 9 | Trimmed; the clue is the same. |
+| frosty | The morning was not just chilly. It was frosty, with thin ice on every puddle. | It was not just chilly but frosty, with ice on every puddle. | 9, 15, 12 | Trimmed to one sentence. "not just chilly" is kept; "thin ice" was the card's own wording. |
+| frosty | On the coldest morning of winter, the windshield was frosty, so Dad scraped off the ice. | The windshield was frosty, so Dad scraped off the ice. | 10, 16, 10 | Trimmed. Scraping off ice still needs frosty. |
+| cozy | Snow fell outside, but the fire in the stove kept the cabin cozy and warm. | Snow fell outside, but the fire kept the cabin cozy. | 10, 15, 10 | Trimmed. "and warm" went, so "warm and fuzzy" is not invited at all. |
+| cozy | The house was cold, but the basket of warm laundry was cozy, so my cat slept there. | The house was cold, but the warm laundry basket was cozy. | 10, 17, 11 | Trimmed. The blank still describes the basket, not the cat. |
+| cozy | On cold mornings, my warm bed is so cozy that I never want to get up. | On cold mornings, my warm bed is too cozy to leave. | 7, 16, 11 | Trimmed. The weak fuzzy rival noted under "Still open" is unchanged. |
+| crunchy | Dry fall leaves feel crunchy under my boots and break into little bits. | Dry leaves feel crunchy under my boots and break into bits. | 8, 13, 11 | Trimmed; the clue is the same. |
+| crunchy | Grandma's toast was so crunchy that crumbs flew when I took a bite. | Grandma's toast was so crunchy that crumbs flew at every bite. | 6, 13, 11 | Trimmed; the clue is the same. |
+| sticky | The table was so sticky from spilled syrup that my paper stuck to it. | Syrup made the table so sticky that my paper stuck to it. | 8, 14, 12 | Trimmed; the syrup is kept, because paper also clings to a damp table. |
+| sticky | Tape is sticky on one side, so it holds the paper on the wall. | Tape is sticky on one side, so it holds paper up. | 6, 14, 11 | Trimmed; the clue is the same. |
+| sticky | Chewing gum is sticky, so it is hard to pull off the bottom of your shoe. | Gum is so sticky that it stays on your shoe. | 9, 16, 10 | Trimmed; the clue is the same. |
+| bumpy | A frog's skin is smooth, but a toad's skin is bumpy with little lumps all over. | A frog is smooth, but a toad is bumpy with little lumps. | 5, 16, 12 | Trimmed; the clue is the same. |
+| bumpy | Tree roots stuck up all along the trail and made it bumpy for our bikes. | Big tree roots made the trail bumpy for our bikes. | 8, 15, 10 | Trimmed. Roots, not rocks. |
+| bumpy | The pond ice was so bumpy that my skates bounced and I nearly fell. | The pond ice was so bumpy that my skates bounced. | 11, 14, 10 | Trimmed; the clue is the same. |
+| prickly | The rose stem is so prickly that it poked my finger when I picked it up. | The rose stem was so prickly that it poked my finger. | 7, 16, 11 | Trimmed; the clue is the same. |
+| prickly | My wool sweater feels prickly on my neck, like lots of tiny pins. | My wool sweater feels prickly, like tiny pins on my neck. | 8, 13, 11 | Trimmed; the clue is the same. |
+| prickly | The berry bush was so prickly that it scratched my arms when I reached in. | The berry bush was so prickly that it scratched my arms. | 7, 15, 11 | Trimmed; the clue is the same. |
+| breezy | It was so breezy at the beach that the pages of my book kept turning by themselves. | It was so breezy that the pages of my book kept turning. | 9, 17, 12 | Trimmed; the clue is the same. |
+| breezy | Hold on to your hat! It is so breezy up here that it might blow away. | It is so breezy that my hat might blow away. | 10, 16, 10 | Trimmed; the clue is the same. |
+| breezy | It was not a windy day, just breezy enough to dry the clothes on the line. | It was not windy, just breezy enough to dry the clothes. | 8, 16, 11 | Trimmed; "not windy, just" is kept. |
+| gloomy | When I feel gloomy, a sunny song can cheer me up. | Dark clouds made the afternoon so gloomy that we needed a lamp. | 9, 11, 12 | Reader's point on lesson fit. Back to the weather sense of the card and of the sentence on `main` ("a gloomy day"). Needing a lamp is about dark, so chilly and damp do not fit. One word longer. |
+| damp | Squeeze the water out of the cloth until it is just damp, then wipe the counter. | Squeeze the cloth until it is just damp, not dripping. | 7, 16, 10 | Trimmed. "not dripping" rules out soggy. |
+| damp | The grass is only damp, not soaked, because the rain was very light. | The grass is only damp, not soaked, after the light rain. | 7, 13, 11 | Trimmed; the clue is the same. |
+| damp | My clean socks were almost dry but still damp, so I hung them up again. | My clean socks were almost dry but still damp. | 12, 15, 9 | Trimmed; "clean" and "almost dry but still" are kept. |
+| fuzzy | My slippers are so fuzzy that they look like two furry little animals. | My slippers are so fuzzy that they look like furry animals. | 8, 13, 11 | Trimmed; the clue is the same. |
+| smooth | One stone was bumpy, but the other was smooth and flat like glass. | One stone felt bumpy, but the other felt smooth. | 8, 13, 9 | Reader's clear fault, fixed. "and flat like glass" let sparkling in: "flat" already answered "bumpy", and glass is shiny. Now the blank itself has to answer "bumpy", and "felt" is touch, not shine. |
+| smooth | A baby's cheek feels smooth, with no bumps or hairs on it at all. | A baby's cheek feels smooth, with no bumps or hairs. | 7, 14, 10 | Trimmed; the clue is the same. |
+| smooth | Rub the rough wood with sandpaper until it is smooth, with no bumps left. | Dad rubbed the rough wood until it felt smooth. | 7, 14, 9 | Trimmed. "sandpaper" went, so sandy is not invited, and "felt" rules out sparkling. |
+| wobbly | The new calf's long legs were so wobbly that it swayed and nearly tipped over. | The calf's legs were so wobbly that it swayed and nearly fell. | 8, 15, 12 | Trimmed; the clue is the same. |
+| wobbly | On my first skate, I felt so wobbly that I held Mom's hand to stay up. | I was so wobbly on skates that I could hardly stand. | 9, 16, 11 | Trimmed. Hardly able to stand needs wobbly. |
+
+### What this changes in the notes above
+
+- The opening line of this file was rewritten to give the present counts.
+- The tables above are the history. The sentence in the lesson file is the one in the "Now" column of this section or, for the 40 sentences not listed here, the last one given above.
+- "For the owner" says the quiz sentences are 13 words on average and 18 at most, and "Second round" says 13.2 and 17. They are now 10.6 and 14.
+- "Second round" says `check_blanks.py` lists 6 Grade 2 questions. It lists 11 now (31 on `main`). The five new ones are the puppet (giggle), the stick (toss), the grass (frosty), the gum (sticky) and the skates (wobbly). All five were read and judged sound. The checker counts clue words, so it lists short sentences more often, whatever they mean.
+- "Still open" lists muddy (socks). That one is closed by the fix in part 3. cozy (bed) is still open, as below.
+- Still true: every quiz sentence in Action Words uses its word as a verb, no quiz sentence starts with its keyed word, and each holds its word exactly once. One sandy sentence still has "sand" in it (the towel) and one leafy sentence still has "leaves" (the branch), as the first reader allowed.
+
+### Still open
+
+- **Stored wrong options are still the real fix.** With a short list of wrong options stored for each sentence, most of these could go back to their length on `main`. That needs a change to `vocab_items` in `server.py` and to `validate_content.py`, which were outside this round.
+- **Near pairs now rest on one clue each.** chilly / frosty, damp / soggy, rocky / bumpy, busy / noisy and toss / sprinkle are kept apart by a single clue where the long sentences used two. The answer is still the only sound one, but the child has to read that clue.
+- **chilly (sweater):** "Put on a sweater if you feel chilly." keeps frosty out only by its card meaning (a person is not covered with thin ice), as it did before.
+- **muddy (boots):** "wash off the dirt" keeps sandy out only if the child does not count sand as dirt.
+- **cozy (bed):** "my warm bed is too fuzzy to leave" is still a weak rival, as the second round noted.
+- **sparkling (window):** the wording point in part 3.
+- **Hard words for dictation.** Write What You Hear marks every word for spelling. cinnamon, caterpillar, spinach and vegetables came in with the first round, in sentences that were short and sound and so were left. woodpecker, windshield and lettuce are on `main`.
+- As before, "fits" was judged by reading. Nothing was tried with children, played in the running game or heard in its voice, and Meaning Match, Spell It, Say It Out Loud and Write What You Hear were not played with the new sentences.
+
+### Checks
+
+| Command | Result |
+|---|---|
+| `python validate_content.py` | OK: 8 file(s) valid |
+| `python check_blanks.py` | Grade 2: 11 of 126 to review first (6 after the second round, 31 on `main`); 120 have rivals, unchanged |
+| the length check below | 8.94 and 14 on `main`, 10.60 and 14 now; both limits hold |
+
+The length check, run from the project folder:
+
+```python
+import json, subprocess
+show = subprocess.run(["git", "show", "main:curriculum/grade_2.json"], capture_output=True, check=True)
+old = json.loads(show.stdout.decode("utf-8"))
+new = json.load(open("curriculum/grade_2.json", encoding="utf-8"))
+def lengths(grade):
+    return [len(s.split()) for u in grade["units"] for w in u.get("words", []) for s in w[2][1:]]
+a, b = lengths(old), lengths(new)
+print(f"main {sum(a) / len(a):.2f} and {max(a)}; now {sum(b) / len(b):.2f} and {max(b)}")
+assert max(b) <= max(a) and abs(sum(b) / len(b) - sum(a) / len(a)) <= 2
+```
+
+The same script was used with a second check, that the two files differ only in quiz sentences: it walks both files value by value and fails if any value that differs is not the second, third or fourth example sentence of a word.

@@ -1,7 +1,11 @@
 # Grade 4 Fill the Blank content pass
 
-Grade 4 has 120 Fill the Blank questions (40 words, 3 quiz sentences each). 63 were changed; the other
-57 were read against every word of the same kind in the grade and left as they were.
+Grade 4 has 120 Fill the Blank questions (40 words, 3 quiz sentences each). 74 of them now differ from the
+original file on `main`; the other 46 are as they were there.
+
+This file is a history in three parts: round 1 (63 changed), the second round (73 changed in all), and
+**Corrections** at the end, which made the sentences short again and fixed the faults a second reader still
+found. Corrections is the current state. Where an earlier part disagrees with it, Corrections is right.
 
 ## How these questions are made (read this first)
 
@@ -188,3 +192,186 @@ have to accept any of them. Removing them for certain needs a short list of pair
 by `vocab_items` in `server.py`: vast / massive, dense / massive, classify / identify, classify / organize,
 observe / examine, habitat / shelter, select / identify, estimate / predict, method / solution,
 method / sequence, antique / delicate. That is a code change and was not part of this pass.
+
+## Corrections: shorter sentences, and the faults from the second read
+
+Done by an AI editor, like everything above. No teacher has reviewed it, and the new questions were not played
+in the running game or heard in its voice. This section is the current state of the Grade 4 questions.
+
+The two rounds above left three problems, described in [README.md](README.md): things outside the quiz
+sentences had been changed, the sentences had grown much longer, and the second reader still found questions
+where another option can be defended. The same sentences are read aloud in Say It Out Loud and typed from
+hearing in Write What You Hear, so a long one is too hard for a Grade 4 child to say or to write from memory.
+
+### 1. Restore: nothing in Grade 4 needed it
+
+The file was compared with `main` by script. With the quiz sentences set aside (every example sentence but the
+first, which is the word card), the Grade 4 file is identical to `main`: every taught word, meaning, kind, word
+card, teaching panel, stored question, explanation and writing task. 0 items were restored.
+
+Three quiz sentences had been changed in round 2 for a reason other than a second answer: the time-out is
+called by a hockey coach (a soccer coach cannot call one), require is used as "to need" as its card says, and
+the river wears away rock instead of "eroding a canyon". They are quiz sentences, the reasons hold, and all
+three are kept (the last two shortened).
+
+### 2. Shorter sentences
+
+The limits: no quiz sentence longer than the longest one on `main`, and the grade's average within two words
+of the average on `main`.
+
+| Words in a quiz sentence | On `main` | Before the corrections | Now |
+|---|---|---|---|
+| Average | 10.86 | 15.66 | 12.37 |
+| Longest | 16 | 30 | 16 |
+| Sentences over 16 words | 0 | 57 | 0 |
+
+The limit on the average is 12.86. All 57 sentences over 16 words were rewritten. 9 more that were inside the
+limit were trimmed by one to four words to bring the average down. One sentence is 4 words longer than
+before, because it fixes a reader's fault (the caribou). 67 quiz sentences changed in all; 74 of the 120 now
+differ from `main` and 46 are as they were there.
+
+The wrong options still cannot be chosen in this file: `validate_content.py` and `vocab_items` accept a word
+only as word, meaning, sentences and kind, so there is nowhere to store them without a change to `server.py`.
+A short sentence is kept to one answer by wording alone, in four ways:
+
+- **A result or a reason that only the answer explains.** "The river mud is so fertile that crops grow tall in
+  it." "Grandpa's clock is antique: it was made over a hundred years ago."
+- **A frame that only the answer takes.** "observe an ice cube melt", "hesitate to take", "examine each tire
+  for tiny holes", "identify the voice as Grandma's", "persuade students that".
+- **The rival named in the sentence.** "An iceberg is massive, but the ocean is vast: wider than you can see."
+  Massive cannot be the answer when the sentence has just used it for the other thing and said "but".
+- **One thing, where the rival needs many.** You can organize rocks into groups, but you cannot organize one
+  bat, so "In which group would you classify a bat" leaves only classify.
+
+### 3. The second reader's seven points
+
+| Reader's point | Questions | What was done |
+|---|---|---|
+| classify: organize also fits "... every X into groups" | 3 | Fixed by wording. All three now put one thing in its group (a bat, a spider, a tomato). |
+| vast: massive also fits, because it just means huge | 3 | Fixed by wording. All three now call something else massive and set the vast thing against it with "but". |
+| vast: harsh also fits "so harsh and empty" | 1 | Fixed. "and empty" is gone; the clue is that the next star is very far away. |
+| observe: examine also fits the goalie question | 1 | Fixed with the reader's own fix: "observe the goalie make save after save". |
+| migrate: require also fits the caribou question | 1 | Fixed with the reader's own fix: "Each spring ... north". |
+| examine: observe is a thin case in all three | 3 | Part fixed. The weakest (the leaf under a magnifying glass, where science classes do say observe) was replaced. The other two keep "examine each X for Y" and are only shorter. See "Still open". |
+| select: no question shows it as a test instruction | 1 | Fixed. "On this test, you may select any two questions and skip the rest." replaces the ice cream question. |
+
+### Changed
+
+"Words" is the length before and now. Where the reason does not name a reader's fault, the sentence was changed
+only to shorten it, and the reason says what keeps it to one answer.
+
+| Lesson | Word | Before the corrections | Now | Words | Why |
+|---|---|---|---|---|---|
+| Word Explorers | accurate | The weather report called for rain at noon, and it was accurate: the first drops fell at exactly twelve o'clock. | The weather report was accurate: the rain started at noon, just as it said. | 20 to 14 | What the report said and what happened are still side by side, so 'brief' and 'harsh' do not fit. |
+| Word Explorers | accurate | Check your addition twice to be sure your answer is accurate before you hand in the math test. | Add the numbers again to check that your answer is accurate. | 18 to 11 | Adding again is a check for mistakes, which only accurate describes. |
+| Word Explorers | hesitate | If you hesitate too long, unsure where to pass, the other team will steal the puck. | If you hesitate, unsure where to pass, the other team will steal the puck. | 16 to 14 | 'unsure', the card's own word, is kept. |
+| Word Explorers | hesitate | The shy puppy loved treats, but it would always hesitate to take one from a stranger's hand. | The shy puppy would always hesitate to take a treat from a stranger. | 17 to 13 | 'hesitate to take' is kept: no other verb in the grade fits before 'to take'. |
+| Word Explorers | observe | In science class, we stand back for ten minutes and observe the ice cube slowly melt into a puddle. | In science class, we observe an ice cube slowly melt into a puddle. | 19 to 13 | 'observe something melt' is kept: examine, identify and predict cannot take that frame. |
+| Word Explorers | observe | Night after night, scientists use a giant telescope to observe a far-off comet move slowly across the sky. | Through a telescope, scientists observe a comet move slowly across the sky. | 18 to 12 | 'observe a comet move' is kept, the same frame. |
+| Word Explorers | observe | If you observe the goalie from the bench during the game, you will see which side she guards. | From the bench, we observe the goalie make save after save. | 18 to 11 | **Reader fault:** 'examine the goalie' fitted. Now 'observe the goalie make save after save', the frame the other two observe questions use and the reader's own fix. |
+| Word Explorers | predict | The two teams were so evenly matched that nobody could predict how the game would end. | The teams were so evenly matched that nobody could predict how the game would end. | 16 to 15 | One word less; nothing else changed. |
+| Word Explorers | obstacle | Not knowing English was the biggest obstacle Lina faced at her new school, but she practised every day and got past it. | Not knowing English was the biggest obstacle Lina faced at her new school. | 22 to 13 | 'the biggest ... Lina faced' decides it; the ending was not needed. |
+| Word Explorers | obstacle | The beaver dam was the only obstacle between us and the lake, so we carried our canoe around it and paddled on. | The beaver dam was the only obstacle that blocked our canoe on the river. | 22 to 14 | 'blocked' is the card meaning; a shelter or a detail does not block a canoe. |
+| Word Explorers | persuade | Our posters gave good reasons and helped persuade students that recycling juice boxes matters. | Our posters gave good reasons to persuade students that recycling matters. | 14 to 11 | 'persuade students that ...' is kept: no other verb in the grade takes it. |
+| Word Explorers | persuade | No matter what he said, Kofi could not persuade his little sister to try the spicy soup. | No matter what he said, Kofi could not persuade his sister to try the soup. | 17 to 15 | 'No matter what he said' is kept: it shows he was trying to get her to agree, not giving an order. |
+| Word Explorers | vast | The distance from Toronto to Vancouver is so vast that the train trip takes about four days. | An iceberg is massive, but the ocean is vast: wider than you can see. | 17 to 14 | **Reader fault:** 'massive' fitted, because in everyday English it just means huge. The sentence now calls another thing massive and sets the ocean against it with 'but', so massive cannot also be the answer. 'wider than you can see' is the card meaning and rules out harsh. |
+| Word Explorers | vast | Outer space is so vast and empty that a spaceship could fly for thousands of years without reaching another star. | The sun is massive, but space is vast: the next star is very far away. | 20 to 15 | **Two reader faults:** 'massive', and 'harsh' beside 'and empty'. The same contrast with 'but'; 'and empty' is gone, and a star that is far away explains only vast. |
+| Word Explorers | vast | At night in the north, the vast sky spreads wide and open above us, full of stars. | Up north, the mountains are massive, but the open sky above them is vast. | 17 to 14 | **Reader fault:** 'massive sky'. The same contrast, with the mountains as the massive thing. |
+| Power Words | inquisitive | The raccoon was so inquisitive that it had to lift the lid of the cooler to find out what was inside. | The raccoon was so inquisitive that it just had to peek inside the cooler. | 21 to 14 | 'just had to peek' fits only a curious animal; a wary one would stay away. |
+| Power Words | massive | The snowplow was so massive that the ground shook as it rumbled down our street after the storm. | The snowplow was so massive that the ground shook as it rumbled past. | 18 to 13 | The ground shaking is kept as the clue to weight. |
+| Power Words | massive | A blue whale is so massive that it weighs more than twenty elephants put together. | A blue whale is so massive that it weighs more than twenty elephants. | 15 to 13 | 'put together' was not needed. |
+| Power Words | massive | The fallen tree had a massive trunk, so big and heavy that it took a crane to lift it off the road. | The bison was so massive that the wooden bridge creaked under its weight. | 22 to 13 | A tree trunk can also be called dense (the card says 'thick'), so the heavy thing is now an animal. 'under its weight' is the clue. |
+| Power Words | delicate | Grandma's new lace tablecloth is so delicate that she always washes it gently by hand to keep it from tearing. | The new lace tablecloth is so delicate that Grandma washes it gently by hand. | 20 to 14 | 'new' still rules out antique, and 'gently' rules out massive. |
+| Power Words | considerate | It was considerate of the player to help her opponent up after he fell on the ice. | It was considerate of her to help the other player up off the ice. | 17 to 14 | 'It was ... of her to help' is kept: it takes only a word about kindness. |
+| Power Words | antique | The clock that Grandpa winds every Sunday is antique: it is over a hundred years old and worth a lot of money. | Grandpa's clock is antique: it was made over a hundred years ago. | 22 to 12 | The age after the colon is the reason, so accurate, delicate and massive do not fit. No 'an' before the blank. |
+| Power Words | antique | The canoes in the park office are over one hundred years old and very valuable, so people call them antique canoes. | The old canoe is antique, so it is worth far more than a new one. | 21 to 15 | Being worth more than a new one follows only from antique, the 'valuable' half of the card meaning. |
+| Power Words | antique | The teapot Mom found at the yard sale was made two hundred years ago and is worth far more than she paid, which makes it antique. | Mom's teapot was made two hundred years ago, which makes it antique. | 26 to 12 | 'made two hundred years ago, which makes it ...' is kept. |
+| Power Words | brief | The snow shower was so brief that it was over before I could find my mittens. | The snow shower was so brief that it ended before I found my mittens. | 16 to 14 | Two words less; 'ended before' is still about time only. |
+| Power Words | brief | Keep your note brief: one short sentence is enough to tell your family where you are going. | Keep your note brief: one short sentence is enough. | 17 to 9 | 'one short sentence is enough' is the whole clue. |
+| Power Words | wary | The deer were so wary that they ran off the moment they heard our footsteps. | The deer were so wary that they ran off when they heard our footsteps. | 15 to 14 | One word less; nothing else changed. |
+| Power Words | examine | We turned the leaf over and used a magnifying glass to examine both sides for tiny insect eggs. | Mom will examine my scraped knee for bits of gravel before she cleans it. | 18 to 14 | **Reader fault (the weakest examine question):** science classes do 'observe a leaf with a magnifying glass'. A knee searched for gravel is not something you watch. |
+| Power Words | examine | Before the bike trip, Dad will kneel down and examine each tire for tiny holes. | Before the bike trip, Dad will examine each tire for tiny holes. | 15 to 12 | 'examine each tire for tiny holes' is kept. |
+| Power Words | examine | The librarian will examine each returned book for torn pages before she puts it back on the shelf. | The librarian will examine each returned book for torn pages. | 18 to 10 | 'examine each returned book for torn pages' is kept. |
+| Thinking Words | estimate | We had no watch, so we had to estimate the time from how low the sun was, and we were off by only ten minutes. | By lifting the watermelon, Mom could estimate its weight at about five kilograms. | 25 to 13 | Cut short, the old sentence let 'identify the time' in. A weight guessed 'at about five kilograms' is an amount, and nothing is predicted. |
+| Thinking Words | estimate | Without counting, the builder can estimate the number of boards in the pile at a glance: about fifty. | Without counting, the builder can estimate the number of boards: about fifty. | 18 to 12 | 'Without counting ... about fifty' is kept. |
+| Thinking Words | estimate | With no ruler in the boat, I can only estimate the length of the fish in my hands: about thirty centimetres. | With no ruler, I can only estimate the length of the fish: about thirty centimetres. | 21 to 15 | 'With no ruler ... about thirty centimetres' is kept. |
+| Thinking Words | conclude | The snowman is gone and a puddle sits where it stood, so we can conclude that it melted while we were at school. | Only a puddle is left of our snowman, so we conclude that it melted overnight. | 23 to 15 | Nobody saw the snowman melt overnight, so it is decided from the puddle, not observed, and it is past, so not predicted. |
+| Thinking Words | conclude | The girl in the story shares her lunch and helps her brother, so from these facts we can conclude that she is kind. | With the car gone and the lights off, we conclude that nobody is home. | 23 to 14 | Cut short, the sentence about a kind character let 'observe that she is kind' in. What is decided is now something nobody can see. |
+| Thinking Words | identify | The map had no names on it, but Priya could still identify one long lake as Lake Winnipeg by its shape. | Look at this leaf. Can you identify the tree it fell from? | 21 to 12 | With several lakes on a map, 'select one lake' could be argued. Now there is one leaf and one tree to find and name. |
+| Thinking Words | identify | After we read the paragraph, the teacher asked us to identify its main idea and say it in our own words. | I could identify the voice on the phone as Grandma's after one word. | 21 to 13 | Cut short, the main idea sentence let 'examine' and 'select' back in. 'identify the voice as Grandma's' takes no other verb. |
+| Thinking Words | identify | When the teacher held up a lost mitten, Ella could identify it as hers by the star on the cuff. | Ella could identify the lost mitten as hers by the star on its cuff. | 20 to 14 | 'identify the mitten as hers by the star' is kept. There is one mitten, so nothing is chosen. |
+| Thinking Words | sequence | If you change the sequence of the steps and bake before you mix, the recipe will not work. | Do the steps of a recipe in the right sequence, from first to last. | 18 to 14 | 'in the right ..., from first to last' takes only sequence; 'in the right detail' is not English. |
+| Thinking Words | method | What method did you use to add the numbers: counting on your fingers or drawing a number line? | Which method did you use to add: counting on fingers or drawing a number line? | 18 to 15 | The two ways named after the colon are kept. |
+| Thinking Words | method | Hanging wet mittens near the heater is a quicker method of drying them than leaving them in your coat pockets. | Hanging mittens by the heater is a quicker method of drying them than using a towel. | 20 to 16 | Two ways of drying are still compared, and 'solution of drying' is not English. |
+| Thinking Words | organize | After the food drive, the student council will organize the cans into neat rows on the shelves, with every label facing the front. | After the food drive, we will organize the cans into neat rows. | 23 to 12 | 'into neat rows' is kept, the card meaning. |
+| Thinking Words | organize | Every Sunday, Dad helps me organize my hockey bag so that each piece of gear is neatly in its own place. | Dad helps me organize my hockey bag so every piece of gear has its place. | 21 to 15 | 'so every piece of gear has its place' is the result of organizing; examining a bag does not do that. |
+| Thinking Words | classify | Scientists classify every rock on Earth into one of three types by the way it was formed. | In which group would you classify a bat: birds or mammals? | 17 to 11 | **Reader fault:** 'organize every rock into types' is ordinary English. You cannot organize one bat, so the question is which group one thing belongs in. There is no 'as', so identify does not fit either. |
+| Thinking Words | classify | Weather scientists classify every cloud in the sky into one of ten main kinds by its shape and how high it floats. | A spider has eight legs, so scientists do not classify it with the insects. | 22 to 14 | **Reader fault:** 'organize every cloud into kinds'. One spider, placed with a group or not; 'organize it with the insects' and 'identify it with the insects' are not what anyone says. |
+| Thinking Words | classify | We can classify every animal into one of two big groups: animals with a backbone and animals without one. | Scientists classify a tomato in the fruit group because it has seeds inside. | 19 to 13 | **Reader fault:** 'organize every animal into groups'. One tomato put in its group, with what it has in common with that group as the reason. |
+| Thinking Words | select | The coach may select any two of her twenty players as team captains, and she is taking all week to decide. | The coach may select any two players she likes as team captains. | 21 to 12 | 'any two players she likes' is the free choice; identify would mean she found out who they were. |
+| Thinking Words | select | At the market, Mom lets me select any six peaches I like for our basket, so I take my time. | At the market, Mom lets me select any six peaches for our basket. | 20 to 13 | 'any six ... for our basket' is kept. |
+| Thinking Words | select | With ten flavours at the ice cream shop, it took Zoe five minutes to select just one for her cone. | On this test, you may select any two questions and skip the rest. | 20 to 13 | **Reader's teaching point:** no select question was a test instruction any more, and this lesson is about instruction words. This one is, and 'any two ... skip the rest' is a free choice, so identify does not fit. |
+| Thinking Words | require | Sled dogs work hard in the cold, so they require far more food than pet dogs do. | Sled dogs work hard in the cold, so they require lots of food. | 17 to 13 | Still 'to need', the card meaning. |
+| Wild Canada Words | habitat | The Arctic sea ice is the natural habitat of the polar bear, the place where it lives and hunts seals. | Sea ice is the natural habitat of the polar bear, where it hunts seals. | 20 to 14 | 'natural habitat of the polar bear' and the hunting are kept: an animal does not hunt in its shelter. |
+| Wild Canada Words | habitat | The shady forest floor is the natural habitat of the trillium, Ontario's official flower, which grows wild there every spring. | The cool, shady forest floor is the natural habitat of ferns and moss. | 20 to 13 | Still about plants, which have a habitat but no shelter. Ferns and moss replace the trillium, which is hard to write from dictation. |
+| Wild Canada Words | habitat | When forests are cut down, animals lose more than a shelter: they lose their whole habitat, the place where they find food, water and a home. | When forests are cut down, animals lose their habitat: their food, water and home. | 26 to 14 | Food and water still rule out shelter. |
+| Wild Canada Words | migrate | Each fall, monarch butterflies migrate all the way to Mexico, and each spring they fly north again. | Each fall, monarch butterflies migrate south all the way to Mexico. | 17 to 11 | 'Each fall ... south' is the move with the seasons, and 'survive south' is not English. |
+| Wild Canada Words | migrate | Some caribou migrate hundreds of kilometres to find food. | Each spring, some caribou migrate hundreds of kilometres north to find fresh food. | 9 to 13 | **Reader fault, in a sentence that had never been changed:** 'require hundreds of kilometres to find food' made sense. The season and the direction fit only migrate (the reader's own fix). It is 4 words longer and still inside the limit. |
+| Wild Canada Words | survive | Camels can go without water for days in the hot desert and still survive, when other animals would die of thirst. | Camels can go for days without water and still survive, when other animals would die. | 21 to 15 | 'go for days without water and still ..., when other animals would die' is kept. |
+| Wild Canada Words | shelter | The hikers built a shelter out of branches to keep the rain off while they slept. | The hikers built a shelter out of branches to keep the rain off. | 16 to 13 | 'while they slept' was not needed. |
+| Wild Canada Words | shelter | When the hail began, a rabbit darted into a hollow log and used it as a shelter until the storm had passed. | When hail began to fall, the rabbit used a hollow log as a shelter. | 22 to 14 | A log used when hail falls is protection from weather, not a home. |
+| Wild Canada Words | climate | The climate of California is warm and sunny for most of the year, so lemon trees grow well there. | The climate of California is warm and sunny, so lemon trees grow well there. | 19 to 14 | 'The climate of California' is kept: a place has a climate, not a habitat. |
+| Wild Canada Words | climate | By comparing weather records from the last hundred years, scientists study how the climate is changing. | Scientists use old weather records to study how Canada's climate is changing. | 16 to 12 | Weather records still point to climate. 'Canada's' was added because 'how the glacier is changing' fitted the short form. |
+| Wild Canada Words | fertile | The river floods each spring and leaves fertile mud behind, so the farmers' crops grow tall there. | The river mud is so fertile that crops grow tall in it. | 17 to 12 | Crops growing tall is the result of fertile mud only, not dense mud. |
+| Wild Canada Words | fertile | Compost from our lunch scraps made the school garden so fertile that the beans grew taller than we are. | Compost made the school garden so fertile that the beans grew taller than us. | 19 to 14 | 'so fertile that the beans grew taller' is kept. |
+| Wild Canada Words | harsh | The coach's voice was so harsh when he shouted that it hurt our feelings, but he said sorry later. | The coach's voice was harsh when he shouted, but he said sorry later. | 19 to 13 | A shouting voice still cannot be accurate or brief, and 'but he said sorry' shows it was unkind. |
+| Wild Canada Words | drought | It had not rained for two months, so the town asked people to save water because of the drought. | After two months without rain, the town asked us to save water during the drought. | 19 to 15 | Two months without rain is kept, and 'during the climate' is not English. |
+| Wild Canada Words | dense | The patch of fog on the lake was small, but it was so dense that we could not see the front of our own ferry as we passed through it. | The small patch of fog was so dense that we could not see through it. | 30 to 15 | This was the longest sentence in the grade (30 words). A small patch still cannot be massive or vast. |
+| Wild Canada Words | dense | A beaver's fur is so dense, with the hairs packed tightly together, that water cannot soak through to its skin. | A beaver's fur is so dense that water cannot soak through to its skin. | 20 to 14 | Fur cannot be massive or vast, and water not soaking through shows thick. |
+| Wild Canada Words | erode | Over many years, the river will erode the soft rock beneath it and cut a deep canyon. | Over many years, the river will erode the soft rock and cut a deep canyon. | 17 to 15 | The river still wears away rock, and that makes the canyon. |
+
+### Still open
+
+- **examine / observe.** "examine each tire for tiny holes" and "examine each returned book for torn pages" still
+  rest on the frame "examine X for Y". The reader calls observe a thin case there and says a teacher would
+  prefer examine. Wording cannot close it for certain.
+- **vast / massive and classify / organize** are closed by wording, not by the game: the two words of each pair
+  can still be offered together. A reader may yet argue a case. The certain fix is the one named above and in
+  the README, a short list of pairs never to offer together, read by `vocab_items` in `server.py`.
+- **All three vast questions have the same shape** ("... is massive, but ... is vast"), so after one of them a
+  child can answer the others from the pattern. The pattern is the difference between the two words, heavy
+  against wide, which is the point of teaching both.
+- **All three observe questions are decided by grammar** ("observe something do something"), as two of them
+  were before. A child who knows that observe means watch will get them; so will a child who only hears that
+  the other verbs sound wrong.
+- **identify has no test-instruction question now.** "Identify the main idea" was tried in a short form and
+  let examine and select back in, so all three are about recognizing one thing.
+- **Thin cases the readers did not list**, unchanged from the note above: predict for estimate (the boards and
+  the fish) and delicate for antique.
+- **The sections above this one are history.** The pairs paragraph near the top and "What is new in the
+  approach" in the second round describe sentences that have since been replaced.
+- No teacher has reviewed the questions, nothing was tried with children, and the questions were not played in
+  the running game. Meaning Match, Spell It, Say It Out Loud and Write What You Hear use the same sentences
+  and were not reviewed, beyond the length limits.
+- Facts in the new sentences come from general knowledge and were not looked up: a bat is a mammal; a spider
+  has eight legs and is not an insect; a tomato has seeds and counts as a fruit; a blue whale weighs more than
+  twenty elephants; the nearest star after the sun is very far away; polar bears hunt seals on sea ice; ferns
+  and moss grow on shady forest floors; monarch butterflies fly south to Mexico in the fall; some caribou travel
+  north in spring; camels can go for days without water; lemons grow in California; beaver fur keeps water
+  from the skin.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| Only quiz sentences differ from `main` (script) | True |
+| Longest quiz sentence (script) | 16 words; the limit is 16 |
+| Average quiz sentence (script) | 12.37 words; the limit is 12.86 |
+| Each quiz sentence holds its word exactly once, and all 120 are different (script) | True |
+| `python validate_content.py` | OK: 8 file(s) valid |
+| `python check_blanks.py` | Grade 4: 2 of 120 to review first, the same two as before the corrections ("Before you write, organize your ideas into a plan." and "Vancouver has a mild, rainy climate."), both unchanged from `main` |
+
+`python test_game.py` also passed ("all checks passed (8 grade files)"; the voice test was skipped because no
+local voice is installed). The validator and the game test read all eight grade files, and the other grades
+were being edited by others at the time, so those two results are for the files as they stood then.
+`test_starter.py` was not run.

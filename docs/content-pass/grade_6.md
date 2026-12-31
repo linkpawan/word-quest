@@ -1,7 +1,10 @@
 # Grade 6: Fill the Blank content pass
 
-Grade 6 has 120 Fill the Blank questions (40 words, 3 quiz sentences each). 63 were changed; the other
-57 were read against every word they can be offered with and left as they were. Only
+Grade 6 has 120 Fill the Blank questions (40 words, 3 quiz sentences each). 71 now differ from the original on
+`main` and 49 are as they were. Round 1 changed 63, round 2 brought that to 68, and the corrections pass at the
+end of this file rewrote 61 sentences, 3 of them for the first time, mainly to make them short again. Where the
+sections disagree, the [Corrections](#corrections-shorter-sentences-and-the-second-readers-faults) section is
+current: most of the 'New' sentences in the first two sections have since been replaced. Only
 `curriculum/grade_6.json` was edited, and only example sentences inside it.
 
 ## How these questions are made (read this first)
@@ -578,3 +581,503 @@ rivals and its wrong options come from all 39 other words, nearly always adjecti
   reviewed.
 - Checks run after the changes: `python validate_content.py` reports all 8 files valid; `python check_blanks.py`
   still lists 1 of 120 for Grade 6, the dormant volcano sentence, as before.
+
+
+# Corrections: shorter sentences, and the second reader's faults
+
+This section is current. It was written after the summary in [README.md](README.md), which reported three
+problems with the pass: content changed that nobody asked to change, sentences that had grown much longer, and
+faults the second independent reader still listed. Like the rest of this file it is the work of an AI editor. No
+teacher has reviewed it, and the sentences below have not had an independent read.
+
+'Old' below is the wording after the second round, which is what was in the file when this pass began.
+
+## What was done
+
+1. **Restore: nothing needed restoring in Grade 6.** A script compared `curriculum/grade_6.json` with its version
+   on `main`, field by field. Every difference is a quiz sentence (the second, third or fourth example sentence of
+   a word). No taught word, meaning, part of speech, word card, stored question, explanation or teaching panel
+   differs from `main`.
+2. **Shorten.** The limits were set from the sentences on `main`: no sentence longer than the original longest
+   (18 words), and an average within two words of the original average (11.80, so no more than 13.80).
+
+   | Grade 6 quiz sentences | Average words | Longest | Longer than 18 words |
+   |---|---|---|---|
+   | On `main` | 11.80 | 18 | 0 |
+   | After the second round (before this pass) | 16.40 | 30 | 41 |
+   | Now | 13.43 | 18 | 0 |
+
+   All 41 sentences that were over the limit are rewritten. The one 18-word sentence left is an original
+   ('She took a methodical approach to cleaning her room, starting with the closet and ending with the desk.').
+   The average is still 1.62 words above `main`, inside the limit but not back to where it was.
+3. **The second reader's faults.** Nine of the ten points are fixed; the tenth (the nine noun questions) cannot be
+   fixed by rewording and is left. The table is below.
+
+## How a short sentence keeps one answer
+
+The task note for this pass said that the usual way to keep one answer is better wrong options, not a longer
+sentence. That was not open here: Grade 6 Fill the Blank questions have no stored wrong options. `vocab_items` in
+`server.py` draws them by chance from the other words of the same kind, and `server.py` was outside this pass. So
+each sentence still has to shut out every word it can be offered with, and it now does it with one short clue of
+one of these kinds:
+
+- **The word card's own wording, in a few words.** 'Could be true' for plausible, 'personal taste' for subjective,
+  'clear, powerful words' for eloquent, 'hundreds more kinds' for diverse.
+- **A frame only the answer can fill.** 'Biased in favour of', 'biased against', 'vigilant for', 'adapt their plan
+  to', 'fill us with _____ for them'.
+- **A reason after a colon or 'so'.** 'The beaver was _____: it worked on its dam all night without a rest.' A
+  rival that the reason does not explain cannot be defended.
+- **Naming the rival**, for the two closest pairs only. Two credible sentences say 'more than plausible' and 'not
+  just plausible', and one assert sentence says Mei 'did not need to emphasize it'. If the rival is drawn as an
+  option, it contradicts the sentence. Plausible is taught in an earlier unit, and emphasize is on a card in the
+  same unit's Learn step.
+
+The new sentences also avoid quotation marks round a word, and 'Ms. Clarke' is now 'our teacher'. Say It Out Loud
+and Write What You Hear score a quoted word together with its quotation marks (`read_score` in `server.py` keeps
+the apostrophe), so a child who says or types the bare word loses it.
+
+## Counts
+
+- 61 sentences were rewritten in this pass: 38 only because they were over the limit, 13 that were within the limit
+  and were trimmed to bring the average down, 9 for the reader's points (3 of those were also over the limit), and
+  1 for a fault found in this pass (diligent).
+- 59 of the 61 are shorter than before. The other 2 are originals that had to grow to close a reader's
+  fault: objective (12 to 15 words) and accumulate (11 to 13).
+- 10 sentences from the first two rounds were left as they were; all are 16 words or fewer.
+- 71 of the 120 quiz sentences now differ from `main` and 49 are as they were. 3 were changed for the first
+  time in this pass (inevitable, objective, accumulate), all for reader's points.
+
+## The second reader's ten points
+
+| Reader's rating | Answer | What the reader said | Done |
+|---|---|---|---|
+| Moderate | objective | The only clue was 'own'; eloquent and profound made sensible sentences. | Fixed: 'You love your little brother, so it is hard to be _____ about his drawings.' |
+| Moderate | inevitable | Nothing said growing up cannot be avoided; profound fitted. | Fixed: 'Growing up is _____, because nobody can stay a child forever.' |
+| Moderate | assert | emphasize fitted the scientists sentence. | Fixed by replacing the sentence: people long ago and the sun. |
+| Moderate | accumulate | The sentence ended at the blank; deteriorate could be defended. | Fixed: '... dust and clutter will _____ in piles.' |
+| Low to moderate | compassion | 'Feel _____ for them' does not shut out an adjective. | Fixed with the reader's frame: 'fill us with _____ for them'. |
+| Low | plausible | subjective and biased gave sensible sentences. | Fixed: 'An explanation is _____ if it could be true, but scientists test it before trusting it.' |
+| Low | assert | The Mei sentence did not say outright that she did not emphasize; long, three commas. | Fixed: it now says so, in 17 words. |
+| Low, wording only | credible | 'The other stories' had nothing to refer to; stories compared with a person. | Fixed: one story, 'not just plausible but _____'. |
+| Low, wording only | vigilant | Read as if a shot came every second. | Fixed: 'all game' now sits beside the goalie. |
+| Known and unchanged | compassion, consensus, phenomenon | The nine noun questions test the kind of word, because Grade 6 has only 3 nouns. | Left. See 'Left as it was' below. |
+
+## Changes
+
+Each question is shown as the child sees it, with its length in words.
+
+
+## Word Power: Big Hearts, Sharp Minds
+
+### compassion (noun)
+
+- Old (15 words): Reading stories about people whose lives are hard can help us feel _____ for them.
+- New (13 words): Stories about people with hard lives can fill us with _____ for them.
+- Why: Reader's point: 'feel _____ for them' also takes an adjective ('feel sorry for them'), so 'benevolent' could be defended. 'Fill us with _____ for them' takes only a noun, as the reader suggested.
+
+### eloquent (adjective)
+
+- Old (21 words): The author's thank-you was so _____, with every word clear and well chosen, that the whole library audience laughed and cheered.
+- New (13 words): The author's thank-you was _____: every word was clear, strong and well chosen.
+- Why: Over the limit. 'Every word was clear, strong and well chosen' is the clue that was kept, close to the word card. The blank still does not follow 'an'.
+
+### eloquent (adjective)
+
+- Old (26 words): Kofi is _____ when he writes: his letter about bike lanes was so clear and powerful that the mayor read it aloud to the whole council.
+- New (14 words): Kofi's letter was so _____ that the mayor read its clear, powerful words aloud.
+- Why: Over the limit. Same clue, 'clear, powerful words'. The bike lanes are gone, so 'relevant' has no topic to attach to.
+
+### eloquent (adjective)
+
+- Old (25 words): Zainab is shy in class, but when she talks about her horses the right words pour out, clear and strong, and she becomes truly _____.
+- New (14 words): Shy Zainab becomes _____ when she talks about horses: the right words pour out.
+- Why: Over the limit. Same speaker and the same clue, 'the right words pour out'.
+
+### vigilant (adjective)
+
+- Old (15 words): All afternoon at the crowded beach, the lifeguard stayed _____ for any swimmer in trouble.
+- New (13 words): At the crowded beach, the lifeguard stayed _____ for any swimmer in trouble.
+- Why: Within the limit; trimmed to bring the average down. 'Vigilant for any swimmer in trouble' is kept: 'diligent for' does not work.
+
+### vigilant (adjective)
+
+- Old (17 words): Our goalie was _____, alert to the danger of a sudden shot every second of the game.
+- New (13 words): Our goalie was _____ all game, watchful and ready for any sudden shot.
+- Why: Reader's point (wording): 'a sudden shot every second of the game' read as if a shot came every second. 'All game' now sits beside the goalie. 'Watchful' is the word card's own wording: it keeps out 'diligent', and also 'vulnerable', which 'the danger of a sudden shot' invited (the vulnerable sentence in this grade is about a net and shots).
+
+### scrutinize (verb)
+
+- Old (19 words): Before you sign up for anything online, sit with an adult and _____ the rules, reading every line slowly.
+- New (14 words): Before signing up online, _____ the rules with an adult, reading every line slowly.
+- Why: Over the limit. 'Reading every line slowly' is kept as the clue against 'verify'.
+
+### scrutinize (verb)
+
+- Old (23 words): My little brother likes to _____ every bug he finds in the garden, counting its legs and studying the pattern on its back.
+- New (14 words): My little brother will _____ each bug he finds, studying its legs up close.
+- Why: Over the limit. 'Studying its legs up close' is close looking, which keeps out 'conserve', and 'each bug' cannot be accumulated.
+
+### deteriorate (verb)
+
+- Old (19 words): The weather began to _____, with darker clouds and stronger wind every minute, so the hikers turned back early.
+- New (13 words): The weather began to _____, with darker clouds and stronger wind every minute.
+- Why: Over the limit. 'Darker clouds and stronger wind every minute' goes one way only, which keeps out 'fluctuate'.
+
+### deteriorate (verb)
+
+- Old (19 words): After many winters of ice and salt, a road will _____ until it is full of cracks and potholes.
+- New (14 words): After many icy winters, a road will _____ until it is full of potholes.
+- Why: Over the limit. Same road, fewer words. A road can only get worse; it cannot 'dwindle' or 'fluctuate'.
+
+### inevitable (adjective)
+
+- Old (13 words): Growing up is _____, but you can still keep your sense of fun.
+- New (11 words): Growing up is _____, because nobody can stay a child forever.
+- Why: Reader's point: nothing said that growing up cannot be avoided, so 'profound' fitted the 'but' as well. 'Because nobody can stay a child forever' now says it. This sentence was the original; it is two words shorter now.
+
+
+## Word Power: Thinkers and Doers
+
+### methodical (adjective)
+
+- Old (23 words): Our goalie is _____ when she warms up: she does five stretches in a set order, finishing each step before starting the next.
+- New (14 words): Our goalie is _____ in her warm-up: each stretch comes in a set order.
+- Why: Over the limit. The set order is the only clue left, and it is what the lesson says separates methodical from diligent.
+
+### persevere (verb)
+
+- Old (20 words): When the math problem confused her, Nadia decided to _____, trying again and again on her own instead of quitting.
+- New (14 words): The math problem confused Nadia, but she chose to _____ alone instead of quitting.
+- Why: Over the limit. 'Alone' keeps out 'collaborate'; 'instead of quitting' keeps out 'concede'.
+
+### resourceful (adjective)
+
+- Old (21 words): Sanjay had no tools with him, but being _____, he used a stick to push his bike chain back into place.
+- New (14 words): With no tools, Sanjay was _____ and fixed his bike chain with a stick.
+- Why: Over the limit. No tools and a stick still show making do with what you have.
+
+### plausible (adjective)
+
+- Old (26 words): 'I left my homework at home' is a _____ excuse because it could be true, but it is not worth trusting until a parent confirms it.
+- New (16 words): Your excuse is _____, so it could be true, but I cannot trust it without proof.
+- Why: Over the limit. 'So it could be true' is the plausible card's wording and follows from no other adjective, and 'I cannot trust it' contradicts credible (worth trusting). The quoted excuse at the start is gone: Say It Out Loud and Write What You Hear score a word inside quotation marks together with the marks, so a child who says or types the bare word loses it.
+
+### plausible (adjective)
+
+- Old (17 words): Scientists do not trust a _____ explanation just because it could be true; they test it first.
+- New (16 words): An explanation is _____ if it could be true, but scientists test it before trusting it.
+- Why: Reader's point: 'subjective' and 'biased' gave true, sensible sentences. 'If it could be true' now ties the blank to the plausible card, which neither of them matches, and 'test it before trusting it' keeps out 'credible' (worth trusting).
+
+### plausible (adjective)
+
+- Old (27 words): My brother's story about a moose in the park was _____, since moose do wander into towns, but without a photo it was not yet worth trusting.
+- New (15 words): My brother's story about a moose in town is _____ but not yet worth trusting.
+- Why: Over the limit. 'Not yet worth trusting' is kept, because it is what rules out 'credible'.
+
+### diligent (adjective)
+
+- Old (18 words): Thanks to _____ practice, an hour of hard work every single day, Ahmed finally landed his skateboard trick.
+- New (16 words): Thanks to _____ practice, an hour of hard work each day, Ahmed landed his skateboard trick.
+- Why: Within the limit; trimmed to bring the average down. The clue 'an hour of hard work each day' is kept.
+
+### diligent (adjective)
+
+- Old (17 words): The _____ crew kept shovelling the rink without a break until every corner was clear of snow.
+- New (14 words): The beaver was _____: it worked on its dam all night without a rest.
+- Why: Found in this pass: the word card for 'benevolent' is a neighbour who 'shovelled snow', so 'the benevolent crew kept shovelling the rink' could be defended when benevolent is drawn. Replaced with a beaver, whose night of work without a rest shows only hard and steady work. The reason now follows a colon, so 'resourceful' and 'methodical' do not explain it.
+
+### profound (adjective)
+
+- Old (17 words): The science book asked a _____ question, far deeper than everyday puzzles: how did the universe begin?
+- New (14 words): The book asked a _____ question, deeper than most: how did the universe begin?
+- Why: Within the limit; trimmed to bring the average down. 'Deeper than most' is the clue that was kept; it keeps out 'relevant'.
+
+### advocate (verb)
+
+- Old (23 words): When a lesson moves too fast for you, you can _____ for yourself by speaking up and asking the teacher to slow down.
+- New (14 words): You can _____ for yourself by speaking up when a lesson moves too fast.
+- Why: Over the limit. Speaking up for what you need is kept; nothing is being checked, so 'verify' stays out.
+
+
+## Word Power: Making Your Case
+
+### assert (verb)
+
+- Old (25 words): Jamal is not sure enough to _____ that his team will win on Saturday; all he will say is that they have a good chance.
+- New (16 words): Jamal is not sure enough to _____ that his team will win, only that it might.
+- Why: Over the limit. Same idea as before in 16 words: the sentence turns on how sure the speaker is. Jamal never says his team will win, so there is nothing for him to 'emphasize', and a future game cannot be 'verified'.
+
+### assert (verb)
+
+- Old (26 words): Mei did not shout or repeat herself to emphasize her point; she chose to _____ once, in a firm voice, that she had won the race.
+- New (17 words): Mei chose to _____ once, firmly, that she had won; she did not need to emphasize it.
+- Why: Reader's point: the old sentence did not say outright that Mei did not emphasize, so 'emphasize' could be defended, and it was long, with three commas round the blank. Now it says so in plain words: if 'emphasize' is drawn, the sentence contradicts itself. 'Once, firmly' keeps out 'verify'.
+
+### assert (verb)
+
+- Old (20 words): Scientists cannot simply _____ that a new idea is true and expect everyone to believe them; they must test it.
+- New (15 words): Long ago, people would confidently _____ that the sun circles the Earth; they were wrong.
+- Why: Reader's point: 'emphasize' fitted 'Scientists cannot simply _____ that a new idea is true'. Replaced. People stated the idea confidently and it was false: nobody can 'verify' or 'concede' a false idea, 'refute' would make them right, and there is no reason given to 'emphasize' it.
+
+### refute (verb)
+
+- Old (17 words): The scientist's new tests were enough to _____ the old idea: they proved that it was wrong.
+- New (13 words): The new test results _____ the old idea: it was wrong all along.
+- Why: Within the limit; trimmed to bring the average down. 'It was wrong all along' keeps out 'verify', as 'they proved that it was wrong' did.
+
+### refute (verb)
+
+- Old (20 words): To win a debate, you must _____ the other team's best argument with facts that show it cannot be right.
+- New (15 words): To win a debate, _____ the other team's argument with facts that prove it wrong.
+- Why: Over the limit. 'With facts that prove it wrong' is kept; it keeps out 'scrutinize' and 'concede'.
+
+### concede (verb)
+
+- Old (30 words): A strong writer does not pretend the other side is always wrong; when they are right, she will _____ the point and then explain why her own claim still stands.
+- New (14 words): A fair writer will _____ a point when the other side is clearly right.
+- Why: Over the limit. It was 30 words, the longest in the grade. 'When the other side is clearly right' keeps out 'refute', 'assert' and 'emphasize', which is what the long version was doing.
+
+### concede (verb)
+
+- Old (23 words): With no hope of winning after she lost her queen, the chess player decided to _____ the game and shake her opponent's hand.
+- New (15 words): After losing her queen, the chess player chose to _____ the game and shake hands.
+- Why: Over the limit. The handshake still shows she gave up; nobody shakes hands after they 'scrutinize' a game.
+
+### credible (adjective)
+
+- Old (27 words): Dev's excuse about the late bus was more than plausible: he had never lied to his teacher, so she found it _____ and trusted it without checking.
+- New (15 words): Dev never lies, so his teacher found his excuse more than plausible: it was _____.
+- Why: Over the limit. 'More than plausible' is kept, so 'plausible' cannot be the answer. Plausible is taught in an earlier unit.
+
+### credible (adjective)
+
+- Old (19 words): A doctor is a _____ expert on health because her years of training mean we can trust her answers.
+- New (15 words): A doctor is a _____ expert on health: her training means we can trust her.
+- Why: Over the limit. 'We can trust her' is kept; it is the 'worth trusting' half of the card.
+
+### credible (adjective)
+
+- Old (27 words): The other stories about the goal were only plausible, but one witness had stood two steps away, so the referee found her _____ and trusted every word.
+- New (15 words): The witness stood beside the goal, so her story was not just plausible but _____.
+- Why: Reader's point (wording): 'The other stories' had nothing to refer to, and stories were compared with a person. Now one story is 'not just plausible but' the blank, which still shuts out 'plausible'.
+
+### objective (adjective)
+
+- Old (21 words): Try to be _____ when you judge your own science project: look at the facts, not at how proud you feel.
+- New (15 words): Try to be _____ when you judge your own project: look at facts, not feelings.
+- Why: Over the limit. 'Look at facts, not feelings' is the lesson's own test and was kept.
+
+### objective (adjective)
+
+- Old (22 words): Whether a room feels hot depends on the person, but a thermometer's reading is _____: it is the same number for everyone.
+- New (15 words): A thermometer's number is _____: it is the same for everyone, however hot they feel.
+- Why: Over the limit. A number that is 'the same for everyone, however hot they feel' is kept, which keeps out 'credible'. No 'an' before the blank.
+
+### objective (adjective)
+
+- Old (12 words): It is hard to be _____ about your own little brother's drawings.
+- New (15 words): You love your little brother, so it is hard to be _____ about his drawings.
+- Why: Reader's point: the only clue was 'own', so 'eloquent' and 'profound' made sensible sentences. 'You love your little brother, so' now gives the reason, and it contradicts 'biased', 'subjective' and 'benevolent'. This sentence was the original; it is three words longer now.
+
+### subjective (adjective)
+
+- Old (17 words): Even when the judges are completely fair, art contests are _____, because each judge has personal tastes.
+- New (14 words): Even with fair judges, art contests are _____, because each judge has personal tastes.
+- Why: Within the limit; trimmed to bring the average down. 'Even with fair judges' still rules out 'biased'.
+
+### subjective (adjective)
+
+- Old (23 words): Saying that summer is the best season is a _____ statement: it is one person's feeling, not a fact that anyone could check.
+- New (14 words): Calling summer the best season is a _____ statement: a feeling, not a fact.
+- Why: Over the limit. 'A feeling, not a fact' is kept.
+
+### subjective (adjective)
+
+- Old (21 words): How good a spicy curry tastes is _____: it depends on who is eating it, and no one's opinion is wrong.
+- New (14 words): Whether spicy curry tastes good is _____: it is a matter of personal taste.
+- Why: Over the limit. 'Personal taste' is the card's own wording; it keeps out 'diverse' and 'ambiguous'.
+
+### biased (adjective)
+
+- Old (19 words): Try not to be _____ in favour of your friends when you choose partners; give everyone a fair chance.
+- New (14 words): Try not to be _____ in favour of your friends when you choose partners.
+- Why: Over the limit. 'Biased in favour of' takes only biased, so the second half of the sentence was not needed.
+
+### biased (adjective)
+
+- Old (23 words): My grandma admits she is _____ against any team that plays ours: to her, their goals are luck and ours are pure skill.
+- New (15 words): Grandma is _____ against the other team: she calls their goals luck and ours skill.
+- Why: Over the limit. 'Biased against' is kept, with the same example.
+
+### verify (verb)
+
+- Old (15 words): The coach will _____ each player's age by checking a birth certificate before the tournament.
+- New (12 words): The coach will _____ each player's age by checking a birth certificate.
+- Why: Within the limit; trimmed to bring the average down. 'By checking a birth certificate' is the clue; 'before the tournament' was not needed.
+
+### verify (verb)
+
+- Old (18 words): Scientists repeat an experiment to _____ that the first result was correct and not just a lucky accident.
+- New (14 words): Before trusting a result, scientists repeat the experiment to _____ that it was correct.
+- Why: Within the limit; trimmed to bring the average down. 'Verify that' still keeps out 'scrutinize', and 'before trusting a result' keeps out 'assert' and 'emphasize'.
+
+### emphasize (verb)
+
+- Old (20 words): The coach underlined the word 'teamwork' twice on the whiteboard to _____ it above everything else in the game plan.
+- New (13 words): The coach underlined the word teamwork twice on the whiteboard to _____ it.
+- Why: Over the limit. Underlining a word twice shows importance. The quotation marks round teamwork are gone, for the same reason as in the plausible excuse sentence.
+
+### emphasize (verb)
+
+- Old (17 words): In her speech, Aiyana repeated her most important point slowly, pausing after each word to _____ it.
+- New (13 words): In her speech, Aiyana repeated her most important point slowly to _____ it.
+- Why: Within the limit; trimmed to bring the average down. She has already made the point, so repeating it is emphasis, not 'assert'.
+
+### emphasize (verb)
+
+- Old (26 words): The field trip note listed many details, but Ms. Clarke circled the bus time in red to _____ it, so that no parent could miss it.
+- New (16 words): Our teacher circled the bus time in red to _____ it, so nobody would miss it.
+- Why: Over the limit. Same example. 'Ms. Clarke' became 'our teacher', which is easier to type from dictation.
+
+
+## Word Power: Nature in Motion
+
+### adapt (verb)
+
+- Old (18 words): Good soccer players _____ their plan when the weather changes, switching to short passes on a wet field.
+- New (14 words): Good soccer players _____ their plan to a wet field by making shorter passes.
+- Why: Within the limit; trimmed to bring the average down. 'Adapt their plan to a wet field' takes only adapt.
+
+### thrive (verb)
+
+- Old (19 words): Some students _____ when they can work in a quiet corner; there, learning comes easily and their marks climb.
+- New (15 words): Some students _____ when they work alone in a quiet corner, where learning comes easily.
+- Why: Over the limit. 'Learning comes easily' keeps out 'persevere', and 'alone' keeps out 'collaborate'.
+
+### thrive (verb)
+
+- Old (19 words): Our tomato plants began to _____ once we moved them into the sun, growing tall and heavy with fruit.
+- New (15 words): Our tomato plants _____ in the sun: they are tall, green and heavy with fruit.
+- Why: Over the limit. 'Tall, green and heavy with fruit' shows which way it went. The move into the sun is gone, so 'adapt' has no new place to fit.
+
+### thrive (verb)
+
+- Old (23 words): The cold Arctic is where polar bears _____: they stay fat, strong and healthy on the seals they hunt from the sea ice.
+- New (13 words): Polar bears _____ in the cold Arctic, staying fat and healthy on seals.
+- Why: Over the limit. 'Fat and healthy' is kept as the clue against 'persevere' and 'dwindle'.
+
+### dwindle (verb)
+
+- Old (20 words): Our snack supply started to _____ halfway through the field trip; by the ride home, only two granola bars remained.
+- New (13 words): Our snack supply began to _____ until only two granola bars were left.
+- Why: Over the limit. 'Only two granola bars were left' is about the amount, which keeps out 'deteriorate'.
+
+### diverse (adjective)
+
+- Old (20 words): A coral reef is home to a _____ group of sea creatures, from tiny shrimp to sharks and sea turtles.
+- New (16 words): A coral reef is home to _____ sea creatures: shrimp, sharks, turtles and hundreds more kinds.
+- Why: Over the limit. 'Hundreds more kinds' restates the card ('many different kinds'), which keeps out 'vulnerable'.
+
+### sustainable (adjective)
+
+- Old (21 words): Our class plan to reuse paper is _____: we can keep it going year after year without using up more trees.
+- New (16 words): Our plan to reuse paper is _____: it can go on for years without wasting trees.
+- Why: Over the limit. 'Go on for years without wasting trees' restates sustainable.
+
+### fluctuate (verb)
+
+- Old (18 words): The price of strawberries tends to _____ with the seasons, dropping in June and climbing again in winter.
+- New (15 words): The price of strawberries tends to _____, dropping in June and climbing again in winter.
+- Why: Within the limit; trimmed to bring the average down. Dropping and climbing again is kept.
+
+### fluctuate (verb)
+
+- Old (19 words): When I am tired, my mood can _____, going from cheerful to grumpy and back again within an hour.
+- New (15 words): When I am tired, my mood can _____ from cheerful to grumpy and back again.
+- Why: Over the limit. 'And back again' is kept; it is what rules out 'deteriorate'.
+
+### fluctuate (verb)
+
+- Old (19 words): The number of geese on the pond seems to _____ from week to week: thirty, then five, then twenty.
+- New (14 words): The number of geese on the pond can _____: thirty, then five, then twenty.
+- Why: Over the limit. Thirty, five, twenty is up and down.
+
+### conserve (verb)
+
+- Old (24 words): Smart hikers do not race on flat ground; they _____ their energy so that none is wasted before the steepest part of the trail.
+- New (15 words): Smart hikers use little energy on flat ground: they _____ it for the steep climb.
+- Why: Over the limit. 'Use little energy' is the card's 'use it carefully', which keeps out 'replenish' and 'accumulate'.
+
+### conserve (verb)
+
+- Old (18 words): Turning down the heat at night helps _____ energy, because less of it is wasted while everyone sleeps.
+- New (13 words): Turning down the heat at night helps _____ energy, so less is wasted.
+- Why: Within the limit; trimmed to bring the average down. 'Less is wasted' is kept.
+
+### replenish (verb)
+
+- Old (20 words): After a dry winter, spring rain helps _____ the lakes and rivers, filling them back up to their usual levels.
+- New (15 words): After a dry winter, spring rain helps _____ the lakes until they are full again.
+- Why: Over the limit. 'Until they are full again' keeps out 'conserve'.
+
+### replenish (verb)
+
+- Old (16 words): Students borrow so many new books that the librarian must _____ the empty shelf every Monday.
+- New (15 words): Students borrow so many books that the librarian must _____ the empty shelf every Monday.
+- Why: Within the limit; trimmed to bring the average down. One word shorter ('new' dropped). 'The empty shelf' is kept; it is what keeps out 'scrutinize'.
+
+### replenish (verb)
+
+- Old (16 words): A tiring day drains your energy, but a good night's sleep can _____ it by morning.
+- New (14 words): A tiring day drains your energy, but a good night's sleep can _____ it.
+- Why: Within the limit; trimmed to bring the average down. 'By morning' was not needed. The energy is already drained, so it can only be filled again.
+
+### accumulate (verb)
+
+- Old (11 words): If you never tidy your room, dust and clutter will _____.
+- New (13 words): If you never tidy your room, dust and clutter will _____ in piles.
+- Why: Reader's point: the sentence ended at the blank, so 'deteriorate' could be defended. 'In piles' now shows that the amount grows. This sentence was the original; it is two words longer now.
+
+### accumulate (verb)
+
+- Old (21 words): Over many years, layers of mud _____ on the lake bottom, one on top of another, and slowly turn into rock.
+- New (16 words): Over many years, layers of mud _____, one on top of another, and turn into rock.
+- Why: Over the limit. 'One on top of another' is kept.
+
+
+## Left as it was, and why
+
+- **The nine noun questions (the reader's tenth point).** Grade 6 has 3 nouns, so a noun's wrong options come from
+  all 39 other words and are nearly always adjectives and verbs. Rewording cannot change that. It needs more
+  Grade 6 nouns, which would change the taught word list, or a change to `vocab_items`; both were outside this
+  pass. No second answer fits any of the nine now that the compassion sentence is fixed.
+- **The 10 sentences from the first two rounds that were already short**, one or two each for
+  concede, deteriorate, diligent, dwindle, exaggerate, inevitable, persevere, phenomenon, refute, scrutinize. They were within the
+  limit and no reader listed them.
+- **The 49 original sentences**, apart from the three the reader listed. One of them, 'Her text message was
+  ambiguous: did 'fine' mean she was happy or upset?', has a quoted word, which the read-aloud and dictation
+  scoring counts with its quotation marks. It is the original wording, so it was not touched; it is noted here for
+  the owner.
+
+## Still true after this pass
+
+- assert / emphasize and plausible / credible are still close pairs. The sentences now turn on the difference the
+  word cards state, and three of them name the rival, but a strict reader may still defend 'emphasize' in the sun
+  sentence or 'credible' in a plausible sentence. The certain fix is the list of pairs never to offer together,
+  read by `vocab_items`, described at the top of this file. It is a code change.
+- Several short clues are the word card's own wording ('could be true', 'personal taste'). Meaning Match uses the
+  same sentences, so those questions are easier than before. That step was not reviewed.
+- The sentences are shorter than after the second round but still longer than on `main`: an average of 13.43
+  words against 11.80. Whether a sentence of 15 to 17 words is fair to type from dictation in Grade 6 has not
+  been tried with a child.
+- The 61 new sentences have not had an independent read, and nothing was played in the running game or heard in
+  its voice.
+
+## Checks after this pass
+
+- `python validate_content.py`: OK, 8 files valid.
+- `python check_blanks.py`: Grade 6 is 1 of 120, the dormant volcano sentence, as before.
+- A script written for this pass measured the quiz sentences on `main`, before this pass and now (the table
+  above) and stopped with an error unless both limits held: no sentence over 18 words, and an average within two
+  words of 11.80. It also checked that each of the 120 sentences contains its word exactly once, that no blank is the
+  first word, that no blank follows 'an', and that nothing but quiz sentences differs from `main`.

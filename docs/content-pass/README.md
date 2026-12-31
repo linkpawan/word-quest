@@ -3,12 +3,15 @@
 **Who did this.** All of the editing and all of the reading described here was done by AI (Claude agents working
 from written instructions): one AI editor for each grade, and separate AI readers. "Independent reader" below
 means a separate AI reader, not a person. **No teacher has reviewed any of it.** Nothing was tried with children,
-and the new questions were not played in the running game or heard in its voice.
+and the new questions were not played in the running game or heard in its voice. The last round, the corrections,
+has not had an independent read either: the 547 sentences it rewrote were read only by the editors who wrote them.
 
 This file is the summary. The full change lists, one per grade, show every old and new sentence and the reason
 for each change:
 [kindergarten.md](kindergarten.md), [grade_1.md](grade_1.md), [grade_2.md](grade_2.md), [grade_3.md](grade_3.md),
 [grade_4.md](grade_4.md), [grade_5.md](grade_5.md), [grade_6.md](grade_6.md), [grade_7.md](grade_7.md).
+Each list is a history in the order the work was done, and ends with its corrections, which are the state of that
+grade now.
 
 ## Why
 
@@ -32,97 +35,337 @@ other word the game can offer with it also fits.
 2. **First independent read.** A separate reader read all the questions of the grade again and listed faults.
 3. **Round 2.** The editor judged each point on its own, fixed what was accepted, and added a "Second round"
    section to the change list. Nearly every point was accepted.
-4. **Second independent read.** A reader read each grade's questions again after round 2. (The Kindergarten,
-   Grade 3, Grade 6 and Grade 7 readers state that they read every question against every word it can be offered
-   with.) What these readers still report is listed below. **Nothing was changed after this read**, so those
-   faults are in the files now.
-5. **Checks.** The four project checks were run on the finished files (results at the end).
+4. **Second independent read.** A reader read each grade's questions again after round 2 and listed 67 points.
+   That list is kept as a record at the end of this file.
+5. **Corrections.** The first version of this summary named three problems with rounds 1 and 2: they had changed
+   stored content the pass was not asked to change, their sentences were much longer than the originals, and the
+   second readers still found questions where a second option can be defended. An editor for each grade then put
+   back what should not have been changed, shortened the sentences, and fixed the readers' points where wording
+   could. The next section gives the result. No independent reader has read it.
+6. **Checks.** The four project checks and a comparison with `main` were run on the finished files (results near
+   the end).
 
-Not changed: the words taught, their meanings, their kinds, the word-card sentences, the number of sentences for
-each word, and the order of words and lessons. There are four exceptions, each explained in its change list:
+"`main`" below means the lesson files before this pass (commit `e7a235d`). "After round 2" means the files as
+steps 1 to 4 left them (commit `3e65aa3`).
 
-- **Grade 7: one taught word was replaced.** "alleviate" is now "evaluate" (word, meaning, word card and three
-  quiz sentences), because alleviate and mitigate mean nearly the same and the game offered one as a wrong option
-  for the other.
-- **Grade 3:** the word card for "glance" now uses it as a verb, as its meaning says.
-- **Kindergarten:** two stored "Which word fits?" questions in All About Me have new wrong options, and 12 stored
-  explanations now put the sentence in quotation marks.
-- **Grade 5:** one wrong option in a stored preposition question changed ("into the" is now "during").
+## The corrections
 
-Every other line of the eight lesson files is the same as before: 681 lines differ from commit `e7a235d`, which
-is the 661 quiz sentences counted below and the 20 lines of these four exceptions.
+### 1. Stored content put back
+
+The pass was meant to change quiz sentences only: not the words taught, their meanings, their kinds, the
+word-card sentences, or any other stored question or explanation. Rounds 1 and 2 had changed 20 such values.
+18 are back as they were on `main`. 2 are kept on purpose, because what `main` had marked a right answer wrong.
+
+| Grade | What rounds 1 and 2 had changed | Now |
+|---|---|---|
+| Grade 7 | The taught word "alleviate" was replaced by "evaluate" (word, meaning and word card). | Put back, 3 values. Its three quiz sentences were not put back, because mitigate fits each of the originals; they are rewritten around alleviate. |
+| Grade 3 | The word card for "glance". | Put back, 1 value: "Take a quick glance at the clock." |
+| Kindergarten | 12 stored explanations were given quotation marks. | Put back, 12 values. |
+| Kindergarten | 3 wrong options in two stored backup questions in All About Me. | 2 put back: "see it" in "My ___ is big." and "wave" in "My ___ is fun." 1 kept: in "My ___ is big." (answer: house) the wrong option "jump" stays replaced by "sing", because "My jump is big." is correct English and `main` marked it wrong. |
+| Grade 5 | 1 wrong option in a stored preposition question. | Kept: in "The plane flew ___ the clouds." (answer: above) the wrong option "into the" stays replaced by "during". On `main` it read "flew into the the clouds", and a child who read past the doubled word chose a correct sentence and was marked wrong. |
+| Grades 1, 2, 4 and 6 | Nothing outside the quiz sentences. | Nothing to put back. |
+
+A script compared every stored value of the eight lesson files with `main`. 672 values differ: 670 quiz sentences
+and the 2 wrong options kept above. Nothing else differs, and `git diff main` shows the same 672 lines.
+
+### 2. Shorter sentences
+
+The same sentences are read aloud in Say It Out Loud and typed from hearing in Write What You Hear, so a long one
+is too hard for a child to say or to write from memory. Two limits were set for each grade, both taken from its
+sentences on `main`: no sentence longer than the longest one there, and an average within two words of the average
+there. Words are counted by splitting a sentence at its spaces.
+
+| Grade | Average on `main` | Average after round 2 | Average now | Longest on `main` | Longest after round 2 | Longest now |
+|---|---|---|---|---|---|---|
+| Kindergarten | 7.08 | 8.54 | 7.74 | 10 | 10 | 10 |
+| Grade 1 | 7.45 | 10.50 | 8.41 | 11 | 16 | 11 |
+| Grade 2 | 8.94 | 13.23 | 10.60 | 14 | 17 | 14 |
+| Grade 3 | 10.40 | 15.43 | 11.97 | 15 | 28 | 14 |
+| Grade 4 | 10.86 | 15.66 | 12.37 | 16 | 30 | 16 |
+| Grade 5 | 10.92 | 16.00 | 12.43 | 17 | 30 | 16 |
+| Grade 6 | 11.80 | 16.40 | 13.43 | 18 | 30 | 18 |
+| Grade 7 | 12.15 | 19.02 | 13.89 | 17 | 35 | 17 |
+
+Both limits hold in every grade. The averages are still above `main`, by 0.66 words in Kindergarten and by 0.96 to
+1.74 words in the other grades. The corrections rewrote 547 sentences: 540 are shorter than they were, 1 is the
+same length, and 6 are one to four words longer because they fix a reader's point.
+
+The wrong options still cannot be chosen in the lesson files, so a short sentence has to keep to one answer by
+its wording. The editors used one clue where there were two, a frame only the answer takes ("too _____ to",
+"compromise on" a middle point), a result only the answer explains, or the near word named in the sentence ("An
+iceberg is massive, but the ocean is vast"). Each change list gives the reason for every sentence.
+
+### 3. The second readers' 67 points
+
+| Grade | Points reported | Fixed | Left |
+|---|---|---|---|
+| Kindergarten | 2 | 2 | 0 |
+| Grade 1 | 7 | 6 | 1 |
+| Grade 2 | 6 | 5 | 1 |
+| Grade 3 | 13 | 9 | 4 |
+| Grade 4 | 7 | 6 | 1 |
+| Grade 5 | 5 | 4 | 1 |
+| Grade 6 | 10 | 9 | 1 |
+| Grade 7 | 17 | 16 | 1 |
+| All | 67 | 57 | 10 |
+
+"Fixed" is each editor's own judgement; no reader has checked it. In Grade 7, 15 points were fixed by rewriting
+and 1 no longer applies (it was about an "evaluate" sentence, which went with the word). The point left in
+Grade 4 is part fixed. The 10 points left are listed under "Faults still open", with 4 more that the corrections
+opened again or that an editor flags.
+
+### 4. Also fixed: sentences the dictation check could not mark fairly
+
+Found during the corrections. `read_score` in `server.py`, which marks Say It Out Loud and Write What You Hear,
+keeps a quotation mark as part of the word and knows figures only up to 12. A sentence with a quoted word or a
+larger figure therefore took marks from a perfect answer. The sentences of this kind that rounds 1 and 2 had
+written were rewritten (Grades 3, 5, 6 and 7). No quiz sentence holds a figure now. Two sentences that are as on
+`main` still quote a word; they are listed below.
 
 ## Questions changed in each grade
 
-"Changed in all" was counted for this summary by comparing each quiz sentence with commit `e7a235d`. The first
-line of each change list gives the round 1 figure only; the "Second round" section of each list gives the final
-one, and they agree with this table.
+Counted by script, by comparing each quiz sentence with `main` and with the files after round 2.
 
-| Grade | Fill the Blank questions | Changed in round 1 | First reader's list | Changed in round 2 (first time) | Changed in all | As they were |
-|---|---|---|---|---|---|---|
-| Kindergarten | 123 | 80 | 17 points | 49 (13) | 93 | 30 |
-| Grade 1 | 120 | 79 | 21 sentences and 1 fault in the game rule | 21 (6) | 85 | 35 |
-| Grade 2 | 126 | 99 | 24 faults | 25 (4) | 103 | 23 |
-| Grade 3 | 120 | 80 | 16 faults | 19 (7) | 87 | 33 |
-| Grade 4 | 120 | 63 | faults in 43 questions | 40 (10) | 73 | 47 |
-| Grade 5 | 120 | 65 | 11 points on 12 sentences | 12 (6) | 71 | 49 |
-| Grade 6 | 120 | 63 | 11 faults | 14 (5) | 68 | 52 |
-| Grade 7 | 120 | 74 | 34 faults | 31 (7) | 81 | 39 |
-| All | 969 | 603 | | 211 (58) | 661 | 308 |
+| Grade | Fill the Blank questions | Differed from `main` after round 2 | Rewritten in the corrections | Differ from `main` now | As on `main` now |
+|---|---|---|---|---|---|
+| Kindergarten | 123 | 93 | 39 | 94 | 29 |
+| Grade 1 | 120 | 85 | 67 | 84 | 36 |
+| Grade 2 | 126 | 103 | 86 | 103 | 23 |
+| Grade 3 | 120 | 87 | 79 | 89 | 31 |
+| Grade 4 | 120 | 73 | 67 | 74 | 46 |
+| Grade 5 | 120 | 71 | 70 | 72 | 48 |
+| Grade 6 | 120 | 68 | 61 | 71 | 49 |
+| Grade 7 | 120 | 81 | 78 | 83 | 37 |
+| All | 969 | 661 | 547 | 670 | 299 |
 
 ## The checker's counts
 
 `python check_blanks.py` lists the questions "to review first".
 
-| Grade | Before | After |
-|---|---|---|
-| Kindergarten | 105 of 123 | 67 of 123 |
-| Grade 1 | 85 of 120 | 29 of 120 |
-| Grade 2 | 31 of 126 | 6 of 126 |
-| Grade 3 | 11 of 120 | 1 of 120 |
-| Grade 4 | 4 of 120 | 2 of 120 |
-| Grade 5 | 3 of 120 | 1 of 120 |
-| Grade 6 | 3 of 120 | 1 of 120 |
-| Grade 7 | 1 of 120 | 1 of 120 |
-| All | 243 of 969 | 108 of 969 |
+| Grade | On `main` | After round 2 | Now |
+|---|---|---|---|
+| Kindergarten | 105 of 123 | 67 of 123 | 86 of 123 |
+| Grade 1 | 85 of 120 | 29 of 120 | 54 of 120 |
+| Grade 2 | 31 of 126 | 6 of 126 | 11 of 126 |
+| Grade 3 | 11 of 120 | 1 of 120 | 1 of 120 |
+| Grade 4 | 4 of 120 | 2 of 120 | 2 of 120 |
+| Grade 5 | 3 of 120 | 1 of 120 | 1 of 120 |
+| Grade 6 | 3 of 120 | 1 of 120 | 1 of 120 |
+| Grade 7 | 1 of 120 | 1 of 120 | 1 of 120 |
+| All | 243 of 969 | 108 of 969 | 157 of 969 |
 
 These numbers are not a measure of the pass. The checker cannot judge meaning. It lists a question when the
 word's own lesson has two or more other words of its kind and the sentence has three or fewer other meaningful
-words, so it rewards long sentences. The game draws wrong options from the whole grade, not the lesson. In
-Kindergarten the count was 58 after round 1 and rose to 67 after round 2, because round 2 cut every question back
-to 10 words or fewer. Many of the 108 still listed are short sentences that were read and judged sound, and of
-the 84 different quiz sentences quoted in the fault tables below the checker lists only 5. The second number the checker prints
-(questions "with rivals") is unchanged in every grade, because no word changed its kind.
+words, so it rewards long sentences. That is why the count rose from 108 to 157 when the corrections made the
+sentences shorter, nearly all of it in Kindergarten and Grade 1, where a sentence of six to eight words has few
+words to count. The game also draws wrong options from the whole grade, not the lesson. The second number the
+checker prints (questions "with rivals") is the same as on `main` in every grade, because no word changed its
+kind.
 
-## What the pass cost: longer sentences
+## Faults still open
 
-A clue that leaves only one answer takes words. Words in a quiz sentence, counted for this summary:
+This is what the editors report as open after the corrections. In every one the keyed answer is correct English.
+**No independent reader has read the corrected sentences.** After each of the two earlier rounds a separate reader
+found faults the editor had missed, so this list is likely to be short of the truth.
 
-| Grade | Average before | Average after | Longest before | Longest after |
-|---|---|---|---|---|
-| Kindergarten | 7.1 | 8.5 | 10 | 10 |
-| Grade 1 | 7.5 | 10.5 | 11 | 16 |
-| Grade 2 | 8.9 | 13.2 | 14 | 17 |
-| Grade 3 | 10.4 | 15.4 | 15 | 28 |
-| Grade 4 | 10.9 | 15.7 | 16 | 30 |
-| Grade 5 | 10.9 | 16.0 | 17 | 30 |
-| Grade 6 | 11.8 | 16.4 | 18 | 30 |
-| Grade 7 | 12.2 | 19.0 | 17 | 35 |
+| Grade | Open | A second answer can be defended | Other (wording, teaching, form, game rule) |
+|---|---|---|---|
+| Kindergarten | 2 | 1 | 1 |
+| Grade 1 | 1 (9 questions) | 0 | 1 |
+| Grade 2 | 1 | 0 | 1 |
+| Grade 3 | 4 | 0 | 4 |
+| Grade 4 | 1 (3 questions) | 1 | 0 |
+| Grade 5 | 1 (a stored question outside the 120) | 1 | 0 |
+| Grade 6 | 1 (9 questions) | 0 | 1 |
+| Grade 7 | 3 (9 questions) | 3 | 0 |
+| All | 14 | 6 | 8 |
 
-The same sentences are used in four other steps, so those steps show the longer wording too: Meaning Match,
-Spell It, and the two units the game builds from every vocabulary sentence, Say It Out Loud (the child reads the
-sentence aloud) and Write What You Hear (the child types the whole sentence from hearing it). The change lists
-mention the first two. None of the four was reviewed in this pass, and whether a sentence of 28 to 35 words is
-fair to read aloud or to type from dictation was not looked at by anyone.
+### Kindergarten
 
-## Faults the independent readers still report
+- **A stored backup question in All About Me, put back on purpose, so open again.** "My ___ is fun." (answer:
+  teddy) offers "wave" again, as on `main`. "My wave is fun." is weak but correct English. Round 2 had swapped the
+  option for "eat"; the question on `main` was not plainly wrong, so it was put back. Changing it is a one-word
+  edit if the owner wants it.
+- **ball, a reader's side note, not a second answer.** "A _____ is a round toy that bounces." is also used by
+  Meaning Match, where the sentence states the meaning it asks for. Left as it is.
 
-These come from the second independent read, after round 2. They are reported here as the readers gave them, with
-each reader's own rating word; the ratings are not on one scale across grades. None has been fixed. In every one
-the keyed answer is correct English; the fault is that another option can also be defended, or the wording or
-teaching is weak. "When X is drawn" means the fault shows only in the plays where the game happens to offer X.
+### Grade 1
 
-| Grade | Points still reported | A second answer can be defended | Other (wording, teaching, form, game rule) |
+- **up, down and fast: the game rule, 9 questions.** These are the only three adverbs in Grade 1, so the game
+  draws their wrong options from all 39 other words, and most screens can be answered by grammar alone. No wording
+  fixes it. It needs a change to `vocab_items` in `server.py`.
+
+### Grade 2
+
+- **sparkling, a wording point; no other word fits.** "I cleaned my room until the window was _____." Cleaning a
+  room does not end when the window sparkles. Left, because it is the sentence on `main` and the corrections
+  changed original sentences only where a second answer can be defended. The reader's wording is in grade_2.md
+  for the owner to take: "I wiped the dirty window until it was sparkling in the sun."
+
+### Grade 3
+
+None of the four is a second answer.
+
+- **vanish and gather: the meaning shown does not match, 3 questions.** "The snowman will _____ when the warm
+  spring sun comes out." (vanish is taught as "to disappear suddenly"; a snowman melts over days.) "Please _____
+  close together on the carpet for story time." and "Dark clouds began to _____ into one big grey blanket over the
+  lake." (gather is taught as "to bring things together in one place"; both use the sense "to come together".)
+  The snowman sentence is as on `main`, and both gather sentences on `main` used that sense too, so the pass did
+  not bring it in. A fix means dropping those scenes or widening the two meanings on the word cards, and meanings
+  were outside the pass.
+- **glance and sturdy: the blank is the first word, so the options show without a capital, 2 questions.**
+  "_____ at your work before you hand it in." and "_____ hiking boots protect your feet on rocky trails." Both are
+  as on `main`. The glance sentence also tells a child that a quick look at their work is enough, and it is the
+  one Grade 3 question `check_blanks.py` lists.
+- **explain: all three questions have the frame "_____ to [someone] why", and none shows "how".** A child can
+  answer from the pattern. "How" was tried and dropped, because "describe how beavers build dams" is good English,
+  so a "how" sentence lets describe in.
+- **sort: "trash" leans American.** "We _____ our garbage into recycling, compost and trash." As on `main`. The
+  reader's wording is ready if the owner wants it: "We _____ our waste into recycling, compost and garbage."
+
+### Grade 4
+
+- **examine and observe, the reader's "thin" rating, 3 questions. Part fixed.** The weakest question (a leaf
+  under a magnifying glass) was replaced by "Mom will _____ my scraped knee for bits of gravel before she cleans
+  it." The other two were only shortened and keep the frame "examine each X for Y": "Before the bike trip, Dad
+  will _____ each tire for tiny holes." and "The librarian will _____ each returned book for torn pages." Observe
+  is still a thin case there. The reader says a teacher would prefer examine, and wording cannot close it for
+  certain. The sure fix is a pair never offered together, in `vocab_items` in `server.py`.
+
+### Grade 5
+
+- **A stored backup question in Prepositions and Commas, outside the 120.** "Which preposition tells WHEN? 'My
+  birthday is ___ July.'" with the options above, under, near, in. "Near" is used for time ("near Christmas"), and
+  the explanation says the others tell where. Left as on `main`: it is stored content, and it is not plainly
+  wrong, since "in" is the only natural answer and the reader rated the point low. To fix it, change the one
+  option "near" to "beside" or "behind"; the explanation is then true of every option.
+
+### Grade 6
+
+- **The nine noun questions (compassion, consensus, phenomenon).** Grade 6 has only 3 nouns, so their wrong
+  options come from all 39 other words and are nearly always adjectives and verbs. These questions test the kind
+  of word more than its meaning. Rewording cannot fix it; it needs more Grade 6 nouns (a change to the taught
+  words) or a change to `vocab_items` in `server.py`. The editor reports that no second answer fits any of the
+  nine now.
+
+### Grade 7
+
+- **substantial and significant, 2 questions.** Both are rewritten and shorter: "Mateo asked for a thin slice of
+  pie, but Grandma cut him a _____ one." and "The junk mail was worthless, but the pile was _____: it filled two
+  garbage bags." "Significant" in its everyday sense of "sizeable" can still be defended, and the card for
+  substantial itself says "large in amount or importance". Wording cannot close this pair.
+- **alleviate and mitigate, 6 questions, opened again by putting the word back.** With alleviate a Grade 7 word
+  again, the two verbs are in the same pool, and one is offered as a wrong option for the other in about 27 plays
+  in 100. The six sentences are split by what is eased: alleviate takes an ache, a sore throat and an itch, and
+  mitigate takes the harm or damage from a fall, from wind and from a flood. That follows both word cards, but
+  dictionaries give "alleviate" as a meaning of mitigate, so a second answer can still be defended. This point is
+  not on the second reader's list, because that reader saw the files with evaluate in them.
+- **contradict and discredit, the reader's "weak" rating, 1 question.** Counted as fixed above: "The two signs
+  _____ each other: one says the rink is open, the other says closed." A reader who holds that any disagreement
+  weakens trust can still argue for discredit, weakly.
+
+All three need the same fix: a list of pairs never offered together, in `vocab_items` in `server.py`.
+
+### Also true of the files now
+
+- Each change list has its own list of thinner cases that its editor flags ("Still open", "Still weak" or "Still
+  close" in its corrections). They are not repeated here, and they are the first place for a reader to look.
+- Two sentences that are as on `main` still quote a word, which the dictation check counts with its quotation
+  marks: "Her text message was ambiguous: did 'fine' mean she was happy or upset?" (Grade 6) and "A school poster
+  that calls the other team 'pure evil' is a silly example of propaganda." (Grade 7).
+- The form point about glance and sturdy holds for two more sentences that are as on `main`, found by script:
+  "_____ for the class picture!" (smile, Grade 1) and "_____ students ask lots of questions on a field trip to the
+  museum." (inquisitive, Grade 4).
+
+## What rewording cannot fix
+
+The editors and the readers arrive at the same three changes outside the lesson sentences. None was made in this
+pass, because `server.py` and the word lists were outside it.
+
+- **Pairs never to offer together.** Some words in the same grade overlap in real use, so no sentence closes
+  them for certain: for example examine / observe, classify / organize and vast / massive (Grade 4), cooperate /
+  compromise (Grade 5), assert / emphasize and plausible / credible (Grade 6), substantial / significant and
+  alleviate / mitigate (Grade 7). The corrections closed several of these by wording, but the two words of each
+  pair can still be offered together. Each change list names its pairs. The fix is a short list of pairs in the
+  lesson data, read by `vocab_items`.
+- **Kinds with too few words.** When a word has fewer than three others of its kind, its wrong options come from
+  every word in the grade and can be ruled out by grammar: the adverbs up, down and fast in Grade 1, and the
+  three nouns in each of Grade 5 and Grade 6 (9 questions in each case). The fix is to draw from the word's own
+  lesson, or to add words of that kind.
+- **Stored wrong options.** With a stored list of wrong options for each sentence, the sentences could go back
+  to their length on `main`.
+
+Until one of these is done, adding any word to a grade can reopen questions that are sound today, because the
+new word joins the pool of wrong options.
+
+## Not done
+
+- No teacher has reviewed the questions, and nothing was tried with children.
+- No independent reader has read the 547 sentences the corrections rewrote. Each was read by the editor who wrote
+  it, against the words it can be offered with.
+- The faults in "Faults still open" have not been fixed.
+- The questions were not played in the running game or heard in its voice.
+- Meaning Match, Spell It, Say It Out Loud and Write What You Hear use the same sentences. The corrections looked
+  at their length, and at quoted words and figures for the dictation check, and at nothing else. No child has
+  tried to say or type them. Some of the short clues are the word card's own wording, which makes those Meaning
+  Match questions easier (noted in grade_6.md and grade_7.md), and some sentences hold words that are hard to
+  spell from hearing (listed in kindergarten.md and grade_2.md).
+- Facts in the new sentences come from general knowledge and were not looked up (grade_3.md and grade_4.md list
+  the ones they used). The one a reader found wrong, the squirrels in Grade 3, is fixed.
+- `server.py` was not changed.
+
+## Checks on the finished files
+
+| Command | Result |
+|---|---|
+| `python validate_content.py` | OK: 8 file(s) valid |
+| `python check_blanks.py` | the "Now" column above |
+| `python test_starter.py` | all setup checks passed |
+| `python test_game.py` | all checks passed (8 grade files); listening and speaking checks passed; the voice test was skipped because no local voice is installed on the machine that ran it |
+| the script below | 670 quiz sentences and 2 other values differ from `main`; both length limits hold in every grade |
+
+No test needed changing. Scripts also checked that each quiz sentence holds its word exactly once, that no
+sentence is used twice in a grade, that none holds a figure, and that every sentence quoted under "Faults still
+open" is in the lesson files as quoted.
+
+The comparison with `main` and the length table can be run again from the project folder:
+
+```python
+import json, subprocess
+from pathlib import Path
+
+def values(x, place=()):   # every stored value, with its place in the file
+    if isinstance(x, (dict, list)):
+        for k, v in (x.items() if isinstance(x, dict) else enumerate(x)):
+            yield from values(v, place + (k,))
+    else:
+        yield place, x
+
+def quiz(p):               # units, n, "words", n, 2, n: an example sentence of a word, but not its word card
+    return len(p) == 6 and p[0] == "units" and p[2] == "words" and p[4] == 2 and p[5] >= 1
+
+for f in sorted(Path("curriculum").glob("grade_*.json")):
+    show = subprocess.run(["git", "show", f"main:curriculum/{f.name}"], capture_output=True, check=True)
+    old, new = dict(values(json.loads(show.stdout.decode("utf-8")))), dict(values(json.loads(f.read_text(encoding="utf-8"))))
+    differ = {p for p, _ in set(old.items()) ^ set(new.items())}
+    a, b = ([len(d[p].split()) for p in d if quiz(p)] for d in (old, new))
+    print(f"{f.stem}: {sum(map(quiz, differ))} quiz sentences and {len(differ) - sum(map(quiz, differ))} other values differ;"
+          f" main {sum(a) / len(a):.2f} and {max(a)}, now {sum(b) / len(b):.2f} and {max(b)}")
+    assert max(b) <= max(a) and abs(sum(b) / len(b) - sum(a) / len(a)) <= 2
+```
+
+## Record: what the second independent read reported
+
+This is the list from the second independent read (step 4), kept as it was written before the corrections.
+**It does not describe the lesson files now.** It quotes the questions as they stood after round 2. Most of those
+sentences have since been rewritten, 57 of the 67 points are fixed, and Grade 7 teaches alleviate again, not
+evaluate. The corrections at the end of each change list give the result point by point.
+
+The points are given as the readers gave them, with each reader's own rating word; the ratings are not on one
+scale across grades. "When X is drawn" means the fault shows only in the plays where the game happens to offer X.
+One point can cover several questions.
+
+| Grade | Points reported | A second answer can be defended | Other (wording, teaching, form, game rule) |
 |---|---|---|---|
 | Kindergarten | 2 | 2 | 0 |
 | Grade 1 | 7 | 5 | 2 |
@@ -133,8 +376,6 @@ teaching is weak. "When X is drawn" means the fault shows only in the plays wher
 | Grade 6 | 10 | 7 | 3 |
 | Grade 7 | 17 | 12 | 5 |
 | All | 67 | 49 | 18 |
-
-One point can cover several questions, so the number of questions touched is higher than 67.
 
 ### Kindergarten
 
@@ -264,45 +505,3 @@ touches 10 more.
 | Wording only | Academic Words II | contradict | Even when you are sure a speaker is wrong, it is polite to wait until she finishes before you _____ her by saying the opposite. | "contradict her by saying the opposite" says the same thing twice. | None given. |
 | Wording only | Academic Words II | significant | Learning to skate backward took only an afternoon, but it was a _____ day for our new player, one she still talks about. | "it" has nothing to refer to. | "... but the day she managed it was a _____ one for our new player ..." |
 | Pattern, weak, 10 questions | Academic Words I; Words for Arguments and Evidence; Words for Change and Community | articulate (2), impartial (2), equitable (2), inclusive (1), unprecedented (3) | Every question where "an" stands directly before the blank. | 13 of the 19 other adjectives need "a", so in about 3 draws in 10 all three wrong options are ungrammatical and the child can answer without knowing the word. Worst for unprecedented, where all three sentences have it. | None given. |
-
-## What rewording cannot fix
-
-The editors and the readers arrive at the same three changes outside the lesson sentences. None was made in this
-pass, because `server.py` and the word lists were outside it.
-
-- **Pairs never to offer together.** Some words in the same grade overlap in real use, so no sentence closes
-  them for certain: for example classify / organize, vast / massive and observe / examine (Grade 4), cooperate /
-  compromise (Grade 5), assert / emphasize (Grade 6), substantial / significant (Grade 7). Each change list names
-  its pairs. The fix is a short list of pairs in the lesson data, read by `vocab_items`.
-- **Kinds with too few words.** When a word has fewer than three others of its kind, its wrong options come from
-  every word in the grade and can be ruled out by grammar: the adverbs up, down and fast in Grade 1, and the
-  three nouns in each of Grade 5 and Grade 6 (9 questions in each case). The fix is to draw from the word's own
-  lesson, or to add words of that kind.
-- **Stored wrong options.** With a stored list of wrong options for each sentence, the sentences could be as
-  short as they were before this pass.
-
-Until one of these is done, adding any word to a grade can reopen questions that are sound today, because the
-new word joins the pool of wrong options.
-
-## Not done
-
-- No teacher has reviewed the questions, and nothing was tried with children.
-- The faults in the section above have not been fixed.
-- The questions were not played in the running game or heard in its voice.
-- Meaning Match, Spell It, Say It Out Loud and Write What You Hear use the same sentences and were not reviewed.
-- Facts in the new sentences come from general knowledge and were not looked up (grade_4.md lists the ones it
-  used; a Grade 3 reader has already found one that is wrong, the squirrels).
-- The opening lines of each change list, and some notes in their first halves, describe round 1 only. Where a
-  "Second round" section disagrees with them, the second round is current.
-
-## Checks on the finished files
-
-| Command | Result |
-|---|---|
-| `python validate_content.py` | OK: 8 file(s) valid |
-| `python check_blanks.py` | the "After" column above |
-| `python test_starter.py` | all setup checks passed |
-| `python test_game.py` | all checks passed (8 grade files); listening and speaking checks passed; the voice test was skipped because no local voice is installed on the machine that ran it |
-
-No test needed changing. Each sentence quoted in the tables above was checked by script to be in the lesson files
-as quoted.

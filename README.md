@@ -240,3 +240,5 @@ your child's name or their save file.
 - Shop and buddy pictures are Microsoft Fluent Emoji (MIT licence).
 - Programs and models the starter downloads have their own licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 - Developers: see [DEVELOPERS.md](DEVELOPERS.md).
+- The Fill the Blank questions were reworked by AI editors and readers, not by a teacher: what changed, and the
+  faults still open, are in [docs/content-pass/](docs/content-pass/README.md).

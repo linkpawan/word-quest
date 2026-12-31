@@ -1,6 +1,6 @@
 # Grade 7: Fill the Blank content pass
 
-74 of 120 Fill the Blank sentences changed; 46 left as they were. Only `curriculum/grade_7.json` was edited, and only example sentences inside it.
+83 of the 120 Fill the Blank sentences now differ from the original file (`main`); 37 are as they were. Only `curriculum/grade_7.json` was edited, and only quiz sentences inside it: every taught word, meaning, part of speech and word card is the original. This file is a history in three parts: round 1 (74 sentences changed), 'Second round' (81 changed, and one taught word replaced), and 'Corrections' at the end, which put the word back, cut the sentences to 17 words or fewer and is the state of the file now. Where an earlier part disagrees with 'Corrections', 'Corrections' is right: most 'New' sentences in the first two parts have since been replaced by shorter ones.
 
 ## How to read this list
 
@@ -755,3 +755,607 @@ The changed sentences follow, lesson by lesson.
 - Each new sentence contains its keyed word exactly once, so the blank cannot give the answer away.
 - `test_game.py` was not run in this round.
 - The file was edited as text, one sentence at a time, so nothing else in it moved.
+
+## Corrections: the taught word restored, shorter sentences, the readers' remaining faults
+
+Done by one AI editor (Claude) after the second independent read. **No independent reader and no teacher has read
+the sentences in this section**, and they were not played in the game or heard in its voice. Everything above this
+heading is history; this section is the state of the file now.
+
+The first two rounds made every question harder to answer two ways, and left three problems:
+
+1. Round 2 replaced a taught word (alleviate became evaluate), which the pass was not meant to do.
+2. The sentences grew from an average of 12.2 words to 19.0, with two of 35. The same sentences are read
+   aloud in Say It Out Loud and typed from hearing in Write What You Hear.
+3. The second independent reader still listed 17 points for Grade 7 (in `README.md`).
+
+### Restored
+
+- **alleviate is a Grade 7 word again.** The word, its meaning ('to make a problem or pain less severe') and its word card
+  ('A cold cloth helped alleviate his headache.') are as on `main`. The original was not wrong, so there was no reason to keep the
+  replacement; that alleviate and mitigate overlap is a fault in how the game draws wrong options, not in the
+  word list. The three evaluate sentences are gone with the word.
+- The three quiz sentences alleviate had on `main` were **not** put back, because mitigate fits each of them (the
+  first reader's faults 1, 2 and 3). They are rewritten around alleviate; see the three entries under
+  'alleviate' below.
+- Nothing else needed restoring. A script compared the file with `main`: apart from the quiz sentences, the two
+  are identical (every word, meaning, part of speech, word card, teaching panel, stored question and writing task).
+
+### Sentence length
+
+Words in a quiz sentence (split on spaces, the way `README.md` counted them):
+
+| | Average | Longest |
+|---|---|---|
+| On `main` | 12.15 | 17 |
+| After round 2, before these corrections | 19.02 | 35 |
+| Now | 13.89 | 17 |
+
+The limits set for this correction: no sentence longer than the longest on `main` (17 words), and an average
+within two words of the average on `main`. Both hold.
+
+- 70 of the 120 sentences were over 17 words. All 120 are now 17 words or fewer.
+- 78 sentences were rewritten in this correction. 77 of them are shorter than they were; the other one
+  (proponent, 14 words before and after) was changed for a reader's fault, not for length.
+- 5 sentences from rounds 1 and 2 were short enough and sound, and stand as they were
+  (contend, initiative, rebuttal, skeptical, unanimous). 37 sentences are as on `main`; 83 differ from it.
+
+How the sentences got shorter without letting a second word back in:
+
+- **A situation that makes the rival false, not a clause added to deny it.** Most long sentences had a second
+  half that existed to shut out one rival. The new ones choose a subject the rival cannot describe: a pile of
+  worthless junk mail cannot be significant, a habit like nail biting is not substantial, a squirrel is not
+  renewable.
+- **A short frame that carries the contrast.** 'Common ... but not _____' and 'not just common ... but _____'
+  (ubiquitous), 'rare ... but not _____' (unprecedented), 'small but _____' (significant), '_____, not equal'
+  (equitable), 'not fair, but ... _____' (inclusive), 'too _____ to resist' (compelling).
+- **Less quoted speech.** Three rewritten sentences lost their quotation marks ('I was wrong,', the thin-ice
+  argument and 'bad air'), which are awkward to say aloud and to type from hearing. One sentence from `main`
+  still quotes two words ('pure evil').
+
+### 'An' before the blank
+
+The second reader's pattern fault: in 10 questions 'an' stood directly before the blank, and 13 of the 19 other
+adjectives need 'a', so a child could often answer by grammar. No question has 'an' directly before the blank
+now. ('A' stands before the blank in some questions; it shuts out at most 7 of the 19, so meaning still decides.)
+
+### The second reader's 17 points
+
+| Reader's rating | Answer | What was wrong | The question now | Result |
+|---|---|---|---|---|
+| Clear | mitigate | acknowledge fitted 'it can _____ the harm they do to a friendship' | Sandbags cannot stop a flood, but they can _____ the damage to our basement. | Fixed |
+| Arguable | proponent | repercussion fitted 'As a _____ of the new bike lane, Lena spoke ...' | Lena, a _____ of the new bike lane, urged the council to build it. | Fixed |
+| Arguable | prevalent | substantial could be defended; 35 words | Nail biting is _____ in our class: about six in ten of us do it. | Fixed |
+| Arguable | equitable | pragmatic could be defended; 35 words | Giving every class ten laptops is equal and practical but not _____: bigger classes need more. | Fixed |
+| Arguable | unanimous | 'Tonight' let unprecedented in | As usual, our family's choice of pizza was _____: all five of us wanted mushrooms. | Fixed |
+| Arguable | articulate | 'more coherent about my feelings' is ordinary English | Omar used to mumble, but drama club made him _____: he says exactly what he means. | Fixed |
+| Arguable, 2 questions | substantial | significant also means sizeable | Both are shorter (the pie; a pile of worthless junk mail). | **Left.** Wording narrows this pair and cannot close it; see 'Still open'. |
+| Weak | compelling | 'a coherent case' is a common phrase | I planned to say no, but Ahmed's argument was too _____ to resist. | Fixed |
+| Weak | justify | corroborate ('to confirm') fitted | In math, you _____ each step by giving a reason for it. | Fixed |
+| Weak | acknowledge | contend fitted; the sense was 'thank in public' | I did not want to _____ that I was lost, but Dad already knew. | Fixed |
+| Weak | rebuttal | perspective fitted | In her _____, Dana showed point by point why the trip was not too expensive. | Fixed |
+| Weak | contradict | two reports can be said to discredit each other | The two signs _____ each other: one says the rink is open, the other says closed. | Fixed as far as wording can: signs only say things, but see 'Still open'. |
+| Wording | reputable | stiff; 'her' came too early | We chose a _____ plumber whose customers have praised her work for twenty years. | Fixed |
+| Wording | evaluate | 'listed ... whether' | The sentence is gone with the word. | No longer applies |
+| Wording | contradict | 'contradict her by saying the opposite' | Mom said it was bedtime, and I knew better than to _____ her. | Fixed |
+| Wording | significant | 'it' referred to nothing | Mia scored only once, but that goal was _____ to us: it won the final. | Fixed |
+| Pattern, 10 questions | articulate, impartial, equitable, inclusive, unprecedented | 'an' before the blank | None has it now. | Fixed |
+
+15 fixed by rewriting, 1 no longer applies, 1 left.
+
+### Still open
+
+- **alleviate / mitigate are in the same pool again.** Both are verbs, so the game offers one as a wrong option
+  for the other in about 27 questions in 100 (3 draws from 11). The six sentences are now split by what is
+  eased: alleviate takes a pain the body feels (an ache, a sore throat, an itch), and mitigate takes the harm or
+  damage that an event does (a fall, wind, a flood). That follows the two word cards and ordinary usage, but
+  dictionaries give 'alleviate' as a meaning of mitigate, so a reader can still defend the other word. This is
+  the first reader's faults 1 to 3 and 14 to 16 again, narrowed and not closed. The certain fix is the
+  never-offer-together list in `vocab_items` (`server.py`), which this pass may not edit.
+- **substantial / significant.** The card for substantial says 'large in amount or importance', so it overlaps
+  significant by definition. The same list is the fix.
+- **ubiquitous / prevalent.** All three ubiquitous sentences still turn on the step from 'common' to
+  'everywhere', and all three prevalent sentences on 'most, not all'.
+- **equitable.** All three sentences rest on one contrast, equal against what each person needs. That is the
+  meaning, but it is little variety. The inclusive sentence about a class still names equitable.
+- **contradict / discredit, corroborate / justify, acknowledge / corroborate.** A reader who presses the loose
+  card wording ('to confirm') or says that any disagreement weakens trust can still argue these. They are weak.
+- **Meaning Match** shows the same sentences, and a short sentence with one strong clue sometimes nearly states
+  the meaning (for example 'anyone may join' for inclusive). Not reviewed here.
+- **`README.md` in this folder** was brought up to date after these corrections. It keeps the table of 17 points
+  as a record, under "Record: what the second independent read reported".
+
+### Checks
+
+- `python validate_content.py`: OK: 8 file(s) valid
+- `python check_blanks.py`, Grade 7 line: Grade 7: 1 of 120 Fill the Blank questions to review first (102 have
+  rivals, whatever the sentence length). The one it lists is still 'Overfishing can _____ the cod in the ocean',
+  as on `main`.
+- A script for this correction asserts: longest sentence 17 (limit 17); average 13.89 (limit 14.15); the
+  file equals `main` in everything but quiz sentences; each quiz sentence contains its word exactly once, and
+  never as the first word.
+- `test_game.py` and `test_starter.py` were not run in this correction.
+- The file was edited as text, one string at a time, so nothing else in it moved.
+
+### The 78 rewritten sentences
+
+'Before' is the sentence as it stood after the second round. The number is its length in words.
+
+#### Academic Words I
+
+**ubiquitous** (adjective)
+
+- Before (19): Recycling bins are more than just common in our school; they are _____, with one in every single classroom.
+- Now (16): Recycling bins are not just common at our school but _____: every single room has one.
+- Why: 'Not just common ... but' still rules out prevalent, which only means common, and 'every single room' is everywhere.
+
+**ubiquitous** (adjective)
+
+- Before (26): Mosquitoes are rare at the cottage in April, common in May and _____ by late June, when they are on every path and in every room.
+- Now (16): Mosquitoes at the cottage are rare in April, common in May and _____ by late June.
+- Why: The steps rare, common, _____ need a word stronger than common, so prevalent is out. The clause about paths and rooms is gone.
+
+**ubiquitous** (adjective)
+
+- Before (28): Phones were once unusual at school and then common; now they are _____, with one in every backpack, on every bus and at every table in the library.
+- Now (14): Traffic lights are common in our town but not _____: my street has none.
+- Why: New subject. 'Common ... but not _____' cannot take prevalent (common but not common), and a street with none shows 'not everywhere'. This one tests the word from the other side.
+
+**pragmatic** (adjective)
+
+- Before (20): Instead of arguing about the perfect plan, Ravi suggested a _____ solution: not ideal, but simple enough to start today.
+- Now (16): Ravi's plan was not perfect, but it was _____: cheap, simple and ready to start today.
+- Why: 'Not perfect, but ... cheap, simple and ready to start' is practical. It is not complete (comprehensive), and nobody is being convinced (compelling).
+
+**pragmatic** (adjective)
+
+- Before (27): My aunt is _____: before a road trip she skips the fancy plans and packs what we will really need, like snacks, a charger, and a map.
+- Now (12): My _____ aunt buys boots for warmth and price, not for looks.
+- Why: New example. Choosing boots for warmth and price, not looks, is a practical choice; no other adjective for a person fits it.
+
+**pragmatic** (adjective)
+
+- Before (21): Our star goalie was exhausted, so the coach took a _____ approach and played the rested backup in the final period.
+- Now (16): We could not afford new nets, so the _____ fix was to patch the old ones.
+- Why: New example. The old one (a coach, a rested goalie, time on the ice) sat very near the word card for equitable. 'Could not afford ..., so' asks for the realistic fix, and patching is not a complete (comprehensive) one.
+
+**tenacious** (adjective)
+
+- Before (20): We pulled it out three times, but the _____ little weed kept growing back through the crack in the sidewalk.
+- Now (14): That _____ squirrel tried all morning to reach the bird feeder and finally did.
+- Why: New subject. A weed that 'kept growing back' can be argued to be renewable. One squirrel that tries all morning and gets there shows only not giving up.
+
+**tenacious** (adjective)
+
+- Before (27): Ms. Arsenault was _____: when her first four ways of explaining fractions did not work, she tried a fifth and then a sixth instead of giving up.
+- Now (15): Ms. Arsenault is _____: when four ways of explaining fractions failed, she tried a fifth.
+- Why: Four ways failed, so she is not being praised as articulate; trying a fifth is refusing to give up.
+
+**alleviate** (verb) (the word was evaluate)
+
+- Before (21): Before choosing a new bike, _____ each one: try the brakes, compare the prices and decide which is the best value.
+- On `main` (11): Opening the windows helped _____ the stuffy heat in the portable.
+- Now (14): A warm bath can _____ the ache in your legs after a long hike.
+- Why: The taught word is alleviate again (see 'Restored' above). The object is an ache the body feels: the 'pain' half of the alleviate card, and the place where English does not say mitigate.
+
+**alleviate** (verb) (the word was evaluate)
+
+- Before (27): After the fun fair, our class met to _____ it: we listed what had worked well, what had gone wrong and whether it was worth doing again.
+- On `main` (13): Talking to a friend can _____ the stress you feel before an exam.
+- Now (12): Honey in warm tea can _____ the pain of a sore throat.
+- Why: As above: a pain, eased.
+
+**alleviate** (verb) (the word was evaluate)
+
+- Before (19): Our teacher will use a checklist to _____ our posters and give each one a mark out of ten.
+- On `main` (12): The city added two more buses to _____ crowding during rush hour.
+- Now (12): Cool lotion helped _____ the itch of my mosquito bites at camp.
+- Why: As above: an itch, eased.
+
+**articulate** (adjective)
+
+- Before (20): In the debate, Mei gave an _____ answer: she put even her most complicated idea into a few clear words.
+- Now (16): Mei is so _____ that she can put any tricky idea into a few clear words.
+- Why: No 'an' before the blank now. The subject is a person, and the clue is putting an idea into clear words, which is the skill on the card.
+
+**articulate** (adjective)
+
+- Before (22): I used to struggle to find the right words, but writing a draft first helped me become more _____ about my feelings.
+- Now (16): Omar used to mumble, but drama club made him _____: he says exactly what he means.
+- Why: Reader's fault: 'more coherent about my feelings' is ordinary English. Now mumbling is set against saying exactly what you mean, which is about speaking clearly, not about logic.
+
+**articulate** (adjective)
+
+- Before (18): An _____ letter to the council explained the danger so clearly that they agreed to fix the crosswalk.
+- Now (16): Toddlers know what they want but are not yet _____ enough to say it in words.
+- Why: No 'an' before the blank now. Knowing what you want and not being able to say it in words is lacking the skill the card names.
+
+**mitigate** (verb)
+
+- Before (19): The farmers built a windbreak of spruce trees to _____ the harm that strong winds do to their soil.
+- Now (15): Farmers plant rows of spruce to _____ the harm that strong winds do to soil.
+- Why: Same idea, fewer words: the object is 'the harm' that something does, as on the mitigate card.
+
+**mitigate** (verb)
+
+- Before (18): An honest apology cannot undo unkind words, but it can _____ the harm they do to a friendship.
+- Now (14): Sandbags cannot stop a flood, but they can _____ the damage to our basement.
+- Why: Reader's clear fault: an apology can also acknowledge harm. Sandbags cannot admit anything (the reader's own suggestion), and 'cannot stop ..., but can' asks for making the damage smaller.
+
+**substantial** (adjective)
+
+- Before (26): The sticks the storm blew into our garden were small and worth nothing, but the pile they made was _____: it stood taller than the fence.
+- Now (16): A granola bar is not enough; hikers need a more _____ breakfast before a long climb.
+- Why: 'Not enough ... a more _____ breakfast' is about amount. 'A more significant breakfast' is not English.
+
+**substantial** (adjective)
+
+- Before (23): Mateo asked for only a thin slice of pie, but Grandma cut him a _____ one, nearly a quarter of the whole pie.
+- Now (15): Mateo asked for a thin slice of pie, but Grandma cut him a _____ one.
+- Why: The second half of the sentence is gone. 'Thin ..., but' asks for the opposite of thin.
+
+**substantial** (adjective)
+
+- Before (25): A granola bar would not have kept the hikers going until lunch; they needed a _____ breakfast, with big bowls of porridge and second helpings.
+- Now (15): The junk mail was worthless, but the pile was _____: it filled two garbage bags.
+- Why: Less stiff (the reader's remark). 'Worthless' rules out important or meaningful, and two garbage bags is an amount.
+
+#### Academic Words II
+
+**coherent** (adjective)
+
+- Before (24): After the long bus ride, I was too sleepy to give a _____ answer; my sentences did not connect to each other at all.
+- Now (16): I was too sleepy to give a _____ answer; my words came out in a jumble.
+- Why: 'In a jumble' is not connected. 'A' before the blank keeps articulate out.
+
+**coherent** (adjective)
+
+- Before (19): The group turned their scattered notes into a _____ presentation in which each idea led clearly to the next.
+- Now (15): Our notes were scattered, but our talk was _____: each idea led to the next.
+- Why: Scattered notes against 'each idea led to the next'.
+
+**coherent** (adjective)
+
+- Before (28): Our first plan for the bake sale was a jumble of unrelated ideas, so we rewrote it as a _____ one with every step in a logical order.
+- Now (16): The pages were out of order, so the story was not _____ until we sorted them.
+- Why: New example. All the pages are there, so the story is not incomplete (comprehensive); it is out of order until sorted.
+
+**proponent** (noun)
+
+- Before (14): As a _____ of the new bike lane, Lena spoke at the council meeting.
+- Now (14): Lena, a _____ of the new bike lane, urged the council to build it.
+- Why: Reader's fault: 'As a repercussion of the new bike lane, Lena spoke ...' made sense, and nothing said Lena was in favour. The blank now names Lena herself, and she urges the council to build the lane. (This sentence was as on main until now.)
+
+**contradict** (verb)
+
+- Before (27): My little brother loves to _____ me: if I say the soup is hot, he says it is cold, even though he knows nobody will believe him.
+- Now (14): My little brother loves to _____ me: if I say hot, he says cold.
+- Why: Hot against cold is saying the opposite. Nothing in it is about trust, so discredit has no hold.
+
+**contradict** (verb)
+
+- Before (25): Even when you are sure a speaker is wrong, it is polite to wait until she finishes before you _____ her by saying the opposite.
+- Now (13): Mom said it was bedtime, and I knew better than to _____ her.
+- Why: Reader's wording fault ('contradict her by saying the opposite' said one thing twice). New, short example: Mom says one thing, and I know better than to say the opposite.
+
+**contradict** (verb)
+
+- Before (19): The two reports _____ each other: one says the pond is warming, and the other says it is cooling.
+- Now (16): The two signs _____ each other: one says the rink is open, the other says closed.
+- Why: Reader's weak fault: two reports that disagree can be said to discredit each other. Two signs are not witnesses anyone trusts; they simply say opposite things.
+
+**significant** (adjective)
+
+- Before (23): Learning to skate backward took only an afternoon, but it was a _____ day for our new player, one she still talks about.
+- Now (15): Mia scored only once, but that goal was _____ to us: it won the final.
+- Why: Reader's wording fault ('it' referred to nothing). New example: one goal, small in number and important in result. 'Significant to us' is English; 'substantial to us' is not.
+
+**significant** (adjective)
+
+- Before (23): The drop in litter was small, but it was _____ to the eco-club: it meant that the new bins were starting to work.
+- Now (15): The drop in litter was small but _____: it showed that the new bins work.
+- Why: 'Small but' rules out substantial (large); 'it showed' points to meaning.
+
+**justify** (verb)
+
+- Before (20): Can you _____ spending all your savings on one video game, or do you have no good reason for it?
+- Now (15): Can you _____ spending all your savings on one game? Give me one good reason.
+- Why: 'Give me one good reason' decides it.
+
+**justify** (verb)
+
+- Before (18): Angry drivers wanted reasons, so the council had to _____ the new parking fees at the public meeting.
+- Now (13): Drivers demanded reasons, so the council had to _____ the new parking fees.
+- Why: 'Demanded reasons' decides it.
+
+**justify** (verb)
+
+- Before (13): In math, you _____ each step by showing how you got the answer.
+- Now (12): In math, you _____ each step by giving a reason for it.
+- Why: Reader's weak fault: corroborate (its card ends 'to confirm') fitted 'by showing how you got the answer'. 'By giving a reason for it' is justifying, not adding evidence. (This sentence was as on main until now.)
+
+**comprehensive** (adjective)
+
+- Before (18): The doctor did a _____ check-up before the sports season, testing everything from my eyesight to my reflexes.
+- Now (14): The doctor did a _____ check-up, testing everything from my eyes to my toes.
+- Why: 'Everything from ... to ...' is complete. 'A' before the blank keeps inclusive out.
+
+**comprehensive** (adjective)
+
+- Before (29): Our class map of the schoolyard is large and colourful, but it is not a _____ one yet: the benches, the paths and half the trees are still missing.
+- Now (15): Our map of the schoolyard is not _____ yet: half the trees are still missing.
+- Why: Half the trees missing is not complete.
+
+**comprehensive** (adjective)
+
+- Before (24): The review sheet was a light, five-minute read, but it was a _____ one: not a single unit we studied this term was missing.
+- Now (14): A _____ review sheet covers every unit of the term, not just the latest.
+- Why: 'Every unit ..., not just the latest' is complete. There is no 'short but' or 'light but' contrast for substantial to answer, and 'a' keeps inclusive out.
+
+#### Words for Arguments and Evidence
+
+**contend** (verb)
+
+- Before (21): The mayor says the price is fair, but critics _____ that the new rink is too expensive for a small town.
+- Now (15): The mayor calls the price fair, but critics _____ that the rink costs too much.
+- Why: The mayor's opposite view makes it a claim being argued, not admitted.
+
+**contend** (verb)
+
+- Before (24): My neighbours all argue for their own pets, but I _____ that my dog is the smartest on the street, and I have proof.
+- Now (15): My neighbours disagree, but I _____ that my dog is the smartest on the street.
+- Why: Others disagree, so the speaker is arguing a claim.
+
+**acknowledge** (verb)
+
+- Before (17): Though he hated losing, Liam had to _____ that his sister had won the chess game fairly.
+- Now (14): Liam hated losing, but he had to _____ that his sister had won fairly.
+- Why: 'Hated losing, but had to' is admitting something true.
+
+**acknowledge** (verb)
+
+- Before (21): At the banquet, the coach paused to _____ that the season would have failed without the volunteers who ran the canteen.
+- Now (14): I did not want to _____ that I was lost, but Dad already knew.
+- Why: Reader's weak fault: contend fitted the banquet sentence, which also used the 'thank in public' sense that the card does not teach. New example in the taught sense: not wanting to admit being lost.
+
+**acknowledge** (verb)
+
+- Before (18): It is hard to _____ a mistake and say 'I was wrong,' but it helps friends trust you.
+- Now (13): It takes courage to _____ a mistake out loud instead of hiding it.
+- Why: The quoted words are gone (hard to write from dictation). 'Out loud instead of hiding it' is admitting, not giving reasons (justify).
+
+**discredit** (verb)
+
+- Before (16): One false fact can _____ an entire report, because readers stop trusting everything else in it.
+- Now (13): One false fact can _____ a whole report: readers stop trusting the rest.
+- Why: Same sentence, fewer words.
+
+**discredit** (verb)
+
+- Before (22): The flyer tried to _____ the other candidate: it called her dishonest, with no proof, so that voters would stop trusting her.
+- Now (15): The flyer tried to _____ the other candidate by calling her a liar without proof.
+- Why: Calling her a liar without proof is an attack on trust, not a reply to something she said.
+
+**discredit** (verb)
+
+- Before (22): Doctors worked for years to _____ the old belief that 'bad air' caused most diseases, until almost nobody trusted it any more.
+- Now (15): Doctors needed years of proof to _____ the false belief that bad air causes disease.
+- Why: The belief is now called false, so corroborate and justify are out without the long ending.
+
+**reputable** (adjective)
+
+- Before (16): We hired a _____ plumber, one whom her customers have trusted and praised for twenty years.
+- Now (14): We chose a _____ plumber whose customers have praised her work for twenty years.
+- Why: Reader's wording fault: stiff, and 'her' came before the reader knew whom it meant. Fixed much as the reader suggested.
+
+**reputable** (adjective)
+
+- Before (19): The museum is _____, known across the country for careful research, so we trusted the dates on the display.
+- Now (14): The museum is _____ and known for careful research, so we trusted its dates.
+- Why: Same sentence, fewer words.
+
+**impartial** (adjective)
+
+- Before (28): A coin toss is an _____ way to decide which team serves first: the coin takes no side, and it does not care who needs the luck more.
+- Now (16): A coin toss is _____: the coin does not care who wins or who needs luck.
+- Why: No 'an' before the blank now. 'Does not care who wins' is taking no side; 'or who needs luck' rules out equitable, which looks at need.
+
+**impartial** (adjective)
+
+- Before (21): We asked an _____ classmate, one who was not running and had no friend in the race, to count the votes.
+- Now (16): We asked a classmate with no friend in the race to be the _____ vote counter.
+- Why: 'The' before the blank, not 'an'. A classmate with no friend in the race has no side.
+
+**impartial** (adjective)
+
+- Before (32): When you judge an art contest, you have to be _____: you may not lean toward your best friend, and you may not lean toward the artist who needs the prize most.
+- Now (14): To stay _____, the judge covered the names before she marked the art projects.
+- Why: New example. Covering the names stops a judge from favouring anyone.
+
+**anecdotal** (adjective)
+
+- Before (24): The reports of a cougar were only _____, a few hikers' stories with no photos, so the park rangers went to look for tracks.
+- Now (14): The cougar reports were only _____: a few hikers' stories and not one photo.
+- Why: Same idea, fewer words: a few stories and no photo.
+
+**anecdotal** (adjective)
+
+- Before (19): Part of the article's evidence was _____, just stories from the writer's friends, and part was real survey data.
+- Now (14): The article had no real data, only _____ evidence: stories from the writer's friends.
+- Why: No real data, only stories from friends.
+
+**anecdotal** (adjective)
+
+- Before (21): The proof for Grandma's hiccup cure is _____: it worked once on Uncle Dev, and nobody has ever tested it properly.
+- Now (14): The proof for Grandma's hiccup cure is _____: it worked once on Uncle Dev.
+- Why: One story about one uncle.
+
+**corroborate** (verb)
+
+- Before (18): The weather records _____ the farmer's memory of the dry summer: they show almost no rain that July.
+- Now (16): Weather records _____ the farmer's memory of a dry summer: they show no rain in July.
+- Why: Same sentence, fewer words.
+
+**corroborate** (verb)
+
+- Before (21): Before publishing, the reporter found a second witness who could _____ the first witness's story by describing the very same events.
+- Now (15): The reporter needed a second witness to _____ the first one's story before printing it.
+- Why: A reporter needs a second witness to confirm a story before printing it, not to deny it.
+
+**corroborate** (verb)
+
+- Before (20): Fresh fox tracks in the snow seemed to _____ our neighbour's story that a fox had visited in the night.
+- Now (16): Fresh fox tracks in the snow _____ our neighbour's story that a fox visited last night.
+- Why: Same sentence, fewer words. Fox tracks can only support a story about a fox.
+
+**fallacy** (noun)
+
+- Before (18): Liam spotted a _____ in the ad's reasoning: one happy customer does not prove that the product works.
+- Now (13): Liam spotted a _____ in the ad's reasoning: one happy customer proves nothing.
+- Why: Same sentence, fewer words.
+
+**fallacy** (noun)
+
+- Before (21): In the debate, Zainab pointed out a _____ in her opponent's argument: his facts did not actually lead to his conclusion.
+- Now (16): Zainab found a _____ in her opponent's argument: his facts did not lead to his conclusion.
+- Why: Same sentence, fewer words.
+
+**compelling** (adjective)
+
+- Before (27): The cereal ad was only a silly cartoon, and it ran just once, but it was so _____ that my cousin begged for a box all week.
+- Now (17): The cereal ad ran once, but it was so _____ that my cousin begged for a box.
+- Why: 'Ran once' still rules out ubiquitous and prevalent, and begging for a box shows the ad did its convincing.
+
+**compelling** (adjective)
+
+- Before (22): Ahmed made a _____ case for adding a quiet room to the library; by the end, even the doubtful teachers were convinced.
+- Now (13): I planned to say no, but Ahmed's argument was too _____ to resist.
+- Why: Reader's weak fault: 'a coherent case' is a common phrase and can convince doubters. Now 'too _____ to resist', which is being convinced against your will; logic is not something a person resists.
+
+**compelling** (adjective)
+
+- Before (29): We gave the principal a long list of clear, important reasons to change the schedule, but none of them was _____: she listened politely and was still not convinced.
+- Now (15): Our reasons were clear and important but not _____: the principal was still not convinced.
+- Why: The reasons are called clear (so not 'not coherent') and important (so not 'not significant' or 'not substantial'); what they lack is the power to convince.
+
+**premise** (noun)
+
+- Before (16): If the _____ at the start is false, the whole argument built on it falls apart.
+- Now (13): If the _____ is false, the whole argument built on it falls apart.
+- Why: 'At the start' was not needed: an argument is built on its premise, not on a rebuttal or a fallacy.
+
+**premise** (noun)
+
+- Before (30): In the argument 'The ice is too thin, so we should not skate today,' the first part is the _____, and the second part is the conclusion built on it.
+- Now (11): Before you trust a conclusion, check the _____ it rests on.
+- Why: The quoted argument is gone (30 words, and hard to say aloud or write from dictation). A conclusion rests on its premise.
+
+**premise** (noun)
+
+- Before (23): Our science fair project started from one _____, that plants grow toward light, and every test we ran was built on that idea.
+- Now (14): Every test in our project was built on one _____: plants grow toward light.
+- Why: 'Built on one _____' is a base, and the idea is plainly true, so it is not a fallacy.
+
+**rebuttal** (noun)
+
+- Before (19): When a classmate said the trip was too expensive, Dana's calm _____ showed that the cost had been overestimated.
+- Now (15): In her _____, Dana showed point by point why the trip was not too expensive.
+- Why: Reader's weak fault: 'Dana's calm perspective showed ...' read as normal English. 'In her _____' cannot take perspective, and showing 'why the trip was not too expensive' is arguing against a claim.
+
+#### Words for Change and Community
+
+**renewable** (adjective)
+
+- Before (16): Our school's solar panels provide _____ power for the gym lights, because sunlight never runs out.
+- Now (12): Our school's solar panels provide _____ power, because sunlight never runs out.
+- Why: Same sentence, fewer words.
+
+**repercussion** (noun)
+
+- Before (23): The council did not expect the _____ of closing the bridge for a month: shops across the river lost most of their customers.
+- Now (15): Closing the bridge had a _____ nobody expected: shops across the river lost their customers.
+- Why: Same idea, fewer words: a later effect nobody expected.
+
+**equitable** (adjective)
+
+- Before (24): An _____ way to share the pizza is not the same slice for everyone, but a bigger slice for the kids who are hungriest.
+- Now (14): Equal is not always _____: a hungry teenager needs more pizza than a toddler.
+- Why: No 'an' before the blank now. Equal shares against what each person needs.
+
+**equitable** (adjective)
+
+- Before (35): Giving every class the same number of laptops would be simple, would favour nobody and would leave no class out, but it would not be _____: some classes have far more students who need one.
+- Now (16): Giving every class ten laptops is equal and practical but not _____: bigger classes need more.
+- Why: Reader's fault: 'it would not be pragmatic' was a sensible sentence. The plan is now called practical, so 'not pragmatic' is false, and equal, so 'not impartial' is false; what it misses is need.
+
+**equitable** (adjective)
+
+- Before (31): Drawing chores out of a hat favoured nobody, but it gave the heaviest job to the smallest child; an _____ split, matched to what each of us could manage, worked better.
+- Now (16): The teacher's help was _____, not equal: she gave more time to those who needed it.
+- Why: New example, and no 'an' before the blank. '_____, not equal', with more time for those who need it, is the card.
+
+**inclusive** (adjective)
+
+- Before (27): The talent show was an _____ one, because every student got a turn on stage, but it was hardly fair: the judges were the singers' own parents.
+- Now (13): The chess club is _____: anyone may join, whatever their age or skill.
+- Why: New example, and no 'an' before the blank. Anyone may join.
+
+**inclusive** (adjective)
+
+- Before (28): A classroom can be equitable, with extra help for each student who needs it, and still not be _____ if a new student eats lunch alone every day.
+- Now (16): A class can be equitable and still not be _____ if one student always eats alone.
+- Why: Same idea, fewer words. It still names equitable and sets the blank against it.
+
+**inclusive** (adjective)
+
+- Before (30): Mila's game was not fair, because the big kids were all on one team, but at least it was _____: every kid on the street had been asked to play.
+- Now (15): Mila's game was not fair, but it was _____: every kid on the street played.
+- Why: Same idea, fewer words. 'Not fair, but' rules out both fair words (equitable, impartial).
+
+**prevalent** (adjective)
+
+- Before (23): In the northern forest, maples are rare and spruce trees are _____: you see spruce on most hillsides, though not on every one.
+- Now (14): In the north, spruce trees are _____: most hillsides have them, though not all.
+- Why: 'Most ..., though not all' is common but not everywhere, so ubiquitous is out.
+
+**prevalent** (adjective)
+
+- Before (35): The survey did not ask how much worry about tests matters, only whether it is _____, and it is: about six in ten students feel it before most tests, though the rest hardly ever do.
+- Now (15): Nail biting is _____ in our class: about six in ten of us do it.
+- Why: Reader's fault: substantial could be defended for worry about tests, and the sentence had 35 words and three turns. A small habit can be common, but it is not 'large' or 'important'; six in ten is not everywhere.
+
+**prevalent** (adjective)
+
+- Before (25): Last year that slang word was _____ at our school, though not everywhere: you heard it in most hallways but never in the staff room.
+- Now (15): That slang word was _____ last year: most kids used it, but teachers never did.
+- Why: Most kids but never teachers: common, not everywhere.
+
+**unanimous** (adjective)
+
+- Before (16): Tonight our family's choice of pizza toppings was _____: all five of us voted for mushrooms.
+- Now (15): As usual, our family's choice of pizza was _____: all five of us wanted mushrooms.
+- Why: Reader's fault: 'Tonight' set this evening against others, so unprecedented read naturally. 'As usual' shuts it out.
+
+**unanimous** (adjective)
+
+- Before (18): Support for the new library was not _____: eight council members voted for it, but two voted against.
+- Now (16): Support for the new library was not _____: eight members voted yes, but two voted no.
+- Why: Same sentence, fewer words.
+
+**unprecedented** (adjective)
+
+- Before (20): No team from our small school had ever won three championships in a row, so it was an _____ win.
+- Now (14): Snow in May is rare here but not _____: Grandpa remembers it happening twice.
+- Why: New example, and no 'an' before the blank. 'Rare ... but not _____', and Grandpa remembers it twice: it has happened before. Tests the word from the other side.
+
+**unprecedented** (adjective)
+
+- Before (26): On the day the dinosaur exhibit opened, the line at the museum reached the street, an _____ sight: in eighty years, that had never happened before.
+- Now (15): A tie for first place was _____: the fair had always had a single winner.
+- Why: New example, and no 'an' before the blank. A tie is not large or important in itself (substantial, significant); what is said about it is that it had not happened.
+
+**unprecedented** (adjective)
+
+- Before (21): Ali had attended one school since kindergarten, so moving in the middle of the year was an _____ change for him.
+- Now (16): My brother tidied his room without being asked, which was _____: a first in twelve years.
+- Why: New example, and no 'an' before the blank. 'A first in twelve years.'

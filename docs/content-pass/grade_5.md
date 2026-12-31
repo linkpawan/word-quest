@@ -1,6 +1,6 @@
 # Grade 5: Fill the Blank content pass
 
-Grade 5 has 120 Fill the Blank questions (40 words, 3 quiz sentences each). 65 were changed; the other 55 were read against every word they can be offered with and left as they were. Only `curriculum/grade_5.json` was edited, and only example sentences inside it.
+Grade 5 has 120 Fill the Blank questions (40 words, 3 quiz sentences each). As the file stands now, 72 of them differ from `main` and 48 are as they were. This list has three parts, in the order the work was done: round 1 below (65 questions changed), "Second round" (71 changed in all), and "Corrections" at the end, which shortened the sentences again and fixed four faults that a second reader found. Where the parts disagree, Corrections is current: 69 of the 71 questions that the first two parts changed have since been reworded again, so most of their "New question" and "Question now" entries are no longer in the file. Only `curriculum/grade_5.json` was edited: quiz sentences, and one wrong option in a stored preposition question (see "One stored question").
 
 ## How these questions are made (read this first)
 
@@ -166,3 +166,185 @@ The reader's closing note pointed at "Choose the best preposition: 'The plane fl
 - `python check_blanks.py`: Grade 5 lists 1 of 120 to review first, the same sentence as before ("We are _____ that our team can win the relay."), which is sound.
 - The script that applied the changes confirmed that each old sentence was present exactly once, that each new sentence holds its word exactly once, and that nothing else in the file changed. Against the last commit 72 lines differ: 71 sentences and the one option. Line endings were kept.
 - Not done: the game was not run. Meaning Match and Spell It reuse these sentences; for the 12 rewritten ones the meaning shown after the answer matches the sense the sentence uses, and the others were not re-read.
+
+## Corrections (after the second independent read)
+
+Done by one AI editor (Claude) working from written instructions. No teacher and no independent reader has read the corrected sentences yet.
+
+The first two rounds left three problems, listed in [README.md](README.md): some stored content was changed that the pass was not asked to change, the sentences grew much longer, and the second reader still found questions where a second option can be defended. The same sentences are read aloud in Say It Out Loud and typed from hearing in Write What You Hear, so a sentence of 25 or 30 words is too hard for a Grade 5 child to say or to write from memory. This section is what was done about each problem.
+
+### 1. Stored content compared with `main`
+
+A script compared the whole file with `main`. All 40 words, their meanings, their kinds, the 40 word-card sentences, the number of sentences for each word, and every other unit are the same as on `main`, with one exception. So nothing had to be put back.
+
+The exception is the stored option described under "One stored question" above: in "Choose the best preposition: 'The plane flew ___ the clouds.'" the wrong option "into the" is now "during". It was kept, because the option on `main` was plainly wrong, for three reasons. The sentence already has "the" after the blank, so the option read "flew into the the clouds". A child who read past the doubled word was choosing "The plane flew into the clouds", which is correct English, and was marked wrong. And "into the" is not a preposition, which is what the question asks for.
+
+### 2. Sentence length
+
+Words in a quiz sentence (the 120 sentences the questions are made from, not the 40 word-card sentences), counted as the words between spaces:
+
+| | Average | Longest | Sentences over 17 words |
+|---|---|---|---|
+| On `main` | 10.92 | 17 | 0 |
+| Before the corrections | 16.00 | 30 | 47 |
+| Now | 12.43 | 16 | 0 |
+
+The two limits set for the corrections both hold: no sentence is longer than the longest on `main` (17 words), and the average is within two words of the average on `main` (12.92 at most).
+
+70 sentences were changed. 69 are shorter: the 47 that were over 17 words, and 22 more that were trimmed to bring the average down. One is two words longer (the vivid story, a reader fault). The other 50 are as they were before the corrections: 48 are the sentences on `main`, and two envious sentences from round 1 were already short.
+
+The wrong options still cannot be chosen in this file: `vocab_items` in `server.py` draws them by chance from the other 18 adjectives or 17 verbs, and `server.py` was not part of this work. So the long sentences were not shortened by choosing easier rivals. Each was cut back to one short clue of one of these kinds:
+
+- a pattern only that word takes: "reluctant to", "confident of", "loyal to", "convince someone that", "determine that", "compromise on" with a middle point;
+- "so _____ that" with one result that only the word explains;
+- a short contrast: "not exact", "not fake", "but keep the name secret", "show it to your teacher instead".
+
+Where a scene needed many words to leave one answer, the scene was replaced. Four questions have a new scene: vivid (a dream), confident (Leo and the trophy), compromise (three cookies, one, two) and loyal (a fan). Four sentences had words in quotation marks, and one of the four also had the number 6.2. Both are awkward to say aloud and to type from dictation, and both are gone.
+
+### 3. The second reader's five points
+
+| Reader's point | Decision | What was done |
+|---|---|---|
+| sincere: "Grandpa's advice was _____; he told me what he honestly believed, not just what I wanted to hear." Thoughtful or responsible advice also fits. | Fixed | "Grandpa had happy tears in his eyes, so I knew his praise was _____." The sentence turns on whether the words were truly meant. |
+| thoughtful: "The coach was _____: she knew how sad it feels to sit on the bench all game, so she made sure every player got a turn." A responsible coach does that. | Fixed | "Our coach is so _____ that she cheers up any player who looks sad." The act is only about someone's feelings. |
+| compromise: "If you both want the swing for all of recess, _____: each of you gives up half the time and swings for the other half." Cooperate also fits. | Fixed | "We both wanted ten minutes on the swing, so we had to _____ on five." The blank is followed by "on" and the middle point, as the reader suggested. The other two compromise questions were rebuilt the same way. |
+| vivid: "Jun told such a _____ story that we could almost smell the campfire." Precise can be argued. | Fixed | "Jun's story was not exact but so _____ that we could almost smell the campfire." |
+| Stored backup question, outside the 120: "Which preposition tells WHEN? 'My birthday is ___ July.'" with the options above, under, near, in. "near" can be used for time. | Left as it is on `main` | See below. |
+
+The fifth point was left for two reasons. It is a stored question, not a Fill the Blank sentence, and the rule for these corrections was that stored content stays as it is on `main` unless it is plainly wrong. And it is not plainly wrong: "in" is the only natural answer, because nobody says "My birthday is near July" (people say "near the end of July" or "around July"), and the reader rated the point low. If it is to be fixed, the reader's change of one word would do it: replace "near" with "beside" or "behind". The explanation ("the others tell where") would then be true of every option.
+
+### Every sentence changed in the corrections
+
+Questions are shown as the child sees them. "Words" is the length of the whole sentence before and now.
+
+#### Word Power: Describers (18 of 24 changed in the corrections)
+
+| Word | Question before the corrections | Question now | Words | Why |
+|---|---|---|---|---|
+| meticulous | On laundry day, Dad makes a _____ inspection of every shirt and sock, checking each pocket and even turning the socks inside out to look for stains. | Dad gives the laundry a _____ inspection, even turning each sock inside out. | 27 to 13 | Cut to one clue. An inspection can be meticulous but not responsible or thoughtful, and 'even turning each sock inside out' is care over small details, which also rules out reluctant. |
+| meticulous | The scientist did a _____ check of her notebook, reading every number twice to catch the tiniest mistake. | The scientist did a _____ check of her notebook, reading every number twice. | 18 to 13 | Dropped 'to catch the tiniest mistake'. Reading every number twice already shows the care. |
+| reluctant | The puppy hates getting wet, so he was _____ to go out for his walk in the rain. | The puppy hates rain, so he was _____ to go outside. | 18 to 11 | Same reason and the same 'reluctant to' pattern in fewer words. |
+| reluctant | Noor felt _____ to share her poem with the whole class because she was afraid they might laugh. | Afraid the class would laugh, Noor felt _____ to share her poem. | 18 to 12 | The fear now comes first. It still rules out confident. |
+| abundant | Acorns no bigger than marbles were so _____ under the oak tree that we filled a whole bucket in five minutes. | Tiny acorns were so _____ that we filled a bucket in minutes. | 21 to 12 | 'Tiny' keeps immense out, and a bucket filled in minutes is about how many there are. |
+| abundant | Books about space and planets are _____ in our school library, so every student in the class can borrow one. | Space books are _____ in our library, so every student can borrow one. | 20 to 13 | Same clue (one for every student) with a shorter subject. |
+| abundant | Fish were so _____ in the clean river near the cottage that each of us caught three before lunch. | Fish were so _____ in the river that we each caught three. | 19 to 12 | Dropped the cottage and 'before lunch'. Each of us catching three still points to number, not size. |
+| resilient | Dandelions are so _____ that each one grows back even after you pull it. | Dandelions are so _____ that they grow back even after you pull them. | 14 to 13 | 'each one ... it' is back to the plain 'they ... them'. 'so _____ that they grow back' still makes the word the reason, which abundant cannot be. |
+| resilient | Amira cried when she broke her arm, but she was _____: within a week she was smiling again and learning to write with her other hand. | Amira was so _____ that she smiled again the day after breaking her arm. | 26 to 14 | One clause in place of three. Smiling again the day after a broken arm is bouncing back; confident and tranquil do not explain it. |
+| resilient | The town was so _____ that it was rebuilt and busy again only a month after the big ice storm. | The town was so _____ that it was busy again days after the ice storm. | 20 to 15 | Dropped 'rebuilt and'. Busy again days after the storm is recovering quickly. |
+| tranquil | Grandma likes to read in a _____ corner of the library, far from the noisy front desk. | Grandma reads in a _____ corner of the library, far from the noise. | 17 to 13 | 'far from the noise' still points to quiet, not bright. |
+| tranquil | Soft music made the classroom feel _____ before the big test, with no talking and no tapping pencils. | Soft music made the classroom feel _____, with no talking or tapping. | 18 to 12 | Dropped 'before the big test', the words that had let confident in. No talking or tapping is calm. |
+| vivid | Jun told such a _____ story that we could almost smell the campfire. | Jun's story was not exact but so _____ that we could almost smell the campfire. | 13 to 15 | **Reader fault, fixed.** Two words longer than before. 'not exact' rules out precise, the rival the reader named. |
+| vivid | I forget the exact date of my first day of kindergarten, but my memory of it is so _____ that I can still smell the crayons. | My dream was so _____ that I woke up thinking it was real. | 26 to 13 | Replaced. The memory sentence spent 12 words on 'I forget the exact date' to keep precise out; without them 'a precise memory' fitted again. A dream cannot be exact or correct, and one that seems real is clear. |
+| vivid | The mural on the school wall was painted in blues and greens so _____ that it seemed to glow from across the yard. | The mural's colours were so _____ that the wall seemed to glow. | 23 to 12 | Colours that make a wall seem to glow are bright, so tranquil is out. |
+| immense | The blue whale skeleton at the museum is so _____ that it stretches from one end of the hall to the other. | The blue whale skeleton is so _____ that it fills the whole museum hall. | 22 to 14 | 'fills the whole museum hall' replaces 'stretches from one end of the hall to the other'. |
+| immense | The arena is so _____ that twenty thousand fans can sit inside it for the championship game. | The arena is so _____ that twenty thousand fans can sit inside it. | 17 to 13 | Dropped 'for the championship game'. |
+| immense | Felix felt _____ relief, greater than he had ever felt before, when he found his lost dog. | Felix felt _____ relief, the greatest of his life, when he found his dog. | 17 to 14 | 'the greatest of his life' replaces 'greater than he had ever felt before'. Still a matter of size, which sincere is not. |
+
+#### Word Power: Action and Ideas (14 of 24 changed in the corrections)
+
+| Word | Question before the corrections | Question now | Words | Why |
+|---|---|---|---|---|
+| conceal | An octopus can change colour to _____ itself among the rocks, so hungry fish swim past without seeing it. | An octopus changes colour to _____ itself among the rocks, where fish cannot see it. | 19 to 15 | 'where fish cannot see it' replaces the second clause. Not being seen is hiding. |
+| conceal | Don't _____ a mistake on your project by covering it with a sticker; show it to your teacher and ask for help. | Don't _____ a mistake under a sticker; show it to your teacher instead. | 22 to 13 | 'under a sticker', set against 'show it', leaves only conceal. Reveal is the tempting opposite. |
+| feasible | The engineers said that building a bridge across the river was _____ but expensive. | The engineers said building a bridge across the river was _____ but expensive. | 14 to 13 | Dropped 'that'. |
+| convince | Can you _____ your brother that it is fair to share the last muffin? | Can you _____ your brother that sharing the last muffin is fair? | 14 to 12 | The same 'convince someone that' pattern with a shorter clause. |
+| convince | It took three strong reasons to _____ the principal that a chess club was a good idea. | Three strong reasons helped _____ the principal that we needed a chess club. | 17 to 13 | The same pattern. 'helped convince' replaces 'It took ... to convince'. |
+| investigate | Detectives _____ a mystery by studying every clue and asking careful questions. | Detectives _____ a mystery by studying every clue. | 12 to 8 | Back to the length it had on main. The object is still 'a mystery', not 'every clue', so preserve and reveal stay out. |
+| investigate | Let's _____ these three paper towels to find out which one soaks up the most water. | Let's _____ these paper towels to see which one soaks up the most water. | 16 to 14 | 'see' for 'find out'; dropped 'three'. You can investigate paper towels but not determine them. |
+| investigate | Nobody knew what had left the strange tracks in the snow, so the park ranger came to _____ them and solve the puzzle. | Nobody knew what made the strange tracks, so a ranger came to _____ them. | 23 to 14 | Nobody knowing what made the tracks is still the reason to look into them, so admire is out. |
+| anticipate | Good chess players _____ an attack and move their king to safety before it comes. | Good chess players _____ an attack and move the king before it comes. | 15 to 13 | 'move the king' for 'move their king to safety'. An attack that has not come yet can only be expected. |
+| anticipate | I did not _____ such a steep hiking trail, so I was surprised and out of breath before the first bend. | I did not _____ such a steep trail, so the climb was a surprise. | 21 to 14 | 'the climb was a surprise' replaces 'I was surprised and out of breath before the first bend'. |
+| cooperate | If we _____ instead of each working alone, we can tidy the classroom in five minutes. | If we _____ instead of working alone, we can tidy the classroom in minutes. | 16 to 14 | 'instead of working alone' still means working together. |
+| cooperate | Neither twin could set up the tent alone, so they had to _____: one held the poles while the other hammered in the pegs. | Neither twin could set up the tent alone, so they had to _____. | 24 to 13 | The poles-and-pegs clause is gone. 'Neither twin could ... alone, so' already says working together, and nothing is given up, so compromise is out. |
+| reveal | Maya would not _____ the ending of the mystery book, no matter how much we begged her to tell us. | We begged Maya to tell us, but she would not _____ the book's ending. | 20 to 14 | Begging her to tell us now comes first. It still rules out conceal. |
+| reveal | The results _____ something our eyes had missed: the plant in the sunny window grew two centimetres taller than the others. | The results _____ something our eyes missed: one plant grew two centimetres taller. | 21 to 13 | A shorter finding after the colon. Showing what our eyes missed is revealing, not deciding. |
+
+#### Word Power: Think Like a Scientist (13 of 36 changed in the corrections)
+
+| Word | Question before the corrections | Question now | Words | Why |
+|---|---|---|---|---|
+| determine | The judges will add up the scores to _____ the winner, but they will keep the name secret until the host opens the envelope. | The judges add up the scores to _____ the winner, but keep the name secret. | 24 to 15 | 'keep the name secret' still rules out reveal, and 'but' rules out conceal. |
+| determine | Doctors _____ that a bone is cracked by spotting a thin dark line on the X-ray, and only then do they tell the patient. | The X-ray helped the doctor _____ that my arm was broken; then she told me. | 24 to 15 | One doctor and one X-ray. The telling still comes afterwards ('then she told me'), so the blank is the finding out, not reveal. Investigate cannot take 'that ...'. |
+| determine | The clues around the new word helped me _____ that it meant 'very cold', so I did not need to look it up. | Clues in the story helped me _____ that a kayak is a small boat. | 23 to 14 | No quotation marks. The meaning is worked out from clues, with nobody to show it to, and investigate cannot take 'that ...'. |
+| adjust | The coach had to _____ the lineup a little when two players were sick, moving one defender up to forward. | The coach had to _____ the lineup a little when two players were sick. | 20 to 14 | 'a little' is what separates adjust from transform. The example after the comma was not needed. |
+| flourish | Her drawing skills _____ when she practises every day and fade when she stops. | Her drawing skills _____ when she practises and fade when she stops. | 14 to 12 | Dropped 'every day'. Set against 'fade', the word must mean grow strongly. |
+| flourish | Small towns can _____ for many years when people keep supporting local shops. | Small towns can _____ for years when people support local shops. | 13 to 11 | 'for years' for 'for many years'; 'support' for 'keep supporting'. |
+| approximate | The answer 'about fifty' is only _____; count the marbles one by one to find the exact number. | My guess of fifty marbles is only _____; count them to find the exact number. | 18 to 15 | No quotation marks. The same contrast: 'only _____' against 'the exact number'. |
+| approximate | This sketch map is not exact, so it shows only the _____ size of each lake. | This map is not exact, so it shows only the _____ size of each lake. | 16 to 15 | Dropped 'sketch'. |
+| precise | The archer's aim was so _____ that her arrow hit a dot no bigger than a pea in the centre of the target. | The archer's aim was so _____ that she hit a dot smaller than a pea. | 23 to 15 | A dot smaller than a pea is exactness, in 15 words instead of 23. |
+| precise | Please give us the _____ address of the rink, not just the street name, so we don't get lost. | Please give us the _____ address of the rink, not just the street name. | 19 to 14 | Dropped 'so we don't get lost'. 'not just the street name' rules out approximate. |
+| precise | Her guess was 'about six centimetres', but the ruler gave the _____ length of the frog: 6.2 centimetres. | I guessed about six centimetres, but the ruler gave the frog's _____ length. | 18 to 13 | No quotation marks and no '6.2', which is hard to say aloud and to type from dictation. A ruler set against a guess can only give the precise length. |
+| preserve | Museums _____ old tools in dry glass cases so that they do not rust or crumble. | Museums _____ old tools in dry glass cases so that they do not rust. | 16 to 14 | Dropped 'or crumble'. Glass cases rule out conceal, and stopping rust is keeping safe from decay. |
+| evaporate | My worries seemed to _____ like morning mist when my friend smiled at me. | My worries seemed to _____ like mist when my friend smiled at me. | 14 to 13 | 'mist' for 'morning mist'. |
+
+#### Word Power: Getting Along (25 of 36 changed in the corrections)
+
+| Word | Question before the corrections | Question now | Words | Why |
+|---|---|---|---|---|
+| thoughtful | Our neighbour is so _____ that she noticed Dad's sore back after the snowstorm and shovelled our sidewalk for him. | Our neighbour is so _____ that she noticed Dad's sore back and shovelled our sidewalk. | 20 to 15 | Dropped 'after the snowstorm' and 'for him'. Noticing Dad's sore back is still thinking about what someone needs. |
+| thoughtful | Thank you for the card; it was _____ of you to remember that I was feeling lonely in the hospital. | It was _____ of you to send a card when I felt lonely. | 20 to 13 | Sending a card to someone who is lonely is thinking about how they feel. It is nobody's duty, so responsible is out. |
+| thoughtful | The coach was _____: she knew how sad it feels to sit on the bench all game, so she made sure every player got a turn. | Our coach is so _____ that she cheers up any player who looks sad. | 26 to 14 | **Reader fault, fixed.** Making sure every player gets a turn is what a responsible coach does. Cheering up a player who looks sad is only about someone's feelings, as the reader asked. It uses 'so _____ that' and not the reader's 'it was _____ of the coach to', because the word card and the question above already use that frame. |
+| sincere | His smile was _____, not fake; he was really happy that I had won. | His smile was _____, not fake; he was truly happy for me. | 14 to 12 | 'truly happy for me' for 'really happy that I had won'. 'not fake' still leaves only sincere. |
+| sincere | The thank-you card was short, but I knew it was _____ because Jo never writes anything she does not mean. | I knew Jo's card was _____ because she writes only what she means. | 20 to 13 | The same reason in fewer words: writing only what you mean is being sincere. |
+| sincere | Grandpa's advice was _____; he told me what he honestly believed, not just what I wanted to hear. | Grandpa had happy tears in his eyes, so I knew his praise was _____. | 18 to 14 | **Reader fault, fixed.** 'thoughtful advice' and 'responsible advice' are ordinary English. The sentence now turns on whether the words were truly meant, as the reader asked: happy tears show that praise is meant, and they do not show that it is thoughtful or responsible. |
+| frustrated | After ten tries the puppy still could not reach the ball under the couch, and he was so _____ that he barked at it. | The puppy could not reach his ball and grew so _____ that he barked. | 24 to 14 | Failing to reach the ball is the cause and barking the result, without 'After ten tries' and 'under the couch'. |
+| frustrated | Feeling _____ after three wrong answers, Ana took a short break to calm down and then tried the math problem again. | Feeling _____ after three wrong answers, Ana took a break to calm down. | 21 to 13 | Dropped 'and then tried the math problem again', the words that had let resilient in. |
+| confident | The speaker was far too excited to feel calm, but she was _____: she knew that she would remember every word and that the audience would love her speech. | Leo was so _____ of winning that he cleared a shelf for the trophy. | 29 to 14 | Replaced; it was 29 words. The speaker sentence needed 'far too excited to feel calm' to keep tranquil out. 'confident of winning' is a pattern only confident takes, and it differs from the other two questions, which use 'confident that'. |
+| envious | The squirrel had plenty of seeds of its own, but it was still _____ and kept staring at the blue jay's bigger pile. | The squirrel had plenty of seeds but was _____ and wanted the blue jay's too. | 23 to 15 | Having plenty and still wanting what the other has is envious, not frustrated. No 'of' after the blank, so the three envious questions are not all one pattern. |
+| apologize | It takes courage to _____ to a friend when you know you were wrong. | It takes courage to _____ to a friend when you were wrong. | 14 to 12 | 'when you were wrong' for 'when you know you were wrong'. |
+| compromise | If you both want the swing for all of recess, _____: each of you gives up half the time and swings for the other half. | We both wanted ten minutes on the swing, so we had to _____ on five. | 25 to 15 | **Reader fault, fixed.** Rebuilt as the reader suggested: the blank is followed by 'on' and the middle point. You can compromise on five minutes; you cannot cooperate on five. |
+| compromise | Half the class wanted the zoo and half wanted the museum, so we had to _____ on a trip with the morning at one and the afternoon at the other. | I asked for three cookies, Dad said one, and we had to _____ on two. | 30 to 15 | Replaced; at 30 words it was the longest sentence in the grade. The zoo and the museum have no short middle point. Three, one and two give one in 15 words, and 'cooperate on two' is not English. |
+| compromise | In summer, kids ask for a late bedtime and parents want an early one, so they often _____ on a time in between. | Mom and I _____ on a bedtime halfway between her choice and mine. | 23 to 13 | 'a bedtime halfway between her choice and mine' is the middle point, in 13 words instead of 23. |
+| encourage | Good teachers _____ shy students with a smile and kind words whenever they raise their hands. | Good teachers _____ shy students with a smile each time they raise a hand. | 16 to 14 | 'a smile each time they raise a hand' for 'a smile and kind words whenever they raise their hands'. A smile gives confidence, not reasons, so convince is out. |
+| encourage | Without saying a word, Mom gave me a big hug to _____ me before the spelling bee, and I walked onto the stage feeling braver. | Mom gave me a big hug to _____ me before the spelling bee. | 25 to 13 | The hug is enough: it gives confidence, not reasons. The first and last clauses were not needed. |
+| encourage | I always _____ my little brother by shouting 'You can do it!' when he is learning to skate. | I always _____ my little brother by clapping when he is learning to skate. | 18 to 14 | No quotation marks. Clapping is giving support, which admire is not. |
+| loyal | A true friend stays _____ to you even when everyone else is laughing at you. | A true friend stays _____ to you even when others laugh at you. | 15 to 13 | 'others laugh' for 'everyone else is laughing'. |
+| loyal | When the team kept losing, some fans switched to cheering for other teams, but the _____ ones never stopped wearing its colours. | A _____ fan cheers for the same team every year, win or lose. | 22 to 13 | Replaced. 'the same team every year, win or lose' is what loyal means, in 13 words instead of 22, and the pattern differs from the other two questions ('loyal to'). |
+| loyal | Ming has stayed _____ to the school choir for four years, even after her best friends left to join the band. | Ming stayed _____ to the choir even after her best friends left it. | 21 to 13 | Dropped 'for four years' and 'to join the band'. Staying after her friends left is loyal, and only loyal takes 'to the choir'. |
+| humble | Our captain scores the most goals, but she is _____: she says the whole team earned every win. | Our captain was so _____ that she called her three goals pure luck. | 18 to 13 | Calling your own three goals luck is not bragging. It is not about anyone else's feelings, so thoughtful is out. |
+| humble | At our school assembly, the famous author was so _____ that she never mentioned her prizes and praised other writers instead. | The famous author was so _____ that she never once mentioned her prizes. | 21 to 13 | Dropped the assembly and 'praised other writers instead'. Never mentioning her prizes is humble. |
+| humble | Be _____ when you win: one trophy does not make you better than everyone else. | Be _____ when you win: one trophy does not make you better than others. | 15 to 14 | 'others' for 'everyone else'. |
+| admire | Visitors line up for hours to _____ the beautiful paintings at the art gallery. | Visitors line up to _____ the beautiful paintings at the art gallery. | 14 to 12 | Dropped 'for hours'. |
+| responsible | Mom trusts me to walk the dog alone because I am _____: I always bring a bag and keep him on his leash. | Mom trusts me to walk the dog because I am _____ and always use his leash. | 23 to 16 | Being trusted is what responsible means. One example (the leash) in place of two, and it rules out confident. |
+
+### Still close after the corrections
+
+- compromise / cooperate: all three compromise questions now have "compromise on" and a middle point. It is the only wording found that shuts out cooperate for certain, so the three questions look alike.
+- meticulous / precise: the three meticulous questions still share one shape, "a meticulous inspection / check / cleaning".
+- vivid: "My dream was so _____ ..." rests on a dream not being something that can be exact or correct. Precise can be argued loosely.
+- loyal: "A _____ fan cheers for the same team every year, win or lose." Resilient can be argued loosely for a fan who keeps cheering through losses.
+- conceal: "An octopus changes colour to _____ itself among the rocks ..." Preserve (keep itself safe) can be argued loosely, as it could before the corrections.
+- thoughtful: in the neighbour sentence responsible can be argued loosely, as it could before the corrections.
+- envious, confident and loyal each have two questions that rest on a preposition ("envious of", "confident that", "loyal to"). The third question of each now uses a different pattern.
+- The certain fix is still outside this file: a list of pairs never offered together, or stored wrong options, in `vocab_items`.
+
+### Checks for the corrections
+
+- `python validate_content.py`: OK, 8 files valid.
+- `python check_blanks.py`: Grade 5 lists 1 of 120 to review first, the same sentence as before ("We are _____ that our team can win the relay."), which is unchanged from `main` and sound. 111 have rivals, as before.
+- The length limits were proved with this script, run from the project folder. It prints "main: average 10.92, longest 17; now: average 12.43, longest 16" and "both length limits hold".
+
+```python
+import json, subprocess
+def quiz(text):   # the quiz sentences: every example sentence of a word except the first, which is the word card
+    return [s for u in json.loads(text)["units"] for w in u.get("words", []) for s in w[2][1:]]
+main = quiz(subprocess.run(["git", "show", "main:curriculum/grade_5.json"], capture_output=True, check=True).stdout.decode("utf-8"))
+now = quiz(open("curriculum/grade_5.json", encoding="utf-8").read())
+n = lambda rows: [len(s.split()) for s in rows]
+avg = lambda rows: sum(n(rows)) / len(rows)
+print(f"main: average {avg(main):.2f}, longest {max(n(main))}; now: average {avg(now):.2f}, longest {max(n(now))}")
+assert len(main) == len(now) == 120
+assert max(n(now)) <= max(n(main)), "a sentence is longer than the longest on main"
+assert abs(avg(now) - avg(main)) <= 2, "the average is more than two words from main's"
+print("both length limits hold")
+```
+
+- A second script compared the file with `main`: 72 quiz sentences differ and 48 are the same; every word, meaning, kind, word-card sentence and sentence count is the same; every other unit is the same except the one stored option. Each changed sentence holds its word exactly once. 73 lines of the file differ from `main` (72 sentences and the option), and line endings were kept.
+- The scripts that applied the changes confirmed that each old sentence was present exactly once before it was replaced.
+
+### Not done in the corrections
+
+- No independent reader has read the corrected sentences. The editor read each one against the other 18 adjectives or 17 verbs it can be offered with; that is one reading, by the same editor who wrote them.
+- `python test_game.py` and `python test_starter.py` were not run: they read all eight grade files, and other grades were being edited at the same time.
+- The game was not run, the sentences were not heard in its voice, no teacher has reviewed them, and nothing was tried with children.
+- Done afterwards: `python test_game.py` and `python test_starter.py` were run on all eight finished files and passed, and [README.md](README.md) was brought up to date with the Grade 5 figures above.

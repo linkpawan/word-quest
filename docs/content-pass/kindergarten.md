@@ -1,6 +1,8 @@
 # Kindergarten: Fill the Blank content pass
 
-123 Fill the Blank questions in the grade (41 words, 3 quiz sentences each); 80 changed, 43 left as they were.
+123 Fill the Blank questions in the grade (41 words, 3 quiz sentences each). 94 now differ from `main` and 29 are as
+they were. This file was written in three parts: the first round (80 changed), the second round (93 changed), and
+the [Corrections](#corrections) at the end. Where the parts disagree, the Corrections are current.
 
 ## How the game makes these questions
 
@@ -790,3 +792,291 @@ changed and the sentences were kept. Both are backup questions in All About Me.
 
 Not a fault, and nothing to change. The reader's method (every sentence read against every other word of its kind in
 the grade) is the one used for both rounds.
+
+## Corrections
+
+A third pass over Kindergarten, made after the summary in [README.md](README.md) named three problems with the first
+two rounds: they changed stored content that was not a Fill the Blank question, they made the sentences longer, and
+the second independent reader still listed two questions. Like the rounds above, this was done by an AI editor
+(Claude) from written instructions. No teacher has read it and nothing was tried with children.
+
+Where this section disagrees with anything above it, this section is current.
+
+### 1. Put back
+
+Checked by script against `main`: before this pass the Kindergarten file differed from `main` in 93 quiz sentences
+and in 15 stored fields outside the word lists (12 explanations and 3 wrong options). No word, meaning, kind of word
+or word-card sentence had been changed. 14 of the 15 stored fields are back as they were on `main`; one is kept.
+
+- **12 stored explanations** (4 in Build a Sentence, 8 in All About Me): put back.
+  - Was: 'I see a dog.' makes sense.
+  - Now, as on `main`: I see a dog. makes sense.
+  - Why: An explanation is not a Fill the Blank question, and no child is marked wrong because of it. The wording does
+    read oddly, but it is how this file writes 9 other explanations that the second round left alone ("I am six. ends
+    with a period."), so quoting 12 of the 21 made the file disagree with itself. If quotation marks are wanted, that
+    is one separate change to all 21.
+- **My ___ is big.** (answer: house): the wrong option "sleepy" is "see it" again, as on `main`.
+  - Why: "See it" is two words under "Which word fits?", which is untidy, but nobody can pick it and be right.
+- **My ___ is fun.** (answer: teddy): the wrong option "eat" is "wave" again, as on `main`.
+  - Why: The second round itself called "My wave is fun" weak English. It is not something a child says, so the
+    question on `main` was not plainly wrong and it goes back. It is listed under "Still open" below.
+- **Kept: My ___ is big.** The wrong option "jump" stays replaced by "sing".
+  - Why: "My jump is big." is correct English and just what a five-year-old says after a big jump, so on `main` the
+    game marked a right answer wrong. That is the fault this whole pass exists to remove, and the fix costs nothing:
+    the sentence is untouched and sing is the same length as jump. The options are now house, sing, see it.
+
+### 2. Sentence length
+
+Words in a quiz sentence (counted by splitting on spaces), for the 123 Fill the Blank sentences:
+
+| | Average | Longest | Sentences of 10 words |
+|---|---|---|---|
+| On `main` | 7.08 | 10 | 3 |
+| Before these corrections | 8.54 | 10 | 39 |
+| Now | 7.74 | 10 | 10 |
+
+The two limits set for this pass are: no sentence longer than the longest on `main` (10 words), and an average within
+two words of the average on `main` (7.08). Both already held before the corrections. But 39 of the 123 sentences sat
+at exactly 10 words, against 3 on `main`, and every one of these sentences is also read aloud (Say It Out Loud) and
+typed from hearing (Write What You Hear). So every sentence the earlier rounds had made longer was read again, and
+words that did no work in keeping the other words out were cut. 37 sentences were shortened this way and are
+listed under point 4. The two reader faults under point 3 are also shorter than they were. No sentence got longer.
+
+Ten sentences are still 10 words. One is as it was on `main`; in the others every part is doing work:
+
+- **yellow**: A banana is _____ when it is ready to eat. (As on `main`.)
+- **red**: A strawberry is _____ when it is ready to pick. (Its sentence on `main` was 10 words too. "Ready to pick"
+  keeps green out.)
+- **green**: I use the _____ crayon to draw a pine tree. (9 words on `main`. "Pine" keeps red and yellow out.)
+- **bear**: A mother _____ and her cubs live in the forest. ("Mother" keeps mom out, "cubs" keeps moose out, and "in
+  the forest" keeps the two pets out.)
+- **read**: The big kids come to _____ a story to us. (Without "a story", sing fits. "Come to" keeps the word said one
+  way.)
+- **walk**: We _____ slowly along the path and look for birds. (9 words on `main`. Without "along the path", climb
+  fits.)
+- **climb**: I use my hands and feet to _____ a rock. (Without "a rock", swim fits.)
+- **spoon**: I eat my cereal with a _____, not a fork. (Without "not a fork", a child can argue for cup, or for eating
+  "with a dog" beside her.)
+- **spoon**: Can you pass me a _____ to stir my yogurt? ("Pass me" keeps out "a hand", which means help, and "to stir"
+  keeps out cup.)
+- **window**: A door lets me in. A _____ lets light in. (Two sentences of five words. Without the first, door fits.)
+
+### 3. The two faults the second reader still listed
+
+Both are fixed. Neither new sentence is longer than the one it replaces.
+
+- **climb**
+  - Old: We _____ the hill to go sledding.
+  - New: I _____ up the monkey bars.
+  - Why: The reader is right. Children walk up a sledding hill, and only the missing 'up' kept walk out; the meaning the game shows afterwards, 'to go up using your hands and feet', is not how anyone goes up a hill. Monkey bars are climbed with hands and feet, and nobody walks, runs or jumps up them. 'Up' also keeps out draw and wash, which fit 'I _____ the monkey bars'. The reader's own sentence ('I _____ the ladder to get to my top bunk.') was sound but 10 words, and the word card already uses a ladder. 7 words to 6.
+- **sad**
+  - Old: I make a _____ face when my tower falls down.
+  - New: I make a _____ face when my toy breaks.
+  - Why: The reader is right. Many children build a tower to watch it crash, so happy could be argued, and happy is one of only five words offered beside sad. Nobody makes a happy face when a toy breaks. The reader's fix, adding crying, would have made all three sad questions about crying; this one keeps 'sad face', which still shuts out blue. 10 words to 9.
+
+### 4. Sentences shortened
+
+Each new sentence was read against every other word of its kind in the grade (21 naming, 12 doing, 5 describing
+words), as in the rounds above. Most are plain cuts, and a few say the same thing in fewer words. Three are new
+sentences, because the plain cut would have let a second word fit: run (the dogs), jump (the frogs) and toy (the
+squeaky toy). One cut was tried and undone: "Close the _____ and put it away." let milk in, so that book question
+keeps "on the shelf".
+
+#### Colours and Animals
+
+- **red**
+  - Old: The stop sign at the corner is _____.
+  - New: The stop sign is _____.
+  - Why: 'At the corner' was scenery. A stop sign is only red. 8 words to 5.
+- **blue**
+  - Old: On the map, the lakes and rivers are _____.
+  - New: On the map, the lakes are _____.
+  - Why: The lakes are enough; water on a map is only blue. 9 words to 7.
+- **dog**
+  - Old: My _____ likes to fetch a stick at the park.
+  - New: My _____ likes to fetch a stick.
+  - Why: 'Fetch a stick' is the clue. 'At the park' was scenery. 10 words to 7.
+- **cat**
+  - Old: My _____ purrs when it sleeps on my bed.
+  - New: My _____ purrs on my bed.
+  - Why: Only a cat purrs. Back to the 6 words it had on `main`. 9 words to 6.
+- **cat**
+  - Old: The _____ says meow and drinks water from a bowl.
+  - New: The _____ says meow and drinks water.
+  - Why: 'Says meow' is the clue. 'From a bowl' was scenery. 10 words to 7.
+
+#### Family, Body and Food
+
+- **mom**
+  - Old: My _____ claps her hands when I score a goal.
+  - New: My _____ claps her hands when I score.
+  - Why: 'Her' still points to mom, not dad. 10 words to 8.
+- **dad**
+  - Old: My _____ waves when he picks me up after school.
+  - New: My _____ waves when he picks me up.
+  - Why: 'He' still points to dad. 'After school' was scenery. 10 words to 8.
+- **dad**
+  - Old: I help my _____ plant seeds, and he thanks me.
+  - New: I help my _____ plant his seeds.
+  - Why: 'His' does the work 'he thanks me' did: it points to dad, not mom. One idea in place of two. 10 words to 7.
+- **eye**
+  - Old: A bird looks at me with one little black _____.
+  - New: A bird looks at me with one _____.
+  - Why: Looking is the clue. 'A black eye' can also mean a bruise, so both describing words went. 10 words to 8.
+- **eye**
+  - Old: The doctor checks how well I see with each _____.
+  - New: The doctor checks how well each _____ sees.
+  - Why: Seeing is still the clue; only an eye sees. 10 words to 8.
+- **happy**
+  - Old: We smile and clap when we sing a _____ song.
+  - New: We smile when we sing a _____ song.
+  - Why: Smiling alone keeps sad out. 10 words to 8.
+
+#### Doing Words
+
+- **run**
+  - Old: We _____ a race on the field at school.
+  - New: We _____ a race on the field.
+  - Why: A race on a field is only run. 'At school' was scenery. 9 words to 7.
+- **run**
+  - Old: Dogs _____ fast to chase a ball in the snow.
+  - New: Dogs _____ fast to chase a cat.
+  - Why: Cutting only 'in the snow' would have let swim in: dogs do swim fast after a ball in a lake. A cat is chased on land, and chasing is running. 10 words to 7.
+- **jump**
+  - Old: Frogs _____ off a log and splash into the pond.
+  - New: Frogs _____ and land with a splash.
+  - Why: The first reader called the old clue weak (a frog can climb or walk off a log), and the second round found nothing stronger that was not longer. Landing comes only after a jump: nobody climbs, walks or swims 'and lands'. 10 words to 7.
+- **jump**
+  - Old: I _____ high into the air on the trampoline.
+  - New: I _____ high on the trampoline.
+  - Why: The trampoline is the clue; nobody climbs, runs or plays 'high on the trampoline'. 9 words to 6.
+- **sleep**
+  - Old: Bears _____ all winter and wake up in the spring.
+  - New: Bears _____ all winter, then wake up.
+  - Why: 'Wake up' is the clue. 10 words to 7.
+- **sleep**
+  - Old: My brother closes his eyes to _____ in the car.
+  - New: My baby brother closes his eyes to _____.
+  - Why: Closing his eyes is the lesson's meaning of sleep. 'Baby' is back from the sentence on `main`; 'in the car' was scenery. 10 words to 8.
+- **sleep**
+  - Old: The tired cat curls up to _____ in the sun.
+  - New: The tired cat curls up to _____.
+  - Why: A tired cat that curls up is going to sleep. 'In the sun' was scenery. 10 words to 7.
+- **sing**
+  - Old: Dad likes to _____ la, la, la in the car.
+  - New: Dad likes to _____ la, la, la.
+  - Why: 'La, la, la' is the clue. 'In the car' was scenery. 10 words to 7.
+- **play**
+  - Old: The kittens _____ a game with a ball of yarn.
+  - New: The kittens _____ a game with yarn.
+  - Why: A game is only played. 10 words to 7.
+- **read**
+  - Old: I can _____ the card from Grandma all by myself.
+  - New: I can _____ the card from Grandma.
+  - Why: A card from Grandma is read. 'All by myself' was not a clue. 10 words to 7.
+- **draw**
+  - Old: We _____ a rainbow with chalk on the sidewalk.
+  - New: We _____ a rainbow with chalk.
+  - Why: A rainbow in chalk is only drawn. 9 words to 6.
+- **walk**
+  - Old: I _____ the dog to the park with Dad.
+  - New: I _____ the dog to the park.
+  - Why: 'To the park' still keeps wash out. 9 words to 7.
+- **swim**
+  - Old: Fish use their fins to _____ through the water.
+  - New: Fish use their fins to _____.
+  - Why: Fins are for swimming. 9 words to 6.
+- **clap**
+  - Old: I _____ my hands when my team scores a goal.
+  - New: I _____ my hands when my team scores.
+  - Why: 'My hands' is the clue. 10 words to 8.
+- **clap**
+  - Old: The kids cheer and _____ their hands after the show.
+  - New: The kids cheer and _____ their hands.
+  - Why: Cheering keeps wash out, and 'their hands' keeps sing and jump out. 'After the show' was scenery. 10 words to 7.
+
+#### Around My Home
+
+- **cup**
+  - Old: My _____ fell over, and the milk in it spilled.
+  - New: My _____ of milk fell over and spilled.
+  - Why: Only a cup can be 'of milk' and fall over. One idea in place of two. 10 words to 8.
+- **door**
+  - Old: I knock on the _____, open it and walk in.
+  - New: I knock on the _____ and walk in.
+  - Why: You walk in through a door, not a window or a table. 10 words to 8.
+- **ball**
+  - Old: The dog catches the tennis _____ in its mouth.
+  - New: The dog catches the tennis _____.
+  - Why: Only ball goes with tennis. 9 words to 6.
+- **coat**
+  - Old: I wear my _____ to keep warm in the snow.
+  - New: I wear my _____ to keep warm.
+  - Why: Only a coat is worn. 10 words to 7.
+- **toy**
+  - Old: A doll is a _____ that we share at school.
+  - New: A doll is a _____ that we share.
+  - Why: A doll is a toy, not a ball or a book. 10 words to 8.
+- **toy**
+  - Old: The dog has a squeaky _____ shaped like a bone.
+  - New: The cat has a squeaky _____ mouse.
+  - Why: The short form 'a squeaky toy bone' would have let dog in ('a squeaky dog bone'). Only toy goes before mouse, and a mouse is not a ball. 10 words to 7.
+- **toy**
+  - Old: I put my blocks and doll in the _____ box.
+  - New: I put my blocks in the _____ box.
+  - Why: Blocks go in the toy box. The doll is in the question above. 10 words to 8.
+- **bath**
+  - Old: The dog gets a _____ with soap and warm water.
+  - New: The dog gets a _____ with soap.
+  - Why: Soap is enough, and still keeps out 'gets a hand' (help). 10 words to 7.
+- **bath**
+  - Old: A warm _____ gets me clean from head to toe.
+  - New: A warm _____ gets me clean.
+  - Why: Getting clean is the lesson's meaning of bath. 10 words to 6.
+- **table**
+  - Old: Put the cups and plates on the _____ for dinner.
+  - New: Put the cups on the _____ for dinner.
+  - Why: 'For dinner' is the clue. 10 words to 8.
+- **table**
+  - Old: We eat lunch at a picnic _____ at the park.
+  - New: We eat lunch at a picnic _____.
+  - Why: We eat at a table. 'At the park' was scenery. 10 words to 7.
+
+### 5. What in the notes above is no longer true
+
+- Counts. 94 of the 123 quiz sentences now differ from `main` and 29 are as they were. The average is 7.7 words, not
+  8.5, and 10 sentences are exactly 10 words, not 39.
+- "We _____ the hill to go sledding." is in the list "Left as they were (43)". It is now the monkey bars question.
+- The sad questions are "sad face" (a broken toy, not a tower), "the sad girl" and "a sad song".
+- The toy questions name a doll, a toy mouse or the toy box. The bone shape is gone.
+- The dog's bath is "a bath with soap". "And warm water" is gone.
+- Point 16 of the second round: the 12 explanations are back to their wording on `main`, and of the three new wrong
+  options only "sing" (for jump) is kept.
+- `check_blanks.py` now lists 86 of 123 Kindergarten questions "to review first" (67 before these corrections, 105 on
+  `main`). It counts clue words and cannot judge meaning, so it rises whenever sentences get shorter. All 86 were read
+  in this pass.
+
+Still true: the three clap questions all name hands, the three moose questions all name antlers, and the kitten and
+puppy questions have the same shape.
+
+### 6. Still open
+
+- **My ___ is fun.** (a stored backup question in All About Me) offers "wave" again. "My wave is fun." is weak but
+  correct English. Changing it back to "eat" is a one-word edit if the owner wants it.
+- **ball**: "A _____ is a round toy that bounces." is also used by Meaning Match, where the sentence states the
+  meaning it asks for. The second reader noted this. It is not a Fill the Blank fault and was left.
+- 21 stored explanations are written as "I see a dog. makes sense.", with no quotation marks round the sentence.
+- Words that are hard to type from hearing are still in the quiz sentences (trampoline, strawberry, chocolate, and
+  now monkey bars). This pass looked at length only; nobody has tried the dictation step with these sentences.
+- The wrong options are still drawn by chance in `server.py`. With a stored list of wrong options for each sentence
+  the sentences could go back to their length on `main`.
+- Not done: the sentences were not played in the running game or heard in its voice, `test_game.py` was not run for
+  this pass (other grades were being edited at the same time), and no independent reader has seen these corrections.
+
+### 7. Checks
+
+| Command | Result |
+|---|---|
+| `python validate_content.py` | OK |
+| `python check_blanks.py` | Kindergarten: 86 of 123 (see point 5) |
+| a script written for this pass | longest sentence 10 words, the same as on `main`; average 7.74, which is 0.66 above `main`; each of the 123 sentences holds its word exactly once and never as the first word; no sentence is repeated; outside the quiz sentences the file differs from `main` in one stored wrong option |
