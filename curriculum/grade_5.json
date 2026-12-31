@@ -729,8 +729,8 @@
           "very careful about every small detail",
           [
             "Priya was meticulous when she coloured her map, staying inside every line.",
-            "On laundry day, Dad makes a meticulous inspection of every shirt and sock, checking each pocket and even turning the socks inside out to look for stains.",
-            "The scientist did a meticulous check of her notebook, reading every number twice to catch the tiniest mistake.",
+            "Dad gives the laundry a meticulous inspection, even turning each sock inside out.",
+            "The scientist did a meticulous check of her notebook, reading every number twice.",
             "Ravi gave his bike a meticulous cleaning, scrubbing even the tiny chain links."
           ],
           "adjective"
@@ -740,8 +740,8 @@
           "not wanting to do something",
           [
             "Ben was reluctant to jump into the cold lake.",
-            "The puppy hates getting wet, so he was reluctant to go out for his walk in the rain.",
-            "Noor felt reluctant to share her poem with the whole class because she was afraid they might laugh.",
+            "The puppy hates rain, so he was reluctant to go outside.",
+            "Afraid the class would laugh, Noor felt reluctant to share her poem.",
             "Grandpa was reluctant to try the spicy soup, but he ended up loving it."
           ],
           "adjective"
@@ -751,9 +751,9 @@
           "more than enough; plentiful",
           [
             "Blueberries were abundant in the forest in August.",
-            "Acorns no bigger than marbles were so abundant under the oak tree that we filled a whole bucket in five minutes.",
-            "Books about space and planets are abundant in our school library, so every student in the class can borrow one.",
-            "Fish were so abundant in the clean river near the cottage that each of us caught three before lunch."
+            "Tiny acorns were so abundant that we filled a bucket in minutes.",
+            "Space books are abundant in our library, so every student can borrow one.",
+            "Fish were so abundant in the river that we each caught three."
           ],
           "adjective"
         ],
@@ -762,9 +762,9 @@
           "able to bounce back after something hard",
           [
             "The resilient team kept trying after losing the first game.",
-            "Dandelions are so resilient that each one grows back even after you pull it.",
-            "Amira cried when she broke her arm, but she was resilient: within a week she was smiling again and learning to write with her other hand.",
-            "The town was so resilient that it was rebuilt and busy again only a month after the big ice storm."
+            "Dandelions are so resilient that they grow back even after you pull them.",
+            "Amira was so resilient that she smiled again the day after breaking her arm.",
+            "The town was so resilient that it was busy again days after the ice storm."
           ],
           "adjective"
         ],
@@ -774,8 +774,8 @@
           [
             "The tranquil pond had no ripples at all.",
             "After the noisy birthday party, the house felt tranquil again.",
-            "Grandma likes to read in a tranquil corner of the library, far from the noisy front desk.",
-            "Soft music made the classroom feel tranquil before the big test, with no talking and no tapping pencils."
+            "Grandma reads in a tranquil corner of the library, far from the noise.",
+            "Soft music made the classroom feel tranquil, with no talking or tapping."
           ],
           "adjective"
         ],
@@ -784,9 +784,9 @@
           "very bright or clear",
           [
             "The sunset was full of vivid orange and pink.",
-            "Jun told such a vivid story that we could almost smell the campfire.",
-            "I forget the exact date of my first day of kindergarten, but my memory of it is so vivid that I can still smell the crayons.",
-            "The mural on the school wall was painted in blues and greens so vivid that it seemed to glow from across the yard."
+            "Jun's story was not exact but so vivid that we could almost smell the campfire.",
+            "My dream was so vivid that I woke up thinking it was real.",
+            "The mural's colours were so vivid that the wall seemed to glow."
           ],
           "adjective"
         ],
@@ -806,9 +806,9 @@
           "extremely large or great",
           [
             "From the airplane, Lake Superior looked immense, like an ocean.",
-            "The blue whale skeleton at the museum is so immense that it stretches from one end of the hall to the other.",
-            "The arena is so immense that twenty thousand fans can sit inside it for the championship game.",
-            "Felix felt immense relief, greater than he had ever felt before, when he found his lost dog."
+            "The blue whale skeleton is so immense that it fills the whole museum hall.",
+            "The arena is so immense that twenty thousand fans can sit inside it.",
+            "Felix felt immense relief, the greatest of his life, when he found his dog."
           ],
           "adjective"
         ]
@@ -858,8 +858,8 @@
           [
             "The fox tried to conceal itself behind the snowbank.",
             "Kiri tried to conceal her smile when she heard about the surprise party.",
-            "An octopus can change colour to conceal itself among the rocks, so hungry fish swim past without seeing it.",
-            "Don't conceal a mistake on your project by covering it with a sticker; show it to your teacher and ask for help."
+            "An octopus changes colour to conceal itself among the rocks, where fish cannot see it.",
+            "Don't conceal a mistake under a sticker; show it to your teacher instead."
           ],
           "verb"
         ],
@@ -869,7 +869,7 @@
           [
             "Building a snow fort before lunch was feasible because we had lots of helpers.",
             "Is it feasible to finish the whole puzzle before bedtime?",
-            "The engineers said that building a bridge across the river was feasible but expensive.",
+            "The engineers said building a bridge across the river was feasible but expensive.",
             "Walking to school is feasible because we live only two blocks away."
           ],
           "adjective"
@@ -880,8 +880,8 @@
           [
             "Lila tried to convince her dad to adopt a kitten.",
             "The science fair poster used clear data to convince the judges.",
-            "Can you convince your brother that it is fair to share the last muffin?",
-            "It took three strong reasons to convince the principal that a chess club was a good idea."
+            "Can you convince your brother that sharing the last muffin is fair?",
+            "Three strong reasons helped convince the principal that we needed a chess club."
           ],
           "verb"
         ],
@@ -890,9 +890,9 @@
           "to look into something carefully to find out the truth",
           [
             "The class will investigate why the plant leaves turned yellow.",
-            "Detectives investigate a mystery by studying every clue and asking careful questions.",
-            "Let's investigate these three paper towels to find out which one soaks up the most water.",
-            "Nobody knew what had left the strange tracks in the snow, so the park ranger came to investigate them and solve the puzzle."
+            "Detectives investigate a mystery by studying every clue.",
+            "Let's investigate these paper towels to see which one soaks up the most water.",
+            "Nobody knew what made the strange tracks, so a ranger came to investigate them."
           ],
           "verb"
         ],
@@ -901,9 +901,9 @@
           "to expect something will happen",
           [
             "We anticipate a big crowd at the Canada Day fireworks.",
-            "Good chess players anticipate an attack and move their king to safety before it comes.",
+            "Good chess players anticipate an attack and move the king before it comes.",
             "Farmers anticipate rain when dark clouds roll in from the west.",
-            "I did not anticipate such a steep hiking trail, so I was surprised and out of breath before the first bend."
+            "I did not anticipate such a steep trail, so the climb was a surprise."
           ],
           "verb"
         ],
@@ -912,9 +912,9 @@
           "to work together",
           [
             "The players had to cooperate to win the relay.",
-            "If we cooperate instead of each working alone, we can tidy the classroom in five minutes.",
+            "If we cooperate instead of working alone, we can tidy the classroom in minutes.",
             "Ants cooperate to carry big crumbs back to their nest.",
-            "Neither twin could set up the tent alone, so they had to cooperate: one held the poles while the other hammered in the pegs."
+            "Neither twin could set up the tent alone, so they had to cooperate."
           ],
           "verb"
         ],
@@ -924,8 +924,8 @@
           [
             "The magician will reveal the card at the end.",
             "Peeling the orange will reveal the juicy fruit inside.",
-            "Maya would not reveal the ending of the mystery book, no matter how much we begged her to tell us.",
-            "The results reveal something our eyes had missed: the plant in the sunny window grew two centimetres taller than the others."
+            "We begged Maya to tell us, but she would not reveal the book's ending.",
+            "The results reveal something our eyes missed: one plant grew two centimetres taller."
           ],
           "verb"
         ],
@@ -6169,9 +6169,9 @@
           "to find out or decide something for sure",
           [
             "We did a test to determine which ball bounces the highest.",
-            "The judges will add up the scores to determine the winner, but they will keep the name secret until the host opens the envelope.",
-            "Doctors determine that a bone is cracked by spotting a thin dark line on the X-ray, and only then do they tell the patient.",
-            "The clues around the new word helped me determine that it meant 'very cold', so I did not need to look it up."
+            "The judges add up the scores to determine the winner, but keep the name secret.",
+            "The X-ray helped the doctor determine that my arm was broken; then she told me.",
+            "Clues in the story helped me determine that a kayak is a small boat."
           ],
           "verb"
         ],
@@ -6192,7 +6192,7 @@
           [
             "Adjust your helmet strap so it fits snugly under your chin.",
             "Our eyes adjust to the dark after a few minutes.",
-            "The coach had to adjust the lineup a little when two players were sick, moving one defender up to forward.",
+            "The coach had to adjust the lineup a little when two players were sick.",
             "Turn the knob to adjust the volume on the radio."
           ],
           "verb"
@@ -6202,9 +6202,9 @@
           "to grow strongly and well",
           [
             "Tomato plants flourish in warm, sunny gardens.",
-            "Her drawing skills flourish when she practises every day and fade when she stops.",
+            "Her drawing skills flourish when she practises and fade when she stops.",
             "Wildflowers flourish in the meadow after the spring rain.",
-            "Small towns can flourish for many years when people keep supporting local shops."
+            "Small towns can flourish for years when people support local shops."
           ],
           "verb"
         ],
@@ -6213,8 +6213,8 @@
           "close to the exact amount, but not exact",
           [
             "The approximate time to walk to the park is ten minutes.",
-            "The answer 'about fifty' is only approximate; count the marbles one by one to find the exact number.",
-            "This sketch map is not exact, so it shows only the approximate size of each lake.",
+            "My guess of fifty marbles is only approximate; count them to find the exact number.",
+            "This map is not exact, so it shows only the approximate size of each lake.",
             "Our approximate number of guests is thirty, give or take a few."
           ],
           "adjective"
@@ -6224,9 +6224,9 @@
           "exact and correct in every detail",
           [
             "A recipe needs precise measurements, or the cake may flop.",
-            "The archer's aim was so precise that her arrow hit a dot no bigger than a pea in the centre of the target.",
-            "Please give us the precise address of the rink, not just the street name, so we don't get lost.",
-            "Her guess was 'about six centimetres', but the ruler gave the precise length of the frog: 6.2 centimetres."
+            "The archer's aim was so precise that she hit a dot smaller than a pea.",
+            "Please give us the precise address of the rink, not just the street name.",
+            "I guessed about six centimetres, but the ruler gave the frog's precise length."
           ],
           "adjective"
         ],
@@ -6258,7 +6258,7 @@
           [
             "Parks Canada works to preserve forests, lakes and wildlife.",
             "Grandma uses jars to preserve peaches for the winter.",
-            "Museums preserve old tools in dry glass cases so that they do not rust or crumble.",
+            "Museums preserve old tools in dry glass cases so that they do not rust.",
             "Long ago, people used salt to preserve fish on long voyages."
           ],
           "verb"
@@ -6270,7 +6270,7 @@
             "Puddles evaporate quickly on a hot, sunny day.",
             "If you leave salt water in the sun, the water will evaporate and leave salt behind.",
             "Wet laundry dries because the water in it begins to evaporate.",
-            "My worries seemed to evaporate like morning mist when my friend smiled at me."
+            "My worries seemed to evaporate like mist when my friend smiled at me."
           ],
           "verb"
         ]
@@ -6325,9 +6325,9 @@
           "thinking about what other people need and how they feel",
           [
             "It was thoughtful of Leo to hold the door for the man with the stroller.",
-            "Our neighbour is so thoughtful that she noticed Dad's sore back after the snowstorm and shovelled our sidewalk for him.",
-            "Thank you for the card; it was thoughtful of you to remember that I was feeling lonely in the hospital.",
-            "The coach was thoughtful: she knew how sad it feels to sit on the bench all game, so she made sure every player got a turn."
+            "Our neighbour is so thoughtful that she noticed Dad's sore back and shovelled our sidewalk.",
+            "It was thoughtful of you to send a card when I felt lonely.",
+            "Our coach is so thoughtful that she cheers up any player who looks sad."
           ],
           "adjective"
         ],
@@ -6336,9 +6336,9 @@
           "honest and truly meant",
           [
             "Amara gave a sincere apology and promised to be more careful.",
-            "His smile was sincere, not fake; he was really happy that I had won.",
-            "The thank-you card was short, but I knew it was sincere because Jo never writes anything she does not mean.",
-            "Grandpa's advice was sincere; he told me what he honestly believed, not just what I wanted to hear."
+            "His smile was sincere, not fake; he was truly happy for me.",
+            "I knew Jo's card was sincere because she writes only what she means.",
+            "Grandpa had happy tears in his eyes, so I knew his praise was sincere."
           ],
           "adjective"
         ],
@@ -6347,9 +6347,9 @@
           "upset because something is not working out",
           [
             "Theo felt frustrated when his kite kept crashing into the grass.",
-            "After ten tries the puppy still could not reach the ball under the couch, and he was so frustrated that he barked at it.",
+            "The puppy could not reach his ball and grew so frustrated that he barked.",
             "I get frustrated when the computer freezes in the middle of my project.",
-            "Feeling frustrated after three wrong answers, Ana took a short break to calm down and then tried the math problem again."
+            "Feeling frustrated after three wrong answers, Ana took a break to calm down."
           ],
           "adjective"
         ],
@@ -6358,7 +6358,7 @@
           "sure of yourself or sure that something will happen",
           [
             "After lots of practice, Leila felt confident on the diving board.",
-            "The speaker was far too excited to feel calm, but she was confident: she knew that she would remember every word and that the audience would love her speech.",
+            "Leo was so confident of winning that he cleared a shelf for the trophy.",
             "We are confident that our team can win the relay.",
             "Kai was confident that he had locked the door, but he checked anyway."
           ],
@@ -6370,7 +6370,7 @@
           [
             "Jake was envious of his cousin's new snowboard.",
             "Try not to be envious of a friend who wins; cheer for them instead.",
-            "The squirrel had plenty of seeds of its own, but it was still envious and kept staring at the blue jay's bigger pile.",
+            "The squirrel had plenty of seeds but was envious and wanted the blue jay's too.",
             "Mila felt envious of her brother when he got the bigger bedroom."
           ],
           "adjective"
@@ -6382,7 +6382,7 @@
             "You should apologize if you bump into someone in the hallway.",
             "Sam wanted to apologize for forgetting his friend's birthday.",
             "The bus driver stopped to apologize for the late pickup.",
-            "It takes courage to apologize to a friend when you know you were wrong."
+            "It takes courage to apologize to a friend when you were wrong."
           ],
           "verb"
         ],
@@ -6391,9 +6391,9 @@
           "to settle a disagreement by each side giving up a little",
           [
             "My sister and I compromise by taking turns choosing the music in the car.",
-            "If you both want the swing for all of recess, compromise: each of you gives up half the time and swings for the other half.",
-            "Half the class wanted the zoo and half wanted the museum, so we had to compromise on a trip with the morning at one and the afternoon at the other.",
-            "In summer, kids ask for a late bedtime and parents want an early one, so they often compromise on a time in between."
+            "We both wanted ten minutes on the swing, so we had to compromise on five.",
+            "I asked for three cookies, Dad said one, and we had to compromise on two.",
+            "Mom and I compromise on a bedtime halfway between her choice and mine."
           ],
           "verb"
         ],
@@ -6402,9 +6402,9 @@
           "to give someone hope, support or confidence",
           [
             "Fans encourage the runners by cheering at the finish line.",
-            "Good teachers encourage shy students with a smile and kind words whenever they raise their hands.",
-            "Without saying a word, Mom gave me a big hug to encourage me before the spelling bee, and I walked onto the stage feeling braver.",
-            "I always encourage my little brother by shouting 'You can do it!' when he is learning to skate."
+            "Good teachers encourage shy students with a smile each time they raise a hand.",
+            "Mom gave me a big hug to encourage me before the spelling bee.",
+            "I always encourage my little brother by clapping when he is learning to skate."
           ],
           "verb"
         ],
@@ -6413,9 +6413,9 @@
           "always supporting a friend, team or idea",
           [
             "My dog is so loyal that he waits by the door for me every afternoon.",
-            "A true friend stays loyal to you even when everyone else is laughing at you.",
-            "When the team kept losing, some fans switched to cheering for other teams, but the loyal ones never stopped wearing its colours.",
-            "Ming has stayed loyal to the school choir for four years, even after her best friends left to join the band."
+            "A true friend stays loyal to you even when others laugh at you.",
+            "A loyal fan cheers for the same team every year, win or lose.",
+            "Ming stayed loyal to the choir even after her best friends left it."
           ],
           "adjective"
         ],
@@ -6424,9 +6424,9 @@
           "not bragging or acting better than others",
           [
             "Even after winning the medal, Ana stayed humble and thanked her coach.",
-            "Our captain scores the most goals, but she is humble: she says the whole team earned every win.",
-            "At our school assembly, the famous author was so humble that she never mentioned her prizes and praised other writers instead.",
-            "Be humble when you win: one trophy does not make you better than everyone else."
+            "Our captain was so humble that she called her three goals pure luck.",
+            "The famous author was so humble that she never once mentioned her prizes.",
+            "Be humble when you win: one trophy does not make you better than others."
           ],
           "adjective"
         ],
@@ -6437,7 +6437,7 @@
             "I admire my aunt because she helps people every day as a nurse.",
             "We stopped on the dark road to admire the northern lights.",
             "Many Canadians admire Terry Fox for his courage.",
-            "Visitors line up for hours to admire the beautiful paintings at the art gallery."
+            "Visitors line up to admire the beautiful paintings at the art gallery."
           ],
           "verb"
         ],
@@ -6446,7 +6446,7 @@
           "able to be trusted to do the right thing or to do a job",
           [
             "Ayesha is responsible for feeding the class fish on Fridays.",
-            "Mom trusts me to walk the dog alone because I am responsible: I always bring a bag and keep him on his leash.",
+            "Mom trusts me to walk the dog because I am responsible and always use his leash.",
             "Being responsible means doing your homework without being reminded.",
             "Who is responsible for turning off the lights after the game?"
           ],

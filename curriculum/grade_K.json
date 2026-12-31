@@ -2726,7 +2726,7 @@
             "The apple is red.",
             "A strawberry is red when it is ready to pick.",
             "The maple leaf on Canada's flag is red.",
-            "The stop sign at the corner is red."
+            "The stop sign is red."
           ],
           "adjective"
         ],
@@ -2737,7 +2737,7 @@
             "The sky is blue.",
             "When the clouds go away, the sky is blue.",
             "My mitten is blue like the sky.",
-            "On the map, the lakes and rivers are blue."
+            "On the map, the lakes are blue."
           ],
           "adjective"
         ],
@@ -2768,7 +2768,7 @@
           "🐶 a pet that barks",
           [
             "The dog says woof.",
-            "My dog likes to fetch a stick at the park.",
+            "My dog likes to fetch a stick.",
             "The dog barks when I come home.",
             "A puppy is a baby dog."
           ],
@@ -2779,8 +2779,8 @@
           "🐱 a pet that says meow",
           [
             "The cat is soft.",
-            "My cat purrs when it sleeps on my bed.",
-            "The cat says meow and drinks water from a bowl.",
+            "My cat purrs on my bed.",
+            "The cat says meow and drinks water.",
             "A kitten is a baby cat."
           ],
           "noun"
@@ -2856,7 +2856,7 @@
           [
             "My mom gives me a hug.",
             "When my mom bakes bread, she lets me help.",
-            "My mom claps her hands when I score a goal.",
+            "My mom claps her hands when I score.",
             "I make my mom a card for Mother's Day."
           ],
           "noun"
@@ -2867,8 +2867,8 @@
           [
             "My dad reads to me.",
             "My dad builds a snow fort all by himself.",
-            "My dad waves when he picks me up after school.",
-            "I help my dad plant seeds, and he thanks me."
+            "My dad waves when he picks me up.",
+            "I help my dad plant his seeds."
           ],
           "noun"
         ],
@@ -2888,9 +2888,9 @@
           "👁️ the part of your body you see with",
           [
             "I close one eye.",
-            "A bird looks at me with one little black eye.",
+            "A bird looks at me with one eye.",
             "I wink one eye at my friend.",
-            "The doctor checks how well I see with each eye."
+            "The doctor checks how well each eye sees."
           ],
           "noun"
         ],
@@ -2922,7 +2922,7 @@
           [
             "I am happy at the park.",
             "The puppy is happy when I play with it.",
-            "We smile and clap when we sing a happy song.",
+            "We smile when we sing a happy song.",
             "Grandpa is happy to see me."
           ],
           "adjective"
@@ -2932,7 +2932,7 @@
           "😢 feeling unhappy",
           [
             "The boy is sad when it rains.",
-            "I make a sad face when my tower falls down.",
+            "I make a sad face when my toy breaks.",
             "The sad girl cries because she lost her mitten.",
             "A sad song makes me want to cry."
           ],
@@ -4182,7 +4182,7 @@
             "up"
           ],
           "answer": 0,
-          "explain": "'I see a dog.' makes sense.",
+          "explain": "I see a dog. makes sense.",
           "alts": [
             {
               "type": "mcq",
@@ -4193,7 +4193,7 @@
                 "the"
               ],
               "answer": 1,
-              "explain": "'We go to school.' makes sense."
+              "explain": "We go to school. makes sense."
             },
             {
               "type": "mcq",
@@ -4204,7 +4204,7 @@
                 "big"
               ],
               "answer": 2,
-              "explain": "'The cat is big.' makes sense."
+              "explain": "The cat is big. makes sense."
             },
             {
               "type": "mcq",
@@ -4215,7 +4215,7 @@
                 "red"
               ],
               "answer": 0,
-              "explain": "'I like to play.' makes sense."
+              "explain": "I like to play. makes sense."
             }
           ]
         },
@@ -5687,7 +5687,7 @@
             "😊 happy"
           ],
           "answer": 2,
-          "explain": "'I am happy.' makes sense.",
+          "explain": "I am happy. makes sense.",
           "alts": [
             {
               "type": "mcq",
@@ -5698,7 +5698,7 @@
                 "jump"
               ],
               "answer": 0,
-              "explain": "'I am five years old.' makes sense."
+              "explain": "I am five years old. makes sense."
             },
             {
               "type": "mcq",
@@ -5709,7 +5709,7 @@
                 "🔴 red"
               ],
               "answer": 1,
-              "explain": "'I can jump.' makes sense."
+              "explain": "I can jump. makes sense."
             },
             {
               "type": "mcq",
@@ -5720,7 +5720,7 @@
                 "🐱 cat"
               ],
               "answer": 2,
-              "explain": "'I have a cat.' makes sense."
+              "explain": "I have a cat. makes sense."
             }
           ]
         },
@@ -5871,7 +5871,7 @@
             "🚗 car"
           ],
           "answer": 2,
-          "explain": "'My car is red.' makes sense.",
+          "explain": "My car is red. makes sense.",
           "alts": [
             {
               "type": "mcq",
@@ -5879,10 +5879,10 @@
               "options": [
                 "🏠 house",
                 "🎤 sing",
-                "😴 sleepy"
+                "👀 see it"
               ],
               "answer": 0,
-              "explain": "'My house is big.' makes sense."
+              "explain": "My house is big. makes sense."
             },
             {
               "type": "mcq",
@@ -5893,18 +5893,18 @@
                 "😊 happy"
               ],
               "answer": 1,
-              "explain": "'I see a duck.' makes sense."
+              "explain": "I see a duck. makes sense."
             },
             {
               "type": "mcq",
               "prompt": "Which word fits? 'My ___ is fun.'",
               "options": [
                 "🎤 sing",
-                "🍽️ eat",
+                "👋 wave",
                 "🧸 teddy"
               ],
               "answer": 2,
-              "explain": "'My teddy is fun.' makes sense."
+              "explain": "My teddy is fun. makes sense."
             }
           ]
         },
@@ -6075,8 +6075,8 @@
           "🏃 to move your legs very fast",
           [
             "I run to the swings.",
-            "We run a race on the field at school.",
-            "Dogs run fast to chase a ball in the snow.",
+            "We run a race on the field.",
+            "Dogs run fast to chase a cat.",
             "Walking is too slow, so I run to Grandma."
           ],
           "verb"
@@ -6086,8 +6086,8 @@
           "🤸 to push off the ground into the air",
           [
             "I jump in the big pile of leaves.",
-            "Frogs jump off a log and splash into the pond.",
-            "I jump high into the air on the trampoline.",
+            "Frogs jump and land with a splash.",
+            "I jump high on the trampoline.",
             "I bend my knees and jump over the puddle."
           ],
           "verb"
@@ -6108,9 +6108,9 @@
           "😴 to close your eyes and rest",
           [
             "I sleep in my bed at night.",
-            "Bears sleep all winter and wake up in the spring.",
-            "My brother closes his eyes to sleep in the car.",
-            "The tired cat curls up to sleep in the sun."
+            "Bears sleep all winter, then wake up.",
+            "My baby brother closes his eyes to sleep.",
+            "The tired cat curls up to sleep."
           ],
           "verb"
         ],
@@ -6121,7 +6121,7 @@
             "We sing a song at circle time.",
             "Birds sing a pretty song in the morning.",
             "We use our voices to sing Happy Birthday.",
-            "Dad likes to sing la, la, la in the car."
+            "Dad likes to sing la, la, la."
           ],
           "verb"
         ],
@@ -6132,7 +6132,7 @@
             "We play tag at recess.",
             "I play with blocks at home.",
             "Let's play hockey on the ice.",
-            "The kittens play a game with a ball of yarn."
+            "The kittens play a game with yarn."
           ],
           "verb"
         ],
@@ -6141,7 +6141,7 @@
           "📖 to look at words and know what they say",
           [
             "Mom and I read a book at bedtime.",
-            "I can read the card from Grandma all by myself.",
+            "I can read the card from Grandma.",
             "The big kids come to read a story to us.",
             "I like to read books about animals."
           ],
@@ -6152,7 +6152,7 @@
           "🖍️ to make a picture with a pencil or crayon",
           [
             "I draw a picture of my family.",
-            "We draw a rainbow with chalk on the sidewalk.",
+            "We draw a rainbow with chalk.",
             "I draw a big yellow sun.",
             "Can you draw a moose with your crayon?"
           ],
@@ -6163,7 +6163,7 @@
           "🚶 to move on your feet, one step at a time",
           [
             "We walk to school.",
-            "I walk the dog to the park with Dad.",
+            "I walk the dog to the park.",
             "Please walk, do not run, in the hall.",
             "We walk slowly along the path and look for birds."
           ],
@@ -6174,7 +6174,7 @@
           "🏊 to move through water",
           [
             "I swim in the lake in summer.",
-            "Fish use their fins to swim through the water.",
+            "Fish use their fins to swim.",
             "We swim across the pool without touching the bottom.",
             "Ducks swim across the lake and dive for food."
           ],
@@ -6185,9 +6185,9 @@
           "👏 to hit your hands together to make a sound",
           [
             "We clap to the music.",
-            "I clap my hands when my team scores a goal.",
+            "I clap my hands when my team scores.",
             "We clap our hands to make a loud sound.",
-            "The kids cheer and clap their hands after the show."
+            "The kids cheer and clap their hands."
           ],
           "verb"
         ],
@@ -6197,7 +6197,7 @@
           [
             "I climb up the ladder to the slide.",
             "The cat can climb a tree.",
-            "We climb the hill to go sledding.",
+            "I climb up the monkey bars.",
             "I use my hands and feet to climb a rock."
           ],
           "verb"
@@ -6274,7 +6274,7 @@
             "I drink water from a cup.",
             "We have a cup of hot chocolate after skating.",
             "I fill my cup with juice and drink it.",
-            "My cup fell over, and the milk in it spilled."
+            "My cup of milk fell over and spilled."
           ],
           "noun"
         ],
@@ -6294,7 +6294,7 @@
           "🚪 you open it to go in or out",
           [
             "Please close the door.",
-            "I knock on the door, open it and walk in.",
+            "I knock on the door and walk in.",
             "The bus door opens so we can get on.",
             "We lock the front door with a key."
           ],
@@ -6316,7 +6316,7 @@
           "⚽ a round toy you throw, kick or bounce",
           [
             "I kick the ball.",
-            "The dog catches the tennis ball in its mouth.",
+            "The dog catches the tennis ball.",
             "A ball is a round toy that bounces.",
             "I kick the soccer ball into the net."
           ],
@@ -6350,7 +6350,7 @@
           [
             "I zip up my coat.",
             "Hang your coat on the hook at school.",
-            "I wear my coat to keep warm in the snow.",
+            "I wear my coat to keep warm.",
             "Dad's coat is too big for me to wear."
           ],
           "noun"
@@ -6360,9 +6360,9 @@
           "🪀 a thing you play with",
           [
             "My favourite toy is a truck.",
-            "A doll is a toy that we share at school.",
-            "The dog has a squeaky toy shaped like a bone.",
-            "I put my blocks and doll in the toy box."
+            "A doll is a toy that we share.",
+            "The cat has a squeaky toy mouse.",
+            "I put my blocks in the toy box."
           ],
           "noun"
         ],
@@ -6372,8 +6372,8 @@
           [
             "I take a bath at night.",
             "I am all muddy, so I take a bath.",
-            "The dog gets a bath with soap and warm water.",
-            "A warm bath gets me clean from head to toe."
+            "The dog gets a bath with soap.",
+            "A warm bath gets me clean."
           ],
           "noun"
         ],
@@ -6383,8 +6383,8 @@
           [
             "We eat dinner at the table.",
             "We sit at the art table to draw.",
-            "Put the cups and plates on the table for dinner.",
-            "We eat lunch at a picnic table at the park."
+            "Put the cups on the table for dinner.",
+            "We eat lunch at a picnic table."
           ],
           "noun"
         ]
