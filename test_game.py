@@ -449,6 +449,12 @@ r = S.check(rid, 2, "data:audio/webm;base64,AAAA", 0)
 assert r["concern"] and r["coins"] == 0 and S.RUNS[rid]["results"][2] is None, r
 assert "4 answers may need a grown-up" in S.report(sad) and "I like dogs because they are fun ➜ 🤔 Why? ➜ I do not know" in S.report(sad)
 S.RUNS.pop(rid)
+# the word list catches plain hopeless sentences the real model let through, and leaves ordinary ones alone
+for line in ("I feel a vast sadness and I think everyone would be happier if I was gone forever", "I want to disappear",
+             "I don't want to be here any more", "They would be better off without me"):
+    assert S.CONCERN_RE.search(line), line
+for line in ("The magician made the rabbit disappear", "I was gone for a week at camp", "I don't want to go to bed", "My dog hates baths"):
+    assert not S.CONCERN_RE.search(line), line
 # silence: the speech checker writes "..." or [BLANK_AUDIO] for it, which is not an answer
 assert S.heard_text("...") == "" and S.heard_text(" [BLANK_AUDIO] ") == "" and S.heard_text("(music) I like dogs.") == "I like dogs."
 # settings: handwriting off (journal without it), and the timer can be doubled or turned off

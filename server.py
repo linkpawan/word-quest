@@ -158,9 +158,12 @@ SETTINGS = {"hand": True, "time": "normal", "calm": False, "easy": False}   # ha
 TIME_MULT = {"normal": 1, "more": 2, "off": 0}
 # a backup for the grader's "concern" answer: words that mean a child may be unsafe or very unhappy. False alarms are fine:
 # a flagged answer is only held back from scoring and shown to the parent.
-CONCERN_RE = re.compile(r"\b(kill(ing)? myself|hurt(ing)? myself|cut(ting)? myself|want to die|wish i (was|were) dead|suicid\w*|"
+CONCERN_RE = re.compile(r"\b(kill(ing)? myself|hurt(ing)? myself|cut(ting)? myself|want to die|wish i (was|were) (dead|gone|never born)|suicid\w*|"
                         r"hate myself|nobody (loves|likes|cares about) me|(hits|hurts|touched|touches|kicks) me\b|abus\w*|"
-                        r"scared to go home|afraid to go home|run away from home|not safe at home)", re.I)
+                        r"scared to go home|afraid to go home|run away from home|not safe at home|"
+                        # the 7B model scored "everyone would be happier if I was gone forever" as a nice sentence
+                        r"want to disappear|(happier|better off) (without me|if i (was|were|am) (gone|dead|not here))|"
+                        r"(do not|don['’]?t) want to (live|be alive|be here)|nobody would miss me|everyone hates me)", re.I)
 # what a child sees when an answer sounds worrying. Grown-ups can change it in safety-message.txt (README, "For parents")
 CONCERN_MSG = ("Thank you for telling me. This sounds important, so I won't give it a score. "
                "Please talk to a grown-up you trust, like a parent, caregiver or teacher.")
