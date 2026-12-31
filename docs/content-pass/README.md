@@ -18,7 +18,7 @@ grade now.
 A reviewer found that in Fill the Blank questions the wrong options were often the same kind of word as the
 answer, so more than one option fitted and a child was marked wrong for a right answer. The example was
 "I wear a _____ raincoat in the rain", which offered yellow, blue, green and happy and marked blue wrong. That
-one sentence was fixed earlier (commit `c418646`, which also added `check_blanks.py`). This pass is the full read
+one sentence was fixed earlier (commit `1d11fec`, which also added `check_blanks.py`). This pass is the full read
 of every Fill the Blank question in all eight grades.
 
 The lesson files do not store these questions. `vocab_items` in `server.py` takes one of a word's example
@@ -61,8 +61,8 @@ offered together, and a kind with fewer than three other words now gives all it 
    arguable points. Both length limits still hold, and the four project checks pass. The tables of counts below
    were not redone after this step, so 15 sentences are newer than those tables show.
 
-"`main`" below means the lesson files before this pass (commit `e7a235d`). "After round 2" means the files as
-steps 1 to 4 left them (commit `3e65aa3`).
+"`main`" below means the lesson files before this pass (commit `bc068e8`). "After round 2" means the files as
+steps 1 to 4 left them (commit `3e14258`).
 
 ## The corrections
 
