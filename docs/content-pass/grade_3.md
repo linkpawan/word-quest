@@ -1,6 +1,6 @@
 # Grade 3: Fill the Blank content pass
 
-Grade 3 has 120 Fill the Blank questions (40 words, 3 quiz sentences each). As the lesson file stands now, 89 of them differ from the original on the branch `main` and 31 are as they were. This list has three parts, in the order the work was done: the first round below (80 changed), the [Second round](#second-round) (19 changed, 7 of them for the first time), and the [Corrections](#corrections) at the end, which rewrote 79 sentences to make them shorter and to fix the faults the second independent reader still reported. Where the parts disagree, Corrections is current: most of the 'New question' wording in the first two tables is no longer in the lesson file.
+Grade 3 has 120 Fill the Blank questions (40 words, 3 quiz sentences each). As the lesson file stands now, 90 of them differ from the original on the branch `main` and 30 are as they were. This list has three parts, in the order the work was done: the first round below (80 changed), the [Second round](#second-round) (19 changed, 7 of them for the first time), and the [Corrections](#corrections) at the end, which rewrote 79 sentences to make them shorter and to fix the faults the second independent reader still reported. Where the parts disagree, Corrections is current: most of the 'New question' wording in the first two tables is no longer in the lesson file. A [Final read](#final-read) was added after Corrections; it changed 2 sentences, one of them an original, and where it disagrees with Corrections it is current.
 
 ## How the game makes these questions
 
@@ -362,3 +362,97 @@ The game also uses every one of these sentences in Write What You Hear and Say I
 - `python check_blanks.py`: Grade 3 has 1 of 120 questions to review first ('Glance at your work before you hand it in.', an original sentence) and 114 with rivals, the same as before this pass.
 - `python test_game.py`: all checks passed (8 grade files). The voice test was skipped because no local voice is installed.
 - The other grades were being corrected at the same time, so the two results that cover all 8 files are as of this run.
+
+## Final read
+
+After the Corrections, and after the change to the game that [README.md](README.md) calls step 7 (the `too_close` pairs), a separate AI reader read the 89 Grade 3 quiz sentences that differ from `main`, and looked again at what the README and this file list as open. The reader gave 89 as the number read and says four original sentences named below (glance, vanish, sturdy, sort) are outside that count; the other 27 that were as on `main` were, as far as this record shows, not read. The reader reported 13 faults: 2 rated "clear" and 11 rated "arguable". An AI editor (Claude) then checked each clear fault and the reader's new sentence for it, and applied both. The 11 arguable points were not applied; they are listed below for the owner. No teacher has read any of this, nothing was tried with children, and the new sentences were not played in the running game or heard in its voice.
+
+Where this section disagrees with anything above it, this section is current.
+
+### Changed (2)
+
+For each clear fault the editor checked first that the fault is real, and then checked the reader's sentence without relying on the reader: the word is in it exactly once; it was read with every other word of the same kind that the game can offer in the blank (a script printed each of those sentences), and none of them makes sense; the English is natural and true; it has no quoted word and no figure; and it is no longer than the grade's limit of 15 words. Both passed, so each wording is the reader's; no sentence had to be written again and none was rejected. Sentences are shown as they are stored, with the answer in them.
+
+- **timid** (Word Explorer: Part 2)
+  - Old: Sam knew the answer but felt too timid to speak up in class.
+  - New: Sam felt so timid at the party that he hid behind his mom.
+  - Why: The fault is real. "Sam knew the answer but felt too exhausted to speak up in class." is correct and sensible, exhausted is one of the 12 describing words offered with timid, and "Still open" above lists this sentence as a close call. Nothing in it pointed to shyness over tiredness. In the new sentence the result is what a shy child does. Read with each of the 12 (curious, enormous, fragile, generous, ancient, delighted, exhausted, gentle, swift, steep, sturdy, shallow): none explains hiding behind a parent at a party. Cautious is the `too_close` pair and is never offered. 13 words to 13.
+- **glance** (Word Explorer: Part 2)
+  - Old: Glance at your work before you hand it in.
+  - New: I only had time to glance at the sign as we drove past.
+  - Why: The fault is real. It is about form and teaching, not a second answer. The blank was the first word, so the options showed in lower case where a capital belongs, and the sentence told a child that a quick look at their work is enough before handing it in. It was the sentence on `main`, and the one Grade 3 question `check_blanks.py` listed. In the new sentence the blank is in the middle, and a quick look is all there is time for, which is the card's meaning. Read with each of the 15 other verbs: none can stand before "at the sign". As before, "at" decides all three glance questions. 9 words to 13.
+
+### For the owner: the reader's arguable points (11, not applied)
+
+These sentences were not changed. Each entry gives the sentence as it is in the lesson file, the reader's point in the reader's own words, and the reader's suggested sentence. The editor did not judge these points and did not read the suggested sentences against the other words. A script checked their form only: each holds its word exactly once and not as the first word, has no quoted word and no figure, is not already in the grade, and is within 15 words. If all 11 were taken, the average and the longest sentence would be 12.04 and 15 words, so both length limits would still hold. Where a point says "above" or "first entry", it means the reader's own list, which had the clear faults first.
+
+1. **recall** (Thinking and Reading Words)
+   - Sentence now: Can you recall where you last saw your mittens, or have you forgotten?
+   - Reader's point: Second answer can be defended. "Can you describe where you last saw your mittens, or have you forgotten?" is correct, sensible English (it is what a parent says), and explain fits less well in the same way. "Or have you forgotten" leans to memory but does not shut out a telling verb, because a "where" clause can be told as well as remembered. Describe is offered in about 1 play in 5. The replacement gives recall a plain object that cannot be described or explained.
+   - Reader's suggestion: Mom has a good memory, so she can still recall our old phone number.
+2. **discover** (Word Explorer: Part 2)
+   - Sentence now: I asked everyone, but I could not discover who left the note.
+   - Reader's point: Second answer can be defended. "I could not recall who left the note" is more natural English than the keyed sentence, and only "I asked everyone" speaks against it; a child can read that as asking for help to remember. The editor's notes list this as a close call. The keyed wording is also a little stiff (people say "find out"). The replacement makes the search the clue, which remembering does not need.
+   - Reader's suggestion: I looked for clues all day to discover who left the note.
+3. **curious** (Word Explorer: Part 1)
+   - Sentence now: The raccoon was curious about our tent and walked right in to look.
+   - Reader's point: Weak second answer, flagged by the editor too. "The raccoon was delighted about our tent and walked right in to look" is correct English and a child can defend it (a raccoon pleased to find a tent). Only "to look" points to wanting to know. Cautious and timid are shut out by "walked right in". The weakest point in this list; a teacher would still prefer curious.
+   - Reader's suggestion: The raccoon wondered what was in our tent. It was too curious to stay out.
+4. **cautious** (Word Explorer: Part 1)
+   - Sentence now: To stay safe, Lena was cautious on the icy steps and held the railing.
+   - Reader's point: Repeats the card. The meaning on the card is "careful to stay safe", and the sentence opens with the same three words, "To stay safe". A child can match the phrase to the card without reading the scene, and Meaning Match shows this sentence with that meaning as the right option. It also says the same thing twice (to stay safe, she was careful to stay safe). No rival fits; the fault is the giveaway. The replacement lets the ice be the reason.
+   - Reader's suggestion: The steps were icy, so Lena was cautious and held the railing.
+5. **burrow** (Nature and Our World)
+   - Sentence now: A den that an animal digs for itself is called a burrow.
+   - Reader's point: The sentence is the card's definition ("a hole or tunnel that an animal digs to live in") turned into a quiz, not a use of the word, and Meaning Match asks for that meaning under the same sentence. The editor's notes say so too. It was written to keep den out; den and burrow are now a too_close pair, so that is no longer needed. The second burrow sentence ("A den can be a cave, but a burrow is always dug underground.") is a definition of the same shape, so two of the three questions do not show the word in use. No rival fits either.
+   - Reader's suggestion: We watched a chipmunk pop out of its burrow beside the old log.
+6. **explain** (Thinking and Reading Words)
+   - Sentence now: The park ranger will explain to our class why beavers build dams.
+   - Reader's point: README open fault, and a new sentence closes it. All three explain questions (this one, "My sister had to explain to me why I lost a turn." and "Omar had to explain to his mom why his boots were full of mud.") have the frame "_____ to [someone] why", which no other Grade 3 verb takes, so the pattern answers them, and none shows "how", the other half of the card's meaning. Each sentence alone is sound. Describe is now too_close with explain, so a "how" sentence is possible; it still has to keep out discover and recall, which the main wording ("will explain how beavers build their dams") did not. Asking someone to tell you does that. Replacing one of the three is enough.
+   - Reader's suggestion: Ask the park ranger to explain how beavers build their dams.
+7. **gather** (Word Explorer: Part 1)
+   - Sentence now: Please gather close together on the carpet for story time.
+   - Reader's point: README open fault, and a new sentence closes it without touching the card. The card teaches "to bring things together in one place"; here nobody brings anything, the children come together, so the meaning shown after the answer does not match. "Gather close together" also says together twice. No rival fits. The replacement keeps a classroom scene in the taught sense; "up" keeps sort out.
+   - Reader's suggestion: Please gather up all your crayons and put them back in the box.
+8. **gather** (Word Explorer: Part 1)
+   - Sentence now: Dark clouds began to gather into one big grey blanket over the lake.
+   - Reader's point: README open fault, and a new sentence closes it. Same mismatch as the carpet sentence: clouds come together, they are not brought together. There is also a thin second answer: the lesson teaches "vanish into" (the air, the tall grass), and "clouds began to vanish into one big grey blanket" can be read as single clouds disappearing into the mass. The replacement uses the taught sense; "into one big pile" keeps sort and scatter out.
+   - Reader's suggestion: Help me gather the fallen leaves into one big pile.
+9. **vanish** (Word Explorer: Part 1)
+   - Sentence now: The snowman will vanish when the warm spring sun comes out.
+   - Reader's point: README open fault; the sentence is as on main, so it is outside the 89 read. The card teaches "to disappear suddenly" and a snowman melts over days, so the scene does not show the taught meaning. No rival fits. A new sentence closes it; nothing on the card needs to change.
+   - Reader's suggestion: The magician made the coin vanish right in front of our eyes.
+10. **sturdy** (Nature and Our World)
+    - Sentence now: Sturdy hiking boots protect your feet on rocky trails.
+    - Reader's point: README open fault; the sentence is as on main, so it is outside the 89 read. The blank is the first word, so the options show in lower case where a capital belongs. The sentence is otherwise good and no rival fits. A new sentence with the blank mid-sentence closes it.
+    - Reader's suggestion: Hiking boots must be sturdy to protect your feet on rocky trails.
+11. **sort** (Thinking and Reading Words)
+    - Sentence now: We sort our garbage into recycling, compost and trash.
+    - Reader's point: README open fault; the sentence is as on main, so it is outside the 89 read. "Trash" is the American word in a Canadian English game, and the sentence is muddled: garbage is the whole and trash, the same thing, is one of its three parts. A new sentence closes it. The earlier reader's wording is sound; I checked it against all 15 other verbs and none fits.
+    - Reader's suggestion: We sort our waste into recycling, compost and garbage.
+
+### What this changes in the notes above
+
+- Counts. 90 of the 120 questions now differ from the original and 30 are as they were. It was 89 and 31: the glance sentence was an original. The opening line of this file was changed to say so.
+- "Still open", the closest calls. The Sam sentence (timid) is replaced. The discover and curious sentences are in the list above. The measure sentence ("We use a cup to measure the right amount of flour.") was not reported by this reader.
+- "What the second reader still reported": of "The blank is the first word (glance, sturdy)", glance is fixed and sturdy is as it was. The other three points marked Left (vanish and gather, explain, sort) are as they were; the reader's suggestions for them are in the list above. In the README's "Faults still open", the glance half of "glance and sturdy" is closed.
+- timid and cautious. The timid sentences now rest on blushing, on hiding behind a parent at a party, and on a voice that shakes in front of the class.
+- The average is 12.00 words (11.97 before this read, 10.40 on the original) and the longest sentence is 14 words. The command under "Checks for this pass" now prints `120 12.0 14`.
+- `python check_blanks.py` lists no Grade 3 question now.
+
+### Checks for the final read
+
+| Command | Result |
+|---|---|
+| `python validate_content.py` | OK: 8 file(s) valid. The other grades were being edited at the same time; for Kindergarten to Grade 3 alone it gives OK: 4 file(s) valid. |
+| `python check_blanks.py` | Grade 3: 0 of 120 to review first (1 before this read, the glance sentence); 114 with rivals, as before |
+| the script that applied the changes | replaces each sentence in place and stops unless the old sentence is found exactly once |
+| a second script | compared with the file before this read, 2 quiz sentences differ and nothing else, and the line endings are as they were; each quiz sentence holds its word exactly once and none holds a figure; no sentence is used twice in the grade; the longest sentence is 14 words (limit 15); the average is 12.00, which is 1.60 above the 10.40 on `main` (allowed: 2) |
+
+To see the length figures, run this from the project folder. It prints `120 12.0 14`:
+
+```
+python -c "import json;g=json.load(open('curriculum/grade_3.json',encoding='utf-8'));L=[len(s.split()) for u in g['units'] for w in u.get('words',[]) for s in w[2][1:]];print(len(L),round(sum(L)/len(L),2),max(L))"
+```
+
+Not done: `python test_game.py` was not run for this read, and nothing was played in the game.

@@ -3,7 +3,7 @@
 120 Fill the Blank questions in the grade. As the file stands now, 84 differ from the original and 36 are as
 they were. Round 1 changed 79 and round 2 brought that to 85. The [Corrections](#corrections) section at the end
 then rewrote 67 of them to make them shorter, and one of those went back to its original wording. The sections
-are in the order the work was done; where an earlier one disagrees with Corrections, Corrections is current.
+are in the order the work was done; where an earlier one disagrees with Corrections, Corrections is current. A [Final read](#final-read) was added after Corrections; it changed 2 sentences, and where it disagrees with Corrections it is current.
 
 ## How the game makes these questions
 
@@ -843,3 +843,76 @@ prints (117 questions "with rivals") is unchanged, because no word changed its k
 | `python check_blanks.py` | Grade 1: 54 of 120 listed (see above) |
 | `python test_game.py` | all checks passed (8 grade files); the voice test was skipped because no local voice is installed |
 | A script written for this pass | Outside the quiz sentences the file is identical to `main`; longest sentence 11 words (limit 11); average 8.41 words (limit 9.45); each sentence holds its word exactly once; no sentence is used twice |
+
+## Final read
+
+After the Corrections, and after the change to the game that [README.md](README.md) calls step 7 (the `too_close` pairs), a separate AI reader read the 84 Grade 1 quiz sentences that differ from `main`, and looked again at what the README and this file list as open. Of the 36 sentences that are as on `main`, only the smile sentence named below was looked at; the reader says the other 35 were not read. The reader reported 8 faults: 2 rated "clear" and 6 rated "arguable". An AI editor (Claude) then checked each clear fault and the reader's new sentence for it, and applied both. The 6 arguable points were not applied; they are listed below for the owner. No teacher has read any of this, nothing was tried with children, and the new sentences were not played in the running game or heard in its voice.
+
+Where this section disagrees with anything above it, this section is current.
+
+### Changed (2)
+
+For each clear fault the editor checked first that the fault is real, and then checked the reader's sentence without relying on the reader: the word is in it exactly once; it was read with every other word of the same kind that the game can offer in the blank (a script printed each of those sentences), and none of them makes sense; the English is natural and true; it has no quoted word and no figure; and it is no longer than the grade's limit of 11 words. Both passed, so each wording is the reader's; no sentence had to be written again and none was rejected. Sentences are shown as they are stored, with the answer in them.
+
+- **brave** (Feelings and Friends)
+  - Old: The fire was scary, but the firefighter was brave.
+  - New: Be brave and jump. I will catch you.
+  - Why: The fault is real. "The fire was scary, but the firefighter was kind." is natural English, and kind is one of the 11 describing words offered with brave. "Still weak" above had already conceded big. Nothing in the old sentence showed the firefighter doing the scary thing. In the new one a child is asked to do something a little scary, which is the card's meaning. Read with each of the 11 (big, small, hot, cold, slow, kind, angry, scared, tired, proud, sorry): none is a sensible thing to tell someone before "and jump". 9 words to 8.
+- **nest** (Out in Nature)
+  - Old: Our dog curled up in a nest of blankets.
+  - New: A robin built her nest under our roof.
+  - Why: The fault is real, and it is not a second answer. The card teaches nest as "a home that a bird makes for its eggs", and here the nest was a dog's pile of blankets. Meaning Match showed this sentence, asked what nest means here and marked the bird meaning right, and Fill the Blank explained the answer with the bird meaning. `main` used the same sense ("Our dog made a nest of blankets on the couch."), so the pass did not bring it in. The new sentence uses the taught sense. Read with each of the 17 naming words offered (school, teacher, rain, snow, winter, summer, beaver, tree, leaf, flower, grass, river, hill, rock, seed, sky, bug): a robin builds none of them under a roof. Home would fit, but home / nest is the `too_close` pair and is never offered. The word card also has a robin ("The robin sat on her nest."); the scene is different, so that was accepted. 9 words to 8.
+
+### For the owner: the reader's arguable points (6, not applied)
+
+These sentences were not changed. Each entry gives the sentence as it is in the lesson file, the reader's point in the reader's own words, and the reader's suggested sentence. The editor did not judge these points and did not read the suggested sentences against the other words. A script checked their form only: each holds its word exactly once and not as the first word, has no quoted word and no figure, is not already in the grade, and is within 11 words. If all 6 were taken, the average and the longest sentence would be 8.42 and 11 words, so both length limits would still hold. Where a point says "above" or "first entry", it means the reader's own list, which had the clear faults first.
+
+1. **scared** (Feelings and Friends)
+   - Sentence now: Ali felt scared when the dog growled at him.
+   - Reader's point: angry also makes a correct sentence ("Ali felt angry when the dog growled at him."). The sentence gives the cause but nothing the fear leads to, unlike the other two scared sentences (the kitten hid; hold my hand). scared is clearly the likelier answer. In the suggested wording, "felt angry and ran away" no longer reads well.
+   - Reader's suggestion: Ali felt scared and ran away when the dog growled.
+2. **kind** (Feelings and Friends)
+   - Sentence now: The nurse was kind to me when I felt sick.
+   - Reader's point: cold fits in its grown-up sense: "The nurse was cold to me when I felt sick." (unfriendly) is correct English, so grade_1.md's claim that no other describing word takes "to me" is not quite true. A Grade 1 child is unlikely to mean it and it is not the taught meaning of cold, so this is a thin case. In the suggested wording "cold to me and made me smile" contradicts itself.
+   - Reader's suggestion: The nurse was kind to me and made me smile.
+3. **nest** (Out in Nature)
+   - Sentence now: A bird's bowl of twigs is called a nest.
+   - Reader's point: Awkward wording; no rival fits. "A bowl of twigs" reads like "a bowl of soup" (a dish holding twigs), so "a bird's bowl of twigs" can puzzle a Grade 1 child, and nobody describes a nest this way. It was written to keep home out, which too_close now does. The suggestion is close to main's wording without the printed rival word grass; checked against the 17 rivals (birds do not "make a" hill, tree, rock, school and so on from twigs and mud).
+   - Reader's suggestion: Birds use twigs and mud to make a nest.
+4. **brave** (Feelings and Friends)
+   - Sentence now: Kai's knees shook, but he was brave and sang.
+   - Reader's point: Hard to say and to write from hearing; no rival fits. "Kai's knees shook" puts a name with an apostrophe, a silent k and "shook" in a row. Three likely misses in nine words is 67%, under the 80% pass mark for Say It Out Loud and Write What You Hear; main had only the name. The ending "and sang" is also clipped. Suggestion checked against the 11 rivals ("felt shy, but he was kind / big / proud ... and sang alone" does not make sense).
+   - Reader's suggestion: Kai felt shy, but he was brave and sang alone.
+5. **beaver** (Words All Around)
+   - Sentence now: The furry animal on the Canadian nickel is a beaver.
+   - Reader's point: Dictation only; no rival fits. Ten words with furry, animal, Canadian, nickel and beaver are more than a Grade 1 child can type from hearing at an 80% pass mark. Main was about as hard (beaver, Canadian, nickel in eight words), so the pass did not cause it but made the sentence longer. The same remark applies, to a lesser degree and also as on main, to "The balloon floated slowly up to the ceiling." (up) and "Our soccer game stopped when the rain poured down." (rain).
+   - Reader's suggestion: A furry beaver is on our nickel.
+6. **smile** (Feelings and Friends)
+   - Sentence now: Smile for the class picture!
+   - Reader's point: README open point for Grade 1 (under "Also true of the files now"). It is as on main, so it is not one of the 84 sentences read. The blank is the first word, so the options show "smile" without its capital, in a grade that teaches Capitals and Stops. A new sentence with the word inside closes it; the suggestion was checked against grow, share, help, laugh and hug. The README's other Grade 1 entry (up, down, fast: the third wrong option is another kind of word, the same two adverbs show every time, slow is tagged an adjective) cannot be closed by any sentence; it needs more adverbs or a change of tag. The five changed adverb sentences were also read against the other 37 words and none fits. In grade_1.md's "Still weak" list, too_close already closes nest/home and a new firefighter sentence (first entry) closes brave/big. Limits of this read: the other 35 sentences that are as on main were not read, and nothing was played in the game or heard in its voice.
+   - Reader's suggestion: We stand still and smile for the class picture.
+
+### What this changes in the notes above
+
+- "Still weak: nest" no longer holds. The blankets sentence is gone, and home is never offered with nest (`too_close`; see the README).
+- "Still weak: brave" is closed by the new sentence.
+- Counts. 84 quiz sentences differ from the original and 36 are as they were, as before: both sentences changed here already differed.
+- The average is 8.39 words (8.41 before this read, 7.45 on `main`) and the longest sentence is 11 words.
+- `python check_blanks.py` lists 53 of the 120 Grade 1 questions, not 54.
+
+### Checks for the final read
+
+| Command | Result |
+|---|---|
+| `python validate_content.py` | OK: 8 file(s) valid. The other grades were being edited at the same time; for Kindergarten to Grade 3 alone it gives OK: 4 file(s) valid. |
+| `python check_blanks.py` | Grade 1: 53 of 120 to review first (54 before this read: the robin sentence has four other meaningful words); 117 with rivals, as before |
+| the script that applied the changes | replaces each sentence in place and stops unless the old sentence is found exactly once |
+| a second script | compared with the file before this read, 2 quiz sentences differ and nothing else, and the line endings are as they were; each quiz sentence holds its word exactly once and none holds a figure; no sentence is used twice in the grade; the longest sentence is 11 words (limit 11); the average is 8.39, which is 0.94 above the 7.45 on `main` (allowed: 2) |
+
+To see the length figures, run this from the project folder. It prints `120 8.39 11`:
+
+```
+python -c "import json;g=json.load(open('curriculum/grade_1.json',encoding='utf-8'));L=[len(s.split()) for u in g['units'] for w in u.get('words',[]) for s in w[2][1:]];print(len(L),round(sum(L)/len(L),2),max(L))"
+```
+
+Not done: `python test_game.py` was not run for this read, and nothing was played in the game.

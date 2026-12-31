@@ -1081,3 +1081,68 @@ Each question is shown as the child sees it, with its length in words.
   above) and stopped with an error unless both limits held: no sentence over 18 words, and an average within two
   words of 11.80. It also checked that each of the 120 sentences contains its word exactly once, that no blank is the
   first word, that no blank follows 'an', and that nothing but quiz sentences differs from `main`.
+
+## Final read: the reader's clear faults applied, the rest listed for the owner
+
+A separate AI reader read the Grade 6 quiz sentences as they stood after the corrections and after the change to the game (step 7 in [README.md](README.md)): the 71 that differ from `main`, each against the words the game can now offer with it, and the points that README.md and this file still listed as open. The reader reported 10 points, 2 rated 'clear' and 8 rated 'arguable'. The reader changed no file.
+
+An editor (also AI) took the clear ones. For each, the editor first checked that the fault is real, and then checked the reader's replacement without taking the reader's word for it: the word is there exactly once in the same form; no other word of its kind in the grade fits the blank, `too_close` pairs apart; the English is natural and true; there is no quoted word and no figure; and it is within the grade's length limit. Both passed and went in as the reader wrote them. Neither was reworded or rejected. The arguable points were not applied; they are listed below for the owner.
+
+### Changed in the final read (2)
+
+**diverse** (adjective), Word Power: Nature in Motion
+
+- Old (16 words): A coral reef is home to diverse sea creatures: shrimp, sharks, turtles and hundreds more kinds.
+- New (16 words): The fish on the coral reef were so diverse that no two we saw looked alike.
+- Why: The fault is real. 'A coral reef is home to vulnerable sea creatures: shrimp, sharks, turtles and hundreds more kinds.' is true and natural, and vulnerable is drawn in about 1 play in 6. A list after a colon suits any adjective that describes the creatures, so only 'hundreds more kinds' pointed to diverse, and it did so by repeating the card ('many different kinds'). In the new sentence the result, 'no two we saw looked alike', is one that only diverse explains. Read against all 18 other adjectives: none fits.
+
+**ambiguous** (adjective), Word Power: Big Hearts, Sharp Minds
+
+- Old (13 words): Her text message was ambiguous: did 'fine' mean she was happy or upset?
+- New (15 words): Her text message was ambiguous: the word fine could mean she was happy or upset.
+- Why: The fault is real, and it is about marking, not a second answer. The sentence held a quoted word, and `read_score` in `server.py` keeps a quotation mark as part of the word. Run through the scorer's rule, a perfect answer typed or said without the marks scored 92, with 'fine' listed as missed; the new sentence scores 100. The sentence was as on `main`, and it is the one that 'Left as it was, and why' above notes for the owner. Read against all 18 other adjectives: none fits, because only ambiguous is explained by a word that could mean two things.
+
+### For the owner: the reader's arguable points, not applied (8)
+
+These are the reader's points and suggested sentences, as the reader gave them. None was applied, and the editor did not read the suggested sentences against the other words of the grade. A script checked their form only: each sentence quoted is in the lesson file as quoted; each suggested sentence holds its word once, has no figure and no quoted word, and is within the limit of 18 words. If every suggested sentence were taken, the longest sentence in the grade would be 18 words and the average 13.52, still inside both limits.
+
+1. **vigilant** (Word Power: Big Hearts, Sharp Minds): Our goalie was vigilant all game, watchful and ready for any sudden shot.
+   - Reader's point: Second answer can be defended: diligent. "Our goalie was diligent all game, watchful and ready for any sudden shot." is correct and sensible; the added phrase describes the goalie further and does not contradict hard-working and steady. Round 1 judged that diligent fitted the main version ("watching the puck every second"), and this wording says the same thing. Vigilant is still the better answer, because "watchful" is the first word of its card meaning, which also gives Meaning Match away.
+   - Reader's suggested sentence: Our goalie stayed vigilant for any sudden shot, even when the puck was far away.
+
+2. **subjective** (Word Power: Making Your Case): Even with fair judges, art contests are subjective, because each judge has personal tastes.
+   - Reader's point: Second answer can be defended: biased, taught in the same unit and not a too_close pair. "Even with fair judges, art contests are biased, because each judge has personal tastes." reads as the familiar claim that even fair-minded judges lean toward what they like. "Even with" sets up exactly that surprise, so it does not rule biased out the way the change list says. A teacher can answer that biased means unfair and the judges are called fair, so this is not clear-cut.
+   - Reader's suggested sentence: Art contests are subjective: two fair judges can look at one painting and disagree.
+
+3. **plausible** (Word Power: Thinkers and Doers): My brother's story about a moose in town is plausible but not yet worth trusting.
+   - Reader's point: Second answer can be defended: eloquent. "My brother's story about a moose in town is eloquent but not yet worth trusting." is a sensible contrast (well told, but not yet to be trusted). When the sentence was shortened it lost the clause that pointed to plausible ("since moose do wander into towns"), so only the contrast is left, and a contrast accepts any good quality of a story.
+   - Reader's suggested sentence: Moose do wander into towns, so my brother's story about one on our street is plausible.
+
+4. **eloquent** (Word Power: Big Hearts, Sharp Minds): Kofi's letter was so eloquent that the mayor read its clear, powerful words aloud.
+   - Reader's point: Second answer can be defended: profound. "Kofi's letter was so profound that the mayor read its clear, powerful words aloud." is natural English; a deep, serious letter is one a mayor would read aloud. The only thing that points to eloquent is "clear, powerful", which is the card meaning ("clearly and powerfully") almost word for word, so it also gives Meaning Match away.
+   - Reader's suggested sentence: Kofi's letter was eloquent: he found exactly the right words to change the mayor's mind.
+
+5. **scrutinize** (Word Power: Big Hearts, Sharp Minds): Before signing up online, scrutinize the rules with an adult, reading every line slowly.
+   - Reader's point: Second answer can be defended: verify, which is not a too_close pair. "Before signing up online, verify the rules with an adult, reading every line slowly." is what a parent would say, and reading every line slowly is also a way of checking. The README says wording is what separates this pair; here it does not quite.
+   - Reader's suggested sentence: Before signing up online, scrutinize the rules with an adult, line by line, for hidden costs.
+
+6. **plausible** (Word Power: Thinkers and Doers): An explanation is plausible if it could be true, but scientists test it before trusting it.
+   - Reader's point: The sentence is the card meaning in sentence form: the card says "believable; could be true" and the sentence says "plausible if it could be true". In Meaning Match ("What does plausible mean here?") the right option can be picked by matching the three words. No rival fits. The clue was needed to keep credible out, and credible is no longer offered. The same pattern, less word for word, is in refute ("facts that prove it wrong"), subjective ("a matter of personal taste"), scrutinize ("looking closely"), advocate ("speaking up") and the two diligent sentences ("hard work"); I have not listed those separately.
+   - Reader's suggested sentence: Nobody could be sure, but the idea that a fox took the eggs seemed plausible to us.
+
+7. **plausible** (Word Power: Thinkers and Doers): Your excuse is plausible, so it could be true, but I cannot trust it without proof.
+   - Reader's point: Repeats the card meaning word for word ("could be true"), so Meaning Match is answered by matching. It is also not something a person would say: "plausible, so it could be true" explains the word with its own meaning. No rival fits. The clue was there to keep credible out, which is no longer offered.
+   - Reader's suggested sentence: A flat tire is a plausible reason for being late; a dragon on the road is not.
+
+8. **objective** (Word Power: Making Your Case): Try to be objective when you judge your own project: look at facts, not feelings.
+   - Reader's point: "Look at facts, not feelings" is the card meaning ("based on facts, not on feelings or opinions") nearly word for word, so Meaning Match is answered by matching. As a Fill the Blank question it is sound and natural, and no rival fits; this matters only if the Meaning Match use counts.
+   - Reader's suggested sentence: Try to be objective when you judge your own project: mark it as a stranger would.
+
+### Checks for the final read
+
+- A script written for this read stops with an error unless all of this holds for Grade 6: no quiz sentence is longer than 18 words (the longest is 18); the average is within two words of the 11.8 on `main` (it is 13.44, and was 13.43 before this read; the limit is 13.80); the only values that differ from the last commit are the 2 sentences above; each of the 120 quiz sentences holds its word exactly once, none holds a figure and no two are the same. 72 of the 120 differ from `main`.
+- `python validate_content.py`: OK: 8 file(s) valid.
+- `python check_blanks.py`: Grade 6 is 1 of 120, the dormant volcano sentence, as before.
+- Both commands read all eight lesson files. Kindergarten to Grade 3 were being edited by another editor at the same time, so the validator's result is for those files as they stood then.
+- This section closes one item above: the quoted word in the ambiguous sentence, noted under 'Left as it was, and why'. [README.md](README.md) was not edited in this read and still lists that sentence under "Also true of the files now"; its tables also still give Grade 6 as 71 sentences that differ from `main` and an average of 13.43.
+- Not done: no independent reader has read the 2 new sentences. `test_game.py` and `test_starter.py` were not run in this read. Nothing was played in the game or heard in its voice, and no teacher has reviewed it.

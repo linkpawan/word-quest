@@ -1359,3 +1359,94 @@ now. ('A' stands before the blank in some questions; it shuts out at most 7 of t
 - Before (21): Ali had attended one school since kindergarten, so moving in the middle of the year was an _____ change for him.
 - Now (16): My brother tidied his room without being asked, which was _____: a first in twelve years.
 - Why: New example, and no 'an' before the blank. 'A first in twelve years.'
+
+## Final read: the reader's clear faults applied, the rest listed for the owner
+
+A separate AI reader read the Grade 7 quiz sentences as they stood after the corrections and after the change to the game (step 7 in [README.md](README.md)): the 83 that differ from `main`, each against the words the game can now offer with it, and the points that README.md and this file still listed as open. The reader reported 16 points, 3 rated 'clear' and 13 rated 'arguable'. The reader changed no file.
+
+An editor (also AI) took the clear ones. For each, the editor first checked that the fault is real, and then checked the reader's replacement without taking the reader's word for it: the word is there exactly once in the same form; no other word of its kind in the grade fits the blank, `too_close` pairs apart; the English is natural and true; there is no quoted word and no figure; and it is within the grade's length limit. All 3 passed and went in as the reader wrote them. None was reworded and none was rejected. The arguable points were not applied; they are listed below for the owner.
+
+### Changed in the final read (3)
+
+**reputable** (adjective), Words for Arguments and Evidence
+
+- Old (14 words): The museum is reputable and known for careful research, so we trusted its dates.
+- New (15 words): The museum had built a reputable name through careful research, so we trusted its dates.
+- Why: The fault is real. The corrections joined the clue to the blank with 'and', so the clue no longer explained the blank: 'The museum is impartial and known for careful research, so we trusted its dates.' is correct and sensible (impartial is drawn in about 1 play in 6), and significant and comprehensive read sensibly too. In the new sentence the blank describes the name the museum built through its research. Read against all 19 other adjectives: seven cannot follow 'a' (impartial, articulate, anecdotal, equitable, inclusive, unprecedented, obsolete), and the rest do not describe a name earned by research. The nearest are 'a significant name' and 'a substantial name'. Neither is what English says, and neither is a reason to trust dates, but a strict reader could press them, so they are named here. 'A reputable name' is ordinary English, like 'a trusted name', though less usual than 'a reputable source'.
+
+**discredit** (verb), Words for Arguments and Evidence
+
+- Old (15 words): Doctors needed years of proof to discredit the false belief that bad air causes disease.
+- New (16 words): Doctors needed years of proof to discredit the false belief that bad smells cause most diseases.
+- Why: The fault is real, and it is about truth, not a second answer. On `main` the belief was that 'bad air' caused most diseases. With 'most' and the quotation marks gone, the sentence called it false that bad air causes disease, and smoky or polluted air does cause disease, as Grade 7 children hear in air-quality warnings. The new sentence states the old belief plainly, and that belief is false. Read against the 10 verbs that can be offered (contradict is a `too_close` pair): none fits, and 'false' still keeps corroborate, justify and acknowledge out. The history behind it (doctors once blamed foul-smelling air for diseases such as cholera, and it took many years of evidence to end the belief) is from general knowledge and was not looked up.
+
+**propaganda** (noun), Words for Arguments and Evidence
+
+- Old (16 words): A school poster that calls the other team 'pure evil' is a silly example of propaganda.
+- New (16 words): A school poster that calls the other team pure evil is a silly example of propaganda.
+- Why: The fault is real, and it is about marking, not a second answer. The sentence held two quoted words, and `read_score` in `server.py` keeps the quotation marks as part of the words. Run through the scorer's rule, a perfect answer without the marks scored 88, with 'pure and evil' listed as missed; the speaker badge asks for 90. The new sentence scores 100. Only the marks were removed. The sentence was as on `main`. Read against the 7 other nouns: none fits. Fallacy is the nearest and would need 'a'; initiative is grammatical after 'example of', but nothing in the sentence shows someone starting something on their own.
+
+### For the owner: the reader's arguable points, not applied (13)
+
+These are the reader's points and suggested sentences, as the reader gave them. None was applied, and the editor did not read the suggested sentences against the other words of the grade. A script checked their form only: each sentence quoted is in the lesson file as quoted; each suggested sentence holds its word once, has no figure and no quoted word, and is within the limit of 17 words. If every suggested sentence were taken, the longest sentence in the grade would be 17 words and the average 13.97, still inside both limits.
+
+1. **articulate** (Academic Words I): Omar used to mumble, but drama club made him articulate: he says exactly what he means.
+   - Reader's point: Coherent can be defended. 'Drama club made him coherent' is ordinary English for someone who used to mumble (people say 'mumbled incoherently'), and coherent is offered against articulate because the pair is not in too_close. The same holds, less strongly, for 'Mei is so articulate that she can put any tricky idea into a few clear words.' No wording I tried shuts coherent out when the subject is a person speaking; every attempt let compelling or reputable in instead. The sure fix is to add coherent / articulate to too_close, so no replacement is given.
+   - Reader's suggested sentence: none given.
+
+2. **articulate** (Academic Words I): Toddlers know what they want but are not yet articulate enough to say it in words.
+   - Reader's point: Same pair as the Omar sentence: 'not yet coherent enough to say it in words' is a sensible sentence about a toddler. Closed by adding coherent / articulate to too_close, not by wording, so no replacement is given.
+   - Reader's suggested sentence: none given.
+
+3. **inclusive** (Words for Change and Community): The chess club is inclusive: anyone may join, whatever their age or skill.
+   - Reader's point: Equitable can be defended from its card ('fair to everyone'): a club that anyone may join whatever their age or skill is fair to everyone. Impartial ('not favouring') can be argued the same way. The other two inclusive sentences shut the fair words out ('not fair, but', 'equitable and still not'); this new one does not. 'Anyone may join' is also nearly the card's own meaning, which grade_7.md already notes for Meaning Match. The suggested sentence shows a mix of people and says nothing about who is allowed, so nothing in it points to fairness.
+   - Reader's suggested sentence: The chess club is inclusive: beginners and champions, kids and grandparents all play together.
+
+4. **inclusive** (Words for Change and Community): Mila's game was not fair, but it was inclusive: every kid on the street played.
+   - Reader's point: Compelling can be defended. Its card says 'so strong or interesting that it convinces you', and a game so interesting that every kid on the street played is a sensible reading; 'not fair, but compelling' is a natural contrast. In the suggested sentence the kids 'got to play', which is about being let in, not about being drawn in.
+   - Reader's suggested sentence: Mila's game was not fair, but it was inclusive: even the smallest kids got to play.
+
+5. **pragmatic** (Academic Words I): Ravi's plan was not perfect, but it was pragmatic: cheap, simple and ready to start today.
+   - Reader's point: Compelling can be defended: 'not perfect, but compelling: cheap, simple and ready to start today' reads as the reasons the plan won people over. Pragmatic is the better answer, but the second is not wrong. In the suggested sentence 'boring' contradicts the card for compelling ('interesting').
+   - Reader's suggested sentence: Ravi's plan was boring, but it was pragmatic: cheap, simple and ready to start today.
+
+6. **significant** (Academic Words II): The drop in litter was small but significant: it showed that the new bins work.
+   - Reader's point: Compelling can be defended. The drop is used as evidence ('it showed that'), the card sentence for compelling is about evidence ('compelling evidence for the cleanup'), and 'small but compelling' is ordinary English. The suggested ending is about what the drop meant, not what it proved.
+   - Reader's suggested sentence: The drop in litter was small but significant: it meant a year of hard work had mattered.
+
+7. **equitable** (Words for Change and Community): Equal is not always equitable: a hungry teenager needs more pizza than a toddler.
+   - Reader's point: Pragmatic can be defended: 'Equal is not always pragmatic' is a sensible sentence here, because the same slice for a teenager and a toddler is not a practical way to share. The second reader raised this rival for the laptop sentence, and it was closed there by calling the plan practical; this sentence was left open. The suggested sentence uses the same device. It does not add variety: all three equitable sentences still turn on equal against need.
+   - Reader's suggested sentence: Equal pizza slices are practical but not equitable: a hungry teenager needs more than a toddler.
+
+8. **unprecedented** (Words for Change and Community): My brother tidied his room without being asked, which was unprecedented: a first in twelve years.
+   - Reader's point: Significant can be defended: 'which was significant: a first in twelve years' is a natural sentence. The first reader raised this rival in round 2, and it was kept out then by 'an' before the blank, which has since been removed. 'A first in twelve years' can also be heard as 'the first time in twelve years', which would mean it had happened before. The suggested sentence says 'in his whole life' and puts the blank on the scale after 'rare', where significant does not belong.
+   - Reader's suggested sentence: My brother tidied his room unasked, which was not just rare but unprecedented in his whole life.
+
+9. **unprecedented** (Words for Change and Community): A tie for first place was unprecedented: the fair had always had a single winner.
+   - Reader's point: Same rival as the brother sentence, a little weaker: 'A tie for first place was significant: the fair had always had a single winner' is sensible. I found no short wording that shuts significant out without restating the card or reusing the 'rare' frame a third time, so no replacement is given. If the brother sentence is changed, this one can stand.
+   - Reader's suggested sentence: none given.
+
+10. **justify** (Academic Words II): In math, you justify each step by giving a reason for it.
+   - Reader's point: Restates the card ('to give good reasons for') almost word for word, so the sentence is circular and Meaning Match is answered by matching 'reason'. The other two justify sentences also turn on that word ('Give me one good reason', 'Drivers demanded reasons'), so the word is never shown without its meaning beside it. No rival fits. The suggested sentence says the same thing without the card's words; corroborate still does not fit, because 'why it is allowed' is a reason, not more evidence.
+   - Reader's suggested sentence: In math, you justify each step by explaining why it is allowed.
+
+11. **renewable** (Words for Change and Community): Our school's solar panels provide renewable power, because sunlight never runs out.
+   - Reader's point: The clue is the card's own words ('so it does not run out'), so Meaning Match is answered by matching 'runs out'. No rival fits. Lower priority than the justify sentence. In the suggested sentence, substantial and significant still fail, because sunlight arriving each morning is not a reason for a large amount.
+   - Reader's suggested sentence: Our school's solar panels provide renewable power, because fresh sunlight arrives every morning.
+
+12. **anecdotal** (Words for Arguments and Evidence): The cougar reports were only anecdotal: a few hikers' stories and not one photo.
+   - Reader's point: A scoring point, not a second answer. The scorer keeps the apostrophe as part of the word, and hikers' cannot be told from hikers or hiker's by ear, so a correct spoken answer can lose the word. I ran the scorer's rule: 93 with either spelling. Rewording removes the plural possessive and changes nothing else.
+   - Reader's suggested sentence: The cougar reports were only anecdotal: stories from a few hikers and not one photo.
+
+13. **tenacious** (Academic Words I): Ms. Arsenault is tenacious: when four ways of explaining fractions failed, she tried a fifth.
+   - Reader's point: Dictation only, and the name comes from main. A Grade 7 child cannot be expected to spell Arsenault from hearing, and Ms. is heard as Miss, so a good answer loses two words of fifteen. I ran the scorer's rule: 87, still a pass. No rival fits.
+   - Reader's suggested sentence: Our teacher is tenacious: when four ways of explaining fractions failed, she tried a fifth.
+
+### Checks for the final read
+
+- A script written for this read stops with an error unless all of this holds for Grade 7: no quiz sentence is longer than 17 words (the longest is 17); the average is within two words of the 12.15 on `main` (it is 13.91, and was 13.89 before this read; the limit is 14.15); the only values that differ from the last commit are the 3 sentences above; each of the 120 quiz sentences holds its word exactly once, none holds a figure and no two are the same. 84 of the 120 differ from `main`.
+- `python validate_content.py`: OK: 8 file(s) valid.
+- `python check_blanks.py`: Grade 7 is 1 of 120, as before ('Overfishing can deplete the cod in the ocean.').
+- Both commands read all eight lesson files. Kindergarten to Grade 3 were being edited by another editor at the same time, so the validator's result is for those files as they stood then.
+- [README.md](README.md) was not edited in this read. It still lists the 'pure evil' sentence under "Also true of the files now", and its tables still give Grade 7 as 83 sentences that differ from `main` and an average of 13.89. 'One sentence from `main` still quotes two words' under 'Sentence length' above is no longer true.
+- Not done: no independent reader has read the 3 new sentences. `test_game.py` and `test_starter.py` were not run in this read. Nothing was played in the game or heard in its voice, and no teacher has reviewed it.

@@ -1,6 +1,6 @@
 # Grade 2 Fill the Blank content pass
 
-Grade 2 has 126 Fill the Blank questions (42 words, 3 quiz sentences each). 103 of them differ from the sentences on `main` and 23 are as they were. This list records three rounds in order: the first pass (99 changed), the second round (25 changed, 4 of them for the first time), and the Corrections at the end, which rewrote 86 of the 103 to bring them back to a length a Grade 2 child can say aloud and write from dictation. Where the sections disagree, the Corrections section is current.
+Grade 2 has 126 Fill the Blank questions (42 words, 3 quiz sentences each). 103 of them differ from the sentences on `main` and 23 are as they were. This list records three rounds in order: the first pass (99 changed), the second round (25 changed, 4 of them for the first time), and the Corrections at the end, which rewrote 86 of the 103 to bring them back to a length a Grade 2 child can say aloud and write from dictation. Where the sections disagree, the Corrections section is current. A [Final read](#final-read) was added after the Corrections; it changed 4 sentences, and where it disagrees with the Corrections it is current.
 
 ## How these questions are made (read this first)
 
@@ -437,3 +437,84 @@ assert max(b) <= max(a) and abs(sum(b) / len(b) - sum(a) / len(a)) <= 2
 ```
 
 The same script was used with a second check, that the two files differ only in quiz sentences: it walks both files value by value and fails if any value that differs is not the second, third or fourth example sentence of a word.
+
+## Final read
+
+After the Corrections, and after the change to the game that [README.md](README.md) calls step 7 (the `too_close` pairs), a separate AI reader read the 103 Grade 2 quiz sentences that differ from `main`, and looked again at what the README and this file list as open. Of the 23 sentences that are as on `main`, only the sparkling sentence named below was looked at; the reader says the other 22 were not read against the other words. The reader reported 10 faults: 4 rated "clear" and 6 rated "arguable". An AI editor (Claude) then checked each clear fault and the reader's new sentence for it, and applied all 4. The 6 arguable points were not applied; they are listed below for the owner. No teacher has read any of this, nothing was tried with children, and the new sentences were not played in the running game or heard in its voice.
+
+Where this section disagrees with anything above it, this section is current.
+
+### Changed (4)
+
+For each clear fault the editor checked first that the fault is real, and then checked the reader's sentence without relying on the reader: the word is in it exactly once; it was read with every other word of the same kind that the game can offer in the blank (a script printed each of those sentences), and none of them makes sense; the English is natural and true; it has no quoted word and no figure; and it is no longer than the grade's limit of 14 words. All 4 passed, so each wording is the reader's; no sentence had to be written again and none was rejected. Sentences are shown as they are stored, with the answer in them.
+
+- **leafy** (Around My Neighbourhood)
+  - Old: Lettuce and spinach are leafy vegetables, but carrots are roots.
+  - New: The little bush was so leafy that it hid the bird's nest.
+  - Why: The fault is real. It is a dictation fault, not a second answer. Write What You Hear passes at 80. A child who types the old sentence with lettuce, spinach and vegetables misspelled and the other seven words right scores 70 (run with the logic of `read_score` in `server.py`). The clue also needed the child to know that carrots are roots. The new sentence has no hard word. Read with each of the 26 other describing words: "little" shuts out huge, and none of the rest makes a bush hide a nest. The nearest are prickly (the grade has a prickly berry bush) and frosty, and neither hides anything. "Bird's" has to be typed with its apostrophe to count; a child who types "birds" and gets the rest right scores 92. 10 words to 12.
+- **quiet** (Around My Neighbourhood)
+  - Old: Shh! Please be quiet, because noise will wake the baby.
+  - New: Please be quiet, because noise will wake the baby.
+  - Why: The fault is real. `read_score` counts "shh" as a word, so a child who says or types every other word scores 90 and is told to check "shh" (run by script, also with the spelling "Sh"). Nothing else in the sentence changed. Read with each of the 26: only quiet is explained by "because noise will wake the baby". 10 words to 9.
+- **fuzzy** (Touch, Taste and Weather Words)
+  - Old: A peach has fuzzy skin, covered with tiny soft hairs.
+  - New: An apple feels smooth, but a peach feels fuzzy like a kitten.
+  - Why: The fault is real. "Covered with tiny soft hairs" is the card's meaning nearly word for word ("covered with short, soft hair"), so Meaning Match could be answered by matching the wording. The new sentence shows the word by touch. Read with each of the 26: "but" shuts out smooth, and no other word says how a peach feels "like a kitten". 10 words to 12.
+- **smooth** (Touch, Taste and Weather Words)
+  - Old: A baby's cheek feels smooth, with no bumps or hairs.
+  - New: My desk feels smooth, not rough like tree bark.
+  - Why: The fault is real. "With no bumps" is the card's own wording ("flat and even, with no bumps"), and "no hairs" on a baby's cheek was there only to keep fuzzy out. Read with each of the 26: only smooth is the opposite of rough. A desk can also feel sticky, wobbly or damp, and each of those makes a correct sentence, but then "not rough like tree bark" answers nothing, so they were judged not to fit. This is the closest call of the four. Two of the three smooth questions now turn on rough (the other is "Dad rubbed the rough wood until it felt smooth."). 10 words to 9.
+
+### For the owner: the reader's arguable points (6, not applied)
+
+These sentences were not changed. Each entry gives the sentence as it is in the lesson file, the reader's point in the reader's own words, and the reader's suggested sentence. The editor did not judge these points and did not read the suggested sentences against the other words. A script checked their form only: each holds its word exactly once and not as the first word, has no quoted word and no figure, is not already in the grade, and is within 14 words. If all 6 were taken, the average and the longest sentence would be 10.65 and 14 words, so both length limits would still hold. Where a point says "above" or "first entry", it means the reader's own list, which had the clear faults first.
+
+1. **soggy** (Touch, Taste and Weather Words)
+   - Sentence now: Rain soaked our tent until it was soggy and dripping.
+   - Reader's point: The corrections cut "so soggy that water dripped on our heads" down to "soggy and dripping". chilly, muddy and gloomy, which round 1 named as rivals for the tent, each make a sensible sentence again ("Rain soaked our tent until it was chilly and dripping."). soggy is still the best fit, so this is a defensible second answer, not a wrong key.
+   - Reader's suggestion: Rain made our tent so soggy that water dripped inside.
+2. **muddy** (Around My Neighbourhood)
+   - Sentence now: Your boots are muddy, so wash off the dirt outside.
+   - Reader's point: sandy can be defended by a child who counts sand as dirt: "Your boots are sandy, so wash off the dirt outside." grade_2.md lists this as still open. A new sentence closes it: sand does not dry hard.
+   - Reader's suggestion: Your boots are muddy, so wash them before the dirt dries hard.
+3. **gallop** (Action Words)
+   - Sentence now: My dog will gallop to the door like a fast horse.
+   - Reader's point: "like a fast horse" is not natural English (the word is racehorse, which round 2 had), and it is the card meaning reordered ("to run fast, like a horse"), so Meaning Match is given away. No rival fits. Rated arguable because the other two gallop sentences also carry horses and speed.
+   - Reader's suggestion: My dog will gallop to the door like a racehorse.
+4. **sprinkle** (Action Words)
+   - Sentence now: I shake the jar to sprinkle a little cinnamon on my toast.
+   - Reader's point: cinnamon is too hard to spell from hearing in Grade 2. It is one word in 12, so the child can still pass, which is why this is arguable. No rival fits. grade_2.md lists it as still open under hard words for dictation; a new sentence closes it.
+   - Reader's suggestion: I shake the jar to sprinkle a little salt on my egg.
+5. **fuzzy** (Touch, Taste and Weather Words)
+   - Sentence now: The caterpillar was fuzzy all over, like a tiny teddy bear.
+   - Reader's point: caterpillar is too hard to spell from hearing in Grade 2. It is one word in 11, so the child can still pass. No rival fits. grade_2.md lists it as still open under hard words for dictation; a new sentence closes it.
+   - Reader's suggestion: The puppy was fuzzy all over, like a tiny teddy bear.
+6. **sparkling** (Around My Neighbourhood)
+   - Sentence now: I cleaned my room until the window was sparkling.
+   - Reader's point: This is the one Grade 2 fault the README lists as still open. The sentence is as on main, so it is not one of the 103 counted. Cleaning a room does not end when the window sparkles; no rival fits. A new sentence closes it: the earlier reader's wording, checked here against all 26 rivals. The other items grade_2.md lists as open: chilly (sweater) and the pairs chilly / frosty, damp / soggy, rocky / bumpy are closed by too_close and need no new sentence; the busy / noisy and toss / sprinkle sentences read as sound; cozy (bed) needs no change, because "too fuzzy to leave" is not a sensible sentence; muddy (boots), cinnamon, caterpillar, spinach and vegetables are closed by the replacements above. Not checked: nothing was played in the game or heard in its voice, and the other 22 sentences that are as on main were not read against their rivals.
+   - Reader's suggestion: I wiped the dirty window until it was sparkling in the sun.
+
+### What this changes in the notes above
+
+- "Still open: Hard words for dictation". Spinach and vegetables are gone, and so is lettuce, which is in no lesson of the grade now. Cinnamon and caterpillar are still in the quiz sentences. Woodpecker and windshield are as on `main`.
+- The reader's sparkling point above says that muddy (boots), cinnamon and caterpillar "are closed by the replacements above". Those three replacements are suggestions in this list and were not applied, so the three items are still open. The same point says the pairs chilly / frosty, damp / soggy and rocky / bumpy are closed by `too_close`; that was done after the Corrections (see the README).
+- Counts. 103 quiz sentences differ from `main` and 23 are as they were, as before: all four sentences changed here already differed.
+- The average is 10.62 words (10.60 before this read, 8.94 on `main`) and the longest sentence is 14 words.
+- Still true: no quiz sentence starts with its keyed word, and each holds its word exactly once.
+
+### Checks for the final read
+
+| Command | Result |
+|---|---|
+| `python validate_content.py` | OK: 8 file(s) valid. The other grades were being edited at the same time; for Kindergarten to Grade 3 alone it gives OK: 4 file(s) valid. |
+| `python check_blanks.py` | Grade 2: 11 of 126 to review first and 120 with rivals, both as before this read |
+| the script that applied the changes | replaces each sentence in place and stops unless the old sentence is found exactly once |
+| a second script | compared with the file before this read, 4 quiz sentences differ and nothing else, and the line endings are as they were; each quiz sentence holds its word exactly once and none holds a figure; no sentence is used twice in the grade; the longest sentence is 14 words (limit 14); the average is 10.62, which is 1.68 above the 8.94 on `main` (allowed: 2) |
+
+To see the length figures, run this from the project folder. It prints `126 10.62 14`:
+
+```
+python -c "import json;g=json.load(open('curriculum/grade_2.json',encoding='utf-8'));L=[len(s.split()) for u in g['units'] for w in u.get('words',[]) for s in w[2][1:]];print(len(L),round(sum(L)/len(L),2),max(L))"
+```
+
+Not done: `python test_game.py` was not run for this read, and nothing was played in the game.

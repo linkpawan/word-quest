@@ -375,3 +375,58 @@ only to shorten it, and the reason says what keeps it to one answer.
 local voice is installed). The validator and the game test read all eight grade files, and the other grades
 were being edited by others at the time, so those two results are for the files as they stood then.
 `test_starter.py` was not run.
+
+## Final read: the reader's clear faults applied, the rest listed for the owner
+
+A separate AI reader read the Grade 4 quiz sentences as they stood after the corrections and after the change to the game (step 7 in [README.md](README.md)): the 74 that differ from `main`, each against the words the game can now offer with it, and the points that README.md and this file still listed as open. The reader reported 8 points, 1 rated "clear" and 7 rated "arguable". The reader changed no file.
+
+An editor (also AI) took the clear one. The editor first checked that the fault is real, and then checked the reader's replacement without taking the reader's word for it: the word is there exactly once in the same form; no other word of its kind in the grade fits the blank, `too_close` pairs apart; the English is natural and true; there is no quoted word and no figure; and it is within the grade's length limit. It passed and went in as the reader wrote it; it was not reworded or rejected. The arguable points were not applied; they are listed below for the owner.
+
+### Changed in the final read (1)
+
+**identify** (verb), Thinking Words
+
+- Old (12 words): Look at this leaf. Can you identify the tree it fell from?
+- New (13 words): On this blank map, identify each province by writing its name on it.
+- Why: The fault is real. "Can you classify the tree it fell from?" and "Can you select the tree it fell from?" are both correct, sensible sentences: the grade's own classify questions each classify one living thing, and "select" is how a matching question is worded. At least one of the two is on screen in about 4 plays in 10. The reader's sentence was read against all 14 other verbs and none fits: a province cannot be selected, classified, examined or organized "by writing its name on it", and "each" leaves nothing to choose. It is a test instruction, so it also closes "identify has no test-instruction question now" under "Still open" above. One thing to know: "writing its name" is close to the card ("to find and name something"), so Meaning Match on this sentence is easier. The same words are what keep the other verbs out, so they stay.
+
+### For the owner: the reader's arguable points, not applied (7)
+
+These are the reader's points and suggested sentences, as the reader gave them. None was applied, and the editor did not read the suggested sentences against the other words of the grade. A script checked their form only: each sentence quoted is in the lesson file as quoted; each suggested sentence holds its word once, has no figure and no quoted word, and is within the limit of 16 words. If every suggested sentence were taken, the longest sentence in the grade would be 16 words and the average 12.42, still inside both limits.
+
+1. **antique** (Power Words): Mom's teapot was made two hundred years ago, which makes it antique.
+   - Reader's point: When delicate is drawn (1 play in 4): "made two hundred years ago, which makes it delicate" is a sensible sentence, because a teapot is breakable and an old one more so. This is the "delicate for antique" thin case that grade_4.md lists as still open; the pair is not in too_close. A new sentence closes it: the same frame with an object that is not fragile.
+   - Reader's suggested sentence: Mom's silver spoon was made two hundred years ago, which makes it antique.
+
+2. **evidence** (Thinking Words): Find two pieces of evidence in the story that show why Mia was upset.
+   - Reader's point: When detail is drawn (about 1 play in 4): detail fits the meaning exactly, since "find two details in the story that show why" is what teachers say in reading lessons. Only the idiom "pieces of" keeps it out, and detail has an uncountable use ("a lot of detail"), so a Grade 4 child cannot be expected to hear the difference. The frame "evidence that ..." keeps detail out by meaning as well as grammar.
+   - Reader's suggested sentence: Mia slams her door in the story, which is evidence that she is upset.
+
+3. **antique** (Power Words): Grandpa's clock is antique: it was made over a hundred years ago.
+   - Reader's point: The same open case as the teapot, a little weaker: "Grandpa's clock is delicate: it was made over a hundred years ago." reads as sensible, because an old clock is fragile. Closed the same way, with an object that is neither fragile nor heavy.
+   - Reader's suggested sentence: Grandpa's iron key is antique: it was made over a hundred years ago.
+
+4. **vast** (Word Explorers): Up north, the mountains are massive, but the open sky above them is vast.
+   - Reader's point: Not a second answer. All three vast questions have the shape "... is massive, but ... is vast", so after one of them a child can answer the other two from the pattern; this one has no other clue. grade_4.md lists this as still open. Massive is now a too_close word and is never offered against vast, so the contrast is no longer needed and a plain sentence closes the point.
+   - Reader's suggested sentence: Up north, the open sky is so vast that it seems to go on forever.
+
+5. **observe** (Word Explorers): From the bench, we observe the goalie make save after save.
+   - Reader's point: Not a second answer. All three observe questions are settled by grammar alone ("observe something do something") and none shows the meaning "watch carefully"; grade_4.md lists this as still open. The frame was there only to keep examine out, and examine is now a too_close word. The sentence on main fits none of the 13 verbs still offered, so it can come back and closes the point. The README's own Grade 4 entry (examine / observe, 3 questions) and "predict for estimate" are closed by the pairs and need no new sentence.
+   - Reader's suggested sentence: If you observe the goalie closely, you will see which side she guards.
+
+6. **obstacle** (Word Explorers): The beaver dam was the only obstacle that blocked our canoe on the river.
+   - Reader's point: "obstacle that blocked" restates the card meaning ("something that blocks your way"), so Meaning Match on this sentence can be answered by matching the words, and the English is redundant: an obstacle that did not block would not be one. Lesser cases of the same kind, where the clue is the card's own word: "unsure" in the hesitate puck sentence and "short" in "Keep your note brief: one short sentence is enough."
+   - Reader's suggested sentence: We carried our canoe around the beaver dam, the only obstacle on the river.
+
+7. **inquisitive** (Power Words): Inquisitive students ask lots of questions on a field trip to the museum.
+   - Reader's point: Not one of the 74 changed sentences: it is as on main. The README lists it as open under "Also true of the files now": the blank is the first word, so the options show without a capital. Moving the word off the first place closes it; the wording and the words that can be offered against it are otherwise the same.
+   - Reader's suggested sentence: On a field trip to the museum, inquisitive students ask lots of questions.
+
+### Checks for the final read
+
+- A script written for this read stops with an error unless all of this holds for Grade 4: no quiz sentence is longer than 16 words (the longest is 16); the average is within two words of the 10.86 on `main` (it is 12.38, and was 12.37 before this read; the limit is 12.86); the only value that differs from the last commit is the one sentence above; each of the 120 quiz sentences holds its word exactly once, none holds a figure and no two are the same. 74 of the 120 differ from `main`.
+- `python validate_content.py`: OK: 8 file(s) valid.
+- `python check_blanks.py`: Grade 4 is 2 of 120, the same two as before ("Before you write, organize your ideas into a plan." and "Vancouver has a mild, rainy climate.").
+- Both commands read all eight lesson files. Kindergarten to Grade 3 were being edited by another editor at the same time, so the validator's result is for those files as they stood then.
+- This section closes one item under "Still open" above: identify now has a test-instruction question. [README.md](README.md) was not edited in this read; its table still gives the Grade 4 average as 12.37.
+- Not done: no independent reader has read the new sentence. `test_game.py` and `test_starter.py` were not run in this read. Nothing was played in the game or heard in its voice, and no teacher has reviewed it.

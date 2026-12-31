@@ -2,7 +2,7 @@
 
 123 Fill the Blank questions in the grade (41 words, 3 quiz sentences each). 94 now differ from `main` and 29 are as
 they were. This file was written in three parts: the first round (80 changed), the second round (93 changed), and
-the [Corrections](#corrections) at the end. Where the parts disagree, the Corrections are current.
+the [Corrections](#corrections) at the end. Where the parts disagree, the Corrections are current. A [Final read](#final-read) was added after them; it changed 1 sentence, and where it disagrees with the Corrections it is current.
 
 ## How the game makes these questions
 
@@ -1080,3 +1080,60 @@ puppy questions have the same shape.
 | `python validate_content.py` | OK |
 | `python check_blanks.py` | Kindergarten: 86 of 123 (see point 5) |
 | a script written for this pass | longest sentence 10 words, the same as on `main`; average 7.74, which is 0.66 above `main`; each of the 123 sentences holds its word exactly once and never as the first word; no sentence is repeated; outside the quiz sentences the file differs from `main` in one stored wrong option |
+
+## Final read
+
+After the Corrections, and after the change to the game that [README.md](README.md) calls step 7 (the `too_close` pairs), a separate AI reader read the 94 Kindergarten quiz sentences that differ from `main`, and looked again at what the README and this file list as open. The reader gave 94 as the number of sentences read, so the 29 that are as on `main` were, as far as this record shows, not read. The reader reported 4 faults: 1 rated "clear" and 3 rated "arguable". An AI editor (Claude) then checked the clear fault and the reader's new sentence for it, and applied it. The 3 arguable points were not applied; they are listed below for the owner. No teacher has read any of this, nothing was tried with children, and the new sentence was not played in the running game or heard in its voice.
+
+Where this section disagrees with anything above it, this section is current.
+
+### Changed (1)
+
+For each clear fault the editor checked first that the fault is real, and then checked the reader's sentence without relying on the reader: the word is in it exactly once; it was read with every other word of the same kind that the game can offer in the blank (a script printed each of those sentences), and none of them makes sense; the English is natural and true; it has no quoted word and no figure; and it is no longer than the grade's limit of 10 words. It passed, so the wording is the reader's; no sentence had to be written again and none was rejected. Sentences are shown as they are stored, with the answer in them.
+
+- **ball** (Around My Home)
+  - Old: A ball is a round toy that bounces.
+  - New: I bounce the ball in the gym.
+  - Why: The fault is real. The old sentence is the card's meaning written out ("a round toy you throw, kick or bounce"), so in Meaning Match the sentence stated the meaning it asked for, and in Fill the Blank it tested memory of the card, not use of the word. Round 2 wrote it that way only to keep toy out. Ball and toy are now a `too_close` pair, so toy is never offered with ball and that reason is gone. The new sentence is one `main` had for ball (its fourth sentence there); round 1 changed it only because toy fitted. Read with each of the 20 naming words still offered (dog, cat, bear, moose, mom, dad, hand, eye, apple, milk, bed, cup, chair, door, book, spoon, window, coat, bath, table): nobody bounces any of them. 8 words to 7. One thing to know: "bounce" and "gym" are hard to type from hearing in Kindergarten. The old sentence had "round" and "bounces", so this is no harder, but it is no easier either.
+
+### For the owner: the reader's arguable points (3, not applied)
+
+These sentences were not changed. Each entry gives the sentence as it is in the lesson file, the reader's point in the reader's own words, and the reader's suggested sentence. The editor did not judge these points and did not read the suggested sentences against the other words. A script checked their form only: each holds its word exactly once and not as the first word, has no quoted word and no figure, is not already in the grade, and is within 10 words. If all 3 were taken, the average and the longest sentence would be 7.76 and 10 words, so both length limits would still hold. Where a point says "above" or "first entry", it means the reader's own list, which had the clear faults first.
+
+1. **eye** (Family, Body and Food)
+   - Sentence now: The doctor checks how well each eye sees.
+   - Reader's point: Weak second answers, opened by the corrections. The blank is now the subject of "sees", so the six naming words for people and animals fit: "The doctor checks how well each dog sees." (also cat, bear, moose, mom, dad) is correct English and makes sense, because a vet or an eye doctor does exactly that. One of the six is on screen in about two plays in three. Eye is still the best answer. The replacement is the sentence as it stood before the corrections, which the second reader passed; it is 10 words, and "see with each _____" takes none of the 21 rivals.
+   - Reader's suggestion: The doctor checks how well I see with each eye.
+2. **blue** (Colours and Animals)
+   - Sentence now: When the clouds go away, the sky is blue.
+   - Reader's point: No other word fits; the fault is that the quiz repeats the card. The sentence holds the word card's own sentence whole ("The sky is blue.", found by script) and the card's meaning ("the colour of the sky"), so the blank can be filled from memory of the card, and in Meaning Match the sentence states the answer. A second blue question, "My mitten is blue like the sky.", also rests on the sky, so two of the three blue questions ask the same thing. The replacement uses the sea; "but" shuts out green, the only colour that could be argued for the sea, and red, yellow, happy and sad do not fit.
+   - Reader's suggestion: Grass is green, but the sea is blue.
+3. **door** (Around My Home)
+   - Sentence now: I knock on the door and walk in.
+   - Reader's point: Weak second answer, opened by the corrections, which cut "open it". Those words tied walking in to the thing knocked on. Without them, "I knock on the window and walk in." is correct English and something people do (knock on the window to say you are there, then walk in). Window is in the same lesson and is on screen in about one play in seven. Door is still the likelier answer. The replacement is the sentence before the corrections, which the second reader passed; it is 10 words, and nobody opens a window, table or book and walks in.
+   - Reader's suggestion: I knock on the door, open it and walk in.
+
+### What this changes in the notes above
+
+- **ball** under "6. Still open" is closed. It was the one Kindergarten entry under "Faults still open" in the README. The three arguable points above are new and are open.
+- The ball questions are now the tennis ball, bouncing a ball in the gym, and the soccer ball.
+- Counts. 94 quiz sentences differ from `main` and 29 are as they were, as before. The count goes by place in the list: on `main` the gym sentence was the fourth ball sentence, and it is now the third.
+- The average is 7.73 words (7.74 before this read, 7.08 on `main`) and the longest sentence is 10 words.
+- Words that are hard to type from hearing ("6. Still open"): add gym.
+
+### Checks for the final read
+
+| Command | Result |
+|---|---|
+| `python validate_content.py` | OK: 8 file(s) valid. The other grades were being edited at the same time; for Kindergarten to Grade 3 alone it gives OK: 4 file(s) valid. |
+| `python check_blanks.py` | Kindergarten: 86 of 123 to review first and 117 with rivals, both as before this read |
+| the script that applied the change | replaces each sentence in place and stops unless the old sentence is found exactly once |
+| a second script | compared with the file before this read, 1 quiz sentence differs and nothing else, and the line endings are as they were; each quiz sentence holds its word exactly once and none holds a figure; no sentence is used twice in the grade; the longest sentence is 10 words (limit 10); the average is 7.73, which is 0.65 above the 7.08 on `main` (allowed: 2) |
+
+To see the length figures, run this from the project folder. It prints `123 7.73 10`:
+
+```
+python -c "import json;g=json.load(open('curriculum/grade_K.json',encoding='utf-8'));L=[len(s.split()) for u in g['units'] for w in u.get('words',[]) for s in w[2][1:]];print(len(L),round(sum(L)/len(L),2),max(L))"
+```
+
+Not done: `python test_game.py` was not run for this read, and nothing was played in the game.

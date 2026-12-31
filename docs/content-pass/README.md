@@ -3,8 +3,8 @@
 **Who did this.** All of the editing and all of the reading described here was done by AI (Claude agents working
 from written instructions): one AI editor for each grade, and separate AI readers. "Independent reader" below
 means a separate AI reader, not a person. **No teacher has reviewed any of it.** Nothing was tried with children,
-and the new questions were not played in the running game or heard in its voice. The last round, the corrections,
-has not had an independent read either: the 547 sentences it rewrote were read only by the editors who wrote them.
+and the new questions were not played in the running game or heard in its voice. After the last round of
+editing, a separate AI reader for each grade read every rewritten sentence (step 8).
 
 This file is the summary. The full change lists, one per grade, show every old and new sentence and the reason
 for each change:
@@ -53,6 +53,13 @@ offered together, and a kind with fewer than three other words now gives all it 
    options were changed as well. "Faults still open" and "What rewording cannot fix" describe the files after
    this step. "The corrections", the tables of counts and the record at the end describe the files as step 6 left
    them, except where they say otherwise. No independent reader has read the lists of pairs.
+8. **Final independent read.** A separate reader for each grade then read every quiz sentence that differs from
+   `main` (670 in all) against the rule as step 7 left it, and rated each fault "clear" or "arguable". They found
+   15 clear faults (K 1, G1 2, G2 4, G3 2, G4 1, G5 0, G6 2, G7 3). Two editors checked each fault and its
+   replacement and applied all 15. They also listed 61 arguable points and one general note, which were not
+   applied. Each grade's change list ends with a "Final read" section giving the old and new sentences and the
+   arguable points. Both length limits still hold, and the four project checks pass. The tables of counts below
+   were not redone after this step, so 15 sentences are newer than those tables show.
 
 "`main`" below means the lesson files before this pass (commit `e7a235d`). "After round 2" means the files as
 steps 1 to 4 left them (commit `3e65aa3`).
@@ -179,7 +186,7 @@ kind.
 
 The editors reported 14 entries as open after the corrections. The change to the game after the pass (step 7)
 closed 8 of them, which are listed under "Closed after the pass" below; 6 are open. In every entry, open or
-closed, the keyed answer is correct English. **No independent reader has read the corrected sentences or the
+closed, the keyed answer is correct English. **This list was written before the final read (step 8). No independent reader has read the
 lists of pairs.** After each of the two earlier rounds a separate reader found faults the editor had missed, so
 this list is likely to be short of the truth.
 
@@ -271,9 +278,8 @@ as the corrections left them.
   close" in its corrections). They are not repeated here, and they are the first place for a reader to look.
   The change lists were not edited after step 7. Where one says that a pair can still be offered together, or
   that the fix is outside the pass, check the pair against the `too_close` table below.
-- Two sentences that are as on `main` still quote a word, which the dictation check counts with its quotation
-  marks: "Her text message was ambiguous: did 'fine' mean she was happy or upset?" (Grade 6) and "A school poster
-  that calls the other team 'pure evil' is a silly example of propaganda." (Grade 7).
+- The two sentences that quoted a word (ambiguous in Grade 6, propaganda in Grade 7) were reworded in the final
+  read, so the dictation check no longer counts quotation marks against a child.
 - The form point about glance and sturdy holds for two more sentences that are as on `main`, found by script:
   "_____ for the class picture!" (smile, Grade 1) and "_____ students ask lots of questions on a field trip to the
   museum." (inquisitive, Grade 4).
@@ -329,8 +335,8 @@ wrong options. If the new word is close to a taught word, add the pair to `too_c
 ## Not done
 
 - No teacher has reviewed the questions, and nothing was tried with children.
-- No independent reader has read the 547 sentences the corrections rewrote. Each was read by the editor who wrote
-  it, against the words it can be offered with.
+- The points the final readers rated arguable were not applied; they are at the end of each change list.
+- The 15 replacements from the final read were checked by the editor who applied them, not by a further reader.
 - The 6 faults in "Faults still open" have not been fixed.
 - The `too_close` lists have not been read by an independent reader, and the game was not played after step 7.
 - The questions were not played in the running game or heard in its voice.

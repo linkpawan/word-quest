@@ -348,3 +348,56 @@ print("both length limits hold")
 - `python test_game.py` and `python test_starter.py` were not run: they read all eight grade files, and other grades were being edited at the same time.
 - The game was not run, the sentences were not heard in its voice, no teacher has reviewed them, and nothing was tried with children.
 - Done afterwards: `python test_game.py` and `python test_starter.py` were run on all eight finished files and passed, and [README.md](README.md) was brought up to date with the Grade 5 figures above.
+
+## Final read: no clear fault, the arguable points listed for the owner
+
+A separate AI reader read the Grade 5 quiz sentences as they stood after the corrections and after the change to the game (step 7 in [README.md](README.md)): the 72 that differ from `main`, each against the words the game can now offer with it, and the points that README.md and this file still listed as open. The reader reported 7 points, 0 rated "clear" and 7 rated "arguable", and a summary of the open items. The reader changed no file.
+
+No point was rated clear, so no sentence was changed in this read and `curriculum/grade_5.json` is as the corrections and step 7 left it. The arguable points are listed below for the owner.
+
+### Changed in the final read (0)
+
+Nothing.
+
+### For the owner: the reader's arguable points, not applied (7)
+
+These are the reader's points and suggested sentences, as the reader gave them. None was applied, and the editor did not read the suggested sentences against the other words of the grade. A script checked their form only: each sentence quoted is in the lesson file as quoted; each suggested sentence holds its word once, has no figure and no quoted word, and is within the limit of 17 words. If every suggested sentence were taken, the longest sentence in the grade would be 16 words and the average 12.47, still inside both limits.
+
+1. **conceal** (Word Power: Action and Ideas): An octopus changes colour to conceal itself among the rocks, where fish cannot see it.
+   - Reader's point: Second answer can be defended. When transform is drawn: 'changes colour to transform itself' is what an octopus does, and transform is taught as 'to change completely in form or appearance', so 'changes colour' points a child straight at it; only the last clause favours conceal. Preserve (keep itself safe) can also be argued, as grade_5.md already says. This is one of the 'still close' items in grade_5.md. A new sentence closes it only if it leaves the colour-change and predator scene: every octopus wording I tried let transform or preserve back in. Replacement checked against all 17 rival verbs; none fits (fog cannot reveal, preserve or transform a bridge 'until you are almost on it').
+   - Reader's suggested sentence: Thick fog can conceal a whole bridge until you are almost on it.
+
+2. **vivid** (Word Power: Describers): My dream was so vivid that I woke up thinking it was real.
+   - Reader's point: Second answer can be defended. When precise is drawn: from its card ('exact and correct in every detail') a child can argue that a dream exact in every detail is the one that seems real. When feasible is drawn ('possible'): 'so possible that I thought it was real' can be argued too, more loosely. Listed as 'still close' in grade_5.md (precise only). A new sentence closes it: 'made no sense' contradicts both feasible and precise ('correct'). Checked against all 18 rival adjectives.
+   - Reader's suggested sentence: My dream made no sense, but it was so vivid that I thought it was real.
+
+3. **loyal** (Word Power: Getting Along): A loyal fan cheers for the same team every year, win or lose.
+   - Reader's point: Second answer can be defended. When resilient is drawn: 'win or lose' is about carrying on after losses, which is the card meaning of resilient ('able to bounce back after something hard'). When sincere is drawn: 'a sincere fan' (a true fan) also reads as sensible. Loyal is the best fit, but a bare adjective before 'fan' is the frame the first round set out to remove. Listed as 'still close' in grade_5.md (resilient only). A new sentence closes it. Replacement checked against all 18 rival adjectives; it does not use 'loyal to', so the three loyal questions still differ.
+   - Reader's suggested sentence: Sam is so loyal that he would never cheer for any team but his own.
+
+4. **immense** (Word Power: Describers): Felix felt immense relief, the greatest of his life, when he found his dog.
+   - Reader's point: Second answer can be defended. When sincere is drawn: 'Felix felt sincere relief, the greatest of his life, when he found his dog' is a correct sentence. 'The greatest of his life' is a separate remark about the relief; it hints at size but does not shut out another adjective before 'relief'. Round 1 itself named 'sincere relief' as fitting the sentence on main. Not in the open lists. In the replacement the word is the cause of a result that only size explains; checked against all 18 rival adjectives.
+   - Reader's suggested sentence: Felix's relief at finding his dog was so immense that his knees went weak.
+
+5. **resilient** (Word Power: Describers): Dandelions are so resilient that they grow back even after you pull them.
+   - Reader's point: Second answer can be defended. When abundant is drawn: 'Dandelions are so abundant that they grow back even after you pull them' is something people say (there are so many that the lawn fills again), and the other two changed abundant questions teach the same 'so abundant that' frame. The causal link is loose, so resilient is the better answer. Not in the open lists. A single plant cannot be plentiful, so the singular closes it; checked against all 18 rival adjectives.
+   - Reader's suggested sentence: A dandelion is so resilient that it grows back even after you pull it.
+
+6. **humble** (Word Power: Getting Along): Be humble when you win: one trophy does not make you better than others.
+   - Reader's point: Repeats the card. The corrections cut 'better than everyone else' to 'better than others', which is now word for word the end of the card meaning ('not bragging or acting better than others'). Fill the Blank is not affected, but Meaning Match uses the same sentence and asks which meaning fits, so a child can match the three words without knowing humble. README notes this effect for Grades 6 and 7 only. The replacement gives a reason about the winner's own view of herself, so thoughtful and confident stay out; checked against all 18 rival adjectives.
+   - Reader's suggested sentence: Stay humble when you win: even a champion still has plenty to learn.
+
+7. **approximate** (Word Power: Think Like a Scientist): This map is not exact, so it shows only the approximate size of each lake.
+   - Reader's point: Repeats the card. 'Not exact' is word for word the end of the card meaning ('close to the exact amount, but not exact'). Fill the Blank is not affected; in Meaning Match a child can match 'not exact' without knowing the word, unless the meaning of precise happens to be offered. Same kind of point as the humble sentence, and the weaker of the two. In the replacement 'only a quick sketch, so' still rules out precise; checked against all 18 rival adjectives.
+   - Reader's suggested sentence: This map is only a quick sketch, so it shows the approximate size of each lake.
+
+**The reader's summary of the open items (not a fault).** No clear fault found in the 72 changed quiz sentences (script count: 72 of 120 differ from main, longest 16 words, none holds a figure or a quoted word, none starts with its word, each holds its word once). The 7 entries above are all arguable. README.md lists no fault as open for Grade 5; its one Grade 5 entry (the stored 'My birthday is ___ July' question) is closed in the file: the option is now 'beside'. The open items are the 'Still close after the corrections' list in grade_5.md: (1) compromise / cooperate and (2) meticulous / precise are closed by too_close, with no sentence needed; what is left is that each word's three questions share one shape ('compromise on' plus a middle point; 'a meticulous inspection / check / cleaning'), which is sameness, not a fault. (3) vivid dream / precise, (4) loyal fan / resilient and (5) conceal octopus / preserve are still open, and a new sentence closes each: see the first three entries. (6) thoughtful neighbour / responsible: I read it as sound; responsible does not explain noticing a sore back, and a new sentence would not improve it. (7) envious of, confident that/of, loyal to: a form point only; each word has one question with another pattern. Not checked: the sentences were not played in the game or heard in its voice, facts were not looked up, the 48 sentences unchanged from main were read only as context, and the too_close list itself was taken as given. No file was changed and no git command that writes was run; two helper scripts are in the session scratchpad only.
+
+### Checks for the final read
+
+- A script written for this read stops with an error unless all of this holds for Grade 5: no quiz sentence is longer than 17 words (the longest is 16); the average is within two words of the 10.92 on `main` (it is 12.43, and was 12.43 before this read; the limit is 12.92); no value differs from the last commit; each of the 120 quiz sentences holds its word exactly once, none holds a figure and no two are the same. 72 of the 120 differ from `main`.
+- `python validate_content.py`: OK: 8 file(s) valid.
+- `python check_blanks.py`: Grade 5 is 1 of 120, as before ("We are confident that our team can win the relay.").
+- Both commands read all eight lesson files. Kindergarten to Grade 3 were being edited by another editor at the same time, so the validator's result is for those files as they stood then.
+- Nothing in this file is out of date after this section: no sentence changed.
+- Not done: `test_game.py` and `test_starter.py` were not run in this read. Nothing was played in the game or heard in its voice, and no teacher has reviewed it.
