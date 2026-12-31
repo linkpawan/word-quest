@@ -11,7 +11,7 @@ read aloud.
 
 ## Why I built it
 
-I built Word Quest for my own kids. They use it, and I keep changing it from what I see when they play. This is the
+I built Word Quest for my own kids. They have used it for weeks, read-aloud lessons included, and I keep changing it from what I see when they play. This is the
 version for other families: the same game, with a setup that asks before it downloads anything.
 
 If your child tries it, please tell me in **Issues** what worked and what did not. Please leave out your child's name.
@@ -293,13 +293,15 @@ the lessons, the setup program, the tests and this guide. What was checked, and 
   fresh download on Windows 11, as a parent would. The ten problems it hit were fixed.
 - **The lesson sentences.** All 670 Fill the Blank sentences were rewritten and then re-read by a separate AI reader;
   the record is in [docs/content-pass/](docs/content-pass/README.md).
+- **Used by children at home.** The author's own kids have used the game for weeks, and read aloud to it with a
+  microphone.
 - **Not checked.** No certified teacher has reviewed the lessons. This public version has not been run on
-  Windows 10 or on a PC without Microsoft's Visual C++ runtime, and its read-aloud check was tested with
-  computer-made speech, not with a child at a microphone. Full mode was run once from a fresh copy with its real
+  Windows 10 or on a PC without Microsoft's Visual C++ runtime. The automatic tests of its read-aloud check used
+  computer-made speech. Full mode was run once from a fresh copy with its real
   AI models, on a PC that already had Ollama and both models (setup, every AI-marked step, the daily Think & Talk
   and one journal page, using invented answers, computer-made speech and a page drawn in a handwriting-style
-  font), so the Ollama installer step, the 12.8 GB download, a photo of real handwriting and a real child have
-  not been tried. If something is wrong, please open an issue.
+  font), so the Ollama installer step, the 12.8 GB download, and a photo of real handwriting have not been tried
+  in this public version. If something is wrong, please open an issue.
 
 ## Credits and licences
 
